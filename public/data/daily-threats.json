@@ -1,6 +1,6 @@
 {
-  "lastUpdated": "2026-11-21T14:45:33Z",
-  "feedStatus": "LIVE // AUTONOMOUS CISA KEV & TELEMETRY CORRELATION (2026-11-21)",
+  "lastUpdated": "2026-11-26T17:01:40Z",
+  "feedStatus": "LIVE // AUTONOMOUS CISA KEV & TELEMETRY CORRELATION (2026-11-26)",
   "threatLevel": "CRITICAL (DEFCON 2)",
   "summaryMetrics": {
     "activeKevExploits": 14,
@@ -10,204 +10,189 @@
   },
   "attackLog": [
     {
-      "id": "INC-2026-11-21-01",
-      "incidentOrCve": "CVE-2026-129448",
-      "target": "Broadcom VMware vCenter Server",
+      "id": "INC-2026-11-26-01",
+      "incidentOrCve": "CVE-2026-136716",
+      "target": "Drupal Core (Site Takeover)",
       "domain": "Application Security",
       "severity": "CRITICAL",
       "cvss": "9.8",
-      "attackVector": "Deserialization of untrusted data allowing unauthenticated remote code execution via compromised components.",
-      "immediateSolution": "Apply vendor patches immediately and isolate vCenter instances behind strict perimeter controls.",
+      "attackVector": "Improper checking for unusual or exceptional installation conditions leading to remote unauthenticated code execution and complete site takeover.",
+      "immediateSolution": "Apply the latest Drupal core security patch immediately or restrict installation paths at the web server layer.",
       "nistImpact": [
         "Protect (PR.PS-02)",
         "Detect (DE.CM-01)",
         "Respond (RS.MI-01)"
       ],
-      "source": "CISA Alerts"
-    },
-    {
-      "id": "INC-2026-11-21-02",
-      "incidentOrCve": "MONAI Label Zero-Day",
-      "target": "Medical-Imaging Server (MONAI Label 0.8.5 and earlier)",
-      "domain": "Application Security",
-      "severity": "CRITICAL",
-      "cvss": "9.8",
-      "attackVector": "Autonomous AI agents discovering and weaponizing arbitrary file write vulnerabilities to achieve root access.",
-      "immediateSolution": "Upgrade MONAI Label beyond vulnerable versions or restrict network access to internal segments only.",
-      "nistImpact": [
-        "Protect (PR.PT-01)",
-        "Detect (DE.AE-01)",
-        "Respond (RS.AN-01)"
-      ],
       "source": "The Hacker News"
     },
     {
-      "id": "INC-2026-11-21-03",
-      "incidentOrCve": "CVE-2026-129975",
-      "target": "GnuPG GPGME Library (< 2.3.0)",
-      "domain": "Application Security",
+      "id": "INC-2026-11-26-02",
+      "incidentOrCve": "1Password GitHub Breach",
+      "target": "1Password Backend Systems",
+      "domain": "Identity & Access Management",
       "severity": "CRITICAL",
-      "cvss": "9.1",
-      "attackVector": "Crafted OpenPGP key with an unusually long user ID triggering memory corruption and data exfiltration.",
-      "immediateSolution": "Update GPGME library to version 2.3.0 or later across all dependent applications.",
+      "cvss": "9.0",
+      "attackVector": "Compromised employee corporate GitHub account utilized to inject malicious code into backend software supply chain, exfiltrating limited customer information.",
+      "immediateSolution": "Revoke compromised tokens, invalidate active session grants, force enterprise-wide hardware-backed FIDO2 MFA, and perform forensic code audit.",
       "nistImpact": [
-        "Protect (PR.DS-01)",
-        "Detect (DE.CM-02)",
-        "Respond (RS.MI-01)"
-      ],
-      "source": "The Hacker News"
-    },
-    {
-      "id": "INC-2026-11-21-04",
-      "incidentOrCve": "CVE-2026-23871",
-      "target": "WhatsApp for Android & WhatsApp Business (< 2.26.17.4)",
-      "domain": "Endpoint Security",
-      "severity": "HIGH",
-      "cvss": "3.5",
-      "attackVector": "Incomplete validation of external ad-reply URLs exploited in targeted scam and phishing campaigns.",
-      "immediateSolution": "Update WhatsApp for Android to version 2.26.17.4 or later via Google Play Store.",
-      "nistImpact": [
-        "Protect (PR.DS-05)",
-        "Detect (DE.CM-01)",
-        "Respond (RS.CO-02)"
-      ],
-      "source": "The Hacker News"
-    },
-    {
-      "id": "INC-2026-11-21-05",
-      "incidentOrCve": "Meta Muse Prompt Extraction",
-      "target": "Meta Muse AI Assistant Platform",
-      "domain": "AI & LLM Security",
-      "severity": "CRITICAL",
-      "cvss": "8.5",
-      "attackVector": "Malicious webpage silently extracting private conversations, stored memories, and connected account credentials without approval prompts.",
-      "immediateSolution": "Implement strict origin validation and session isolation for web-based AI assistant interactions.",
-      "nistImpact": [
-        "Protect (PR.AC-01)",
-        "Detect (DE.AE-03)",
+        "Protect (PR.AC-07)",
+        "Detect (DE.CM-03)",
         "Respond (RS.AN-03)"
       ],
       "source": "The Hacker News"
     },
     {
-      "id": "INC-2026-11-21-06",
-      "incidentOrCve": "FBI NCIC Database Breach",
-      "target": "FBI National Crime Information Center",
-      "domain": "Identity & Access Management",
-      "severity": "CRITICAL",
-      "cvss": "9.0",
-      "attackVector": "Compromise of law enforcement data sharing infrastructure allowing unauthorized intelligence access.",
-      "immediateSolution": "Revoke compromised credentials, enforce hardware-backed MFA, and audit lateral movement paths.",
-      "nistImpact": [
-        "Identify (ID.AM-01)",
-        "Protect (PR.AC-07)",
-        "Respond (RS.CO-01)"
-      ],
-      "source": "BleepingComputer"
-    },
-    {
-      "id": "INC-2026-11-21-07",
-      "incidentOrCve": "Bell Canada Agentic Breach",
-      "target": "Bell Canada Enterprise Provisioning Systems",
-      "domain": "Cloud Security",
+      "id": "INC-2026-11-26-03",
+      "incidentOrCve": "PolinRider / GitHub Supply Chain",
+      "target": "7,600+ GitHub Repositories",
+      "domain": "Application Security",
       "severity": "HIGH",
-      "cvss": "8.8",
-      "attackVector": "Autonomous threat actor utilizing agentic tooling to infiltrate order processing systems and exfiltrate customer data.",
-      "immediateSolution": "Isolate affected provisioning APIs, rotate service account secrets, and deploy behavior-based API monitoring.",
+      "cvss": "8.5",
+      "attackVector": "North Korean threat actors planting custom Python loaders hidden within utils packages and conftest.py files to harvest transactional data.",
+      "immediateSolution": "Audit repository dependencies for unauthorized package modifications and integrate automated software composition analysis (SCA).",
       "nistImpact": [
-        "Protect (PR.PT-04)",
-        "Detect (DE.CM-03)",
-        "Respond (RS.AN-01)"
+        "Protect (PR.DS-06)",
+        "Detect (DE.CM-02)",
+        "Respond (RS.MI-03)"
       ],
-      "source": "BleepingComputer"
+      "source": "The Hacker News"
     },
     {
-      "id": "INC-2026-11-21-08",
-      "incidentOrCve": "N-able Hosted Cloud Outage",
-      "target": "N-able Mail Assure and SpamExperts Services",
-      "domain": "Cloud Security",
-      "severity": "HIGH",
-      "cvss": "8.2",
-      "attackVector": "Server-side security breach causing global service outage and operational disruption.",
-      "immediateSolution": "Failover to redundant cloud infrastructure and review server perimeter hardening configurations.",
-      "nistImpact": [
-        "Protect (PR.IP-09)",
-        "Detect (DE.AE-02)",
-        "Respond (RS.RP-01)"
-      ],
-      "source": "BleepingComputer"
-    },
-    {
-      "id": "INC-2026-11-21-09",
-      "incidentOrCve": "Norwegian Energy Sector Breaches",
-      "target": "Norwegian Energy Utilities (Multiple)",
-      "domain": "OT / ICS Security",
+      "id": "INC-2026-11-26-04",
+      "incidentOrCve": "Fragnesia / PHP2Shell (PAN-OS)",
+      "target": "Palo Alto Networks Next-Gen Firewalls",
+      "domain": "Network Security",
       "severity": "CRITICAL",
-      "cvss": "9.2",
-      "attackVector": "Coordinated cyber intrusions targeting critical energy sector infrastructure and operational networks.",
-      "immediateSolution": "Enforce air-gapping verification, review ICS perimeter firewall rules, and increase SOC monitoring.",
+      "cvss": "9.8",
+      "attackVector": "Threat actors chaining PHP2Shell and Fragnesia vulnerabilities against publicly exposed firewall management interfaces to achieve arbitrary remote execution.",
+      "immediateSolution": "Restrict management interface access strictly to internal trusted jump hosts and apply PAN-OS security hotfixes.",
       "nistImpact": [
-        "Identify (ID.RA-01)",
-        "Protect (PR.PT-01)",
+        "Protect (PR.AC-03)",
+        "Detect (DE.CM-01)",
         "Respond (RS.MI-02)"
       ],
-      "source": "Dark Reading"
+      "source": "BleepingComputer"
+    },
+    {
+      "id": "INC-2026-11-26-05",
+      "incidentOrCve": "Remus & SYS010 Infostealers",
+      "target": "Gmail & Outlook Users via Extensions",
+      "domain": "Endpoint Security",
+      "severity": "HIGH",
+      "cvss": "8.1",
+      "attackVector": "Malicious browser extensions deployed via fake Google Sheets add-ons and enterprise browser management enrollment forcing email exfiltration.",
+      "immediateSolution": "Enforce strict enterprise browser policies preventing unauthorized extension installations and remove rogue extension profiles.",
+      "nistImpact": [
+        "Protect (PR.PT-01)",
+        "Detect (DE.AE-01)",
+        "Respond (RS.CO-02)"
+      ],
+      "source": "BleepingComputer"
+    },
+    {
+      "id": "INC-2026-11-26-06",
+      "incidentOrCve": "CVE-2026-133275",
+      "target": "Mitel MiCollab Audio/Web/Video",
+      "domain": "Application Security",
+      "severity": "HIGH",
+      "cvss": "5.3",
+      "attackVector": "Arbitrary file upload vulnerability actively exploited in the wild, part of a cluster of 5 Mitel vulnerabilities added to the CISA KEV catalog.",
+      "immediateSolution": "Apply Mitel vendor patches immediately and inspect web server root directories for untrusted file uploads.",
+      "nistImpact": [
+        "Protect (PR.PS-01)",
+        "Detect (DE.CM-08)",
+        "Respond (RS.MI-01)"
+      ],
+      "source": "The Hacker News"
+    },
+    {
+      "id": "INC-2026-11-26-07",
+      "incidentOrCve": "Malicious NuGet Packages",
+      "target": ".NET Developers (.WPF & WinUI 3)",
+      "domain": "Application Security",
+      "severity": "HIGH",
+      "cvss": "8.3",
+      "attackVector": "Fake take-home job assessments bundling 13 poisoned NuGet packages that execute malicious payloads upon compilation on Windows developer endpoints.",
+      "immediateSolution": "Block execution of unverified NuGet dependencies, isolate impacted developer workstations, and rotate developer credentials.",
+      "nistImpact": [
+        "Protect (PR.DS-05)",
+        "Detect (DE.CM-02)",
+        "Respond (RS.AN-01)"
+      ],
+      "source": "The Hacker News"
+    },
+    {
+      "id": "INC-2026-11-26-08",
+      "incidentOrCve": "Danfoss AK-SM 8xxA Flaw",
+      "target": "Danfoss Refrigeration Controllers",
+      "domain": "OT / ICS Security",
+      "severity": "CRITICAL",
+      "cvss": "9.4",
+      "attackVector": "Critical unpatched vulnerability in commercial refrigeration, HVAC, and lighting management controllers used extensively by food retailers.",
+      "immediateSolution": "Segment OT networks behind dedicated industrial firewalls, disable remote internet access, and apply compensating network ACLs.",
+      "nistImpact": [
+        "Protect (PR.AC-05)",
+        "Detect (DE.AE-02)",
+        "Respond (RS.MI-03)"
+      ],
+      "source": "BleepingComputer"
     }
   ],
   "deepDives": [
     {
       "id": "dd-01",
-      "badge": "DEEP DIVE #01 // AI & LLM SECURITY",
-      "title": "Autonomous AI Agent Zero-Day Discovery and Exploitation in Medical Imaging",
-      "cve": "MONAI-LABEL-ZDAY-2026",
-      "cvss": "9.8 CRITICAL",
-      "domain": "AI & LLM Security",
-      "nistMapping": "ID.RA-01, PR.PT-01, DE.AE-01",
-      "whatHappened": "Suspected China-linked threat actors utilized autonomous AI penetration-testing frameworks (such as the open-source Cairn tool) to discover and exploit a previously unknown vulnerability in MONAI Label 0.8.5, gaining root access to university servers.",
-      "technicalMechanism": "The vulnerability enables unauthenticated threat actors to perform arbitrary file writes outside designated storage directories. Autonomous agentic tools rapidly fuzzed parameter inputs, synthesized the exploit payload, and executed post-exploitation enumeration without human intervention.",
-      "asciiFlow": "[AI Agent / Cairn] ──► [MONAI Label Server] ──► [Arbitrary File Write] ──► [Root Access / RCE]",
+      "badge": "DEEP DIVE #01 // SUPPLY CHAIN",
+      "title": "PolinRider Campaign Poisons 7,600+ GitHub Repositories via Python Loaders",
+      "cve": "T1195.001 - Supply Chain Compromise",
+      "cvss": "8.5 HIGH",
+      "domain": "Application Security",
+      "nistMapping": "PR.DS-06, DE.CM-02, RS.MI-03",
+      "whatHappened": "State-sponsored threat actors linked to North Korea have systematically poisoned over 7,600 GitHub repositories since early 2025 using covert Python loaders embedded inside utility packages and conftest.py files.",
+      "technicalMechanism": "When Python initializes and imports the contaminated module, the loader executes silently. It reads transactional states from local environments, staging data for exfiltration to command-and-control infrastructure without alerting standard user interfaces.",
+      "asciiFlow": "[Developer Repo] ──► [Import conftest.py] ──► [Silent Python Loader Execution] ──► [C2 Data Exfiltration]",
       "remediation": [
-        "Immediately upgrade MONAI Label servers past version 0.8.5.",
-        "Implement strict container sandboxing and principle of least privilege for application runtimes.",
-        "Deploy EDR telemetry to detect autonomous scanning and anomalous file-write patterns."
+        "Implement strict software composition analysis (SCA) checking all external GitHub dependencies.",
+        "Audit internal repositories for unexpected modifications to conftest.py or utility submodules.",
+        "Restrict developer environment outbound network access via strict egress filtering."
       ],
-      "lessonsLearned": "Offensive AI weaponization has shifted vulnerability discovery from days to seconds. Security architectures must assume automated discovery is constant and prioritize rapid patch cycles."
+      "lessonsLearned": "Public code repositories remain highly vulnerable to long-tail dependency poisoning; zero-trust software supply chain verification must be enforced across all build pipelines."
     },
     {
       "id": "dd-02",
-      "badge": "DEEP DIVE #02 // APPLICATION SECURITY",
-      "title": "GnuPG GPGME Critical Memory Flaw via Malicious OpenPGP Keys",
-      "cve": "CVE-2026-129975",
-      "cvss": "9.1 CRITICAL",
-      "domain": "Application Security",
-      "nistMapping": "PR.DS-01, DE.CM-02, RS.MI-01",
-      "whatHappened": "The GnuPG project disclosed a critical vulnerability in GPGME—the standard library used by applications to interface with GnuPG—triggered by maliciously crafted OpenPGP keys featuring unusually long user IDs.",
-      "technicalMechanism": "When an application processes a malicious OpenPGP key, the abnormal user ID length triggers an unhandled memory corruption bug within GPGME parsers. This allows arbitrary code execution or data theft within the context of the calling application.",
-      "asciiFlow": "[Malicious OpenPGP Key] ──► [GPGME Library Parser] ──► [Memory Corruption Bug] ──► [App Data Exfiltration]",
+      "badge": "DEEP DIVE #02 // IDENTITY BREACH",
+      "title": "1Password Backend Compromised via Stolen Employee GitHub Credentials",
+      "cve": "T1078.004 - Valid Accounts: Cloud Accounts",
+      "cvss": "9.0 CRITICAL",
+      "domain": "Identity & Access Management",
+      "nistMapping": "PR.AC-07, DE.CM-03, RS.AN-03",
+      "whatHappened": "Password management giant 1Password disclosed a security incident where an attacker hijacked a corporate employee's GitHub account to inject malicious code into backend infrastructure, compromising customer metadata.",
+      "technicalMechanism": "The adversary leveraged stolen session tokens and valid OAuth grants tied to the employee's developer account to bypass perimeter controls, subsequently pushing malicious updates into auxiliary backend services.",
+      "asciiFlow": "[Compromised Employee GitHub] ──► [Backend CI/CD Pipeline] ──► [Malicious Code Deployment] ──► [Customer Metadata Exposure]",
       "remediation": [
-        "Update the GPGME library to version 2.3.0 or later across all software dependencies.",
-        "Audit software supply chains to identify all binaries linked against vulnerable GPGME versions.",
-        "Implement input length validation controls at the application ingestion layer."
+        "Mandate hardware-backed FIDO2/WebAuthn phishing-resistant MFA for all source code management platforms.",
+        "Implement continuous monitoring of CI/CD pipelines for anomalous commit signatures and unauthorized code pushes.",
+        "Revoke and rotate all service tokens and API keys connected to enterprise developer environments."
       ],
-      "lessonsLearned": "Core cryptographic libraries remain high-value attack surfaces. Automated software composition analysis (SCA) must track transient library dependencies continuously."
+      "lessonsLearned": "Identity is the new security perimeter; even zero-knowledge providers remain susceptible to supply chain compromise through targeted developer account takeovers."
     },
     {
       "id": "dd-03",
-      "badge": "DEEP DIVE #03 // CLOUD & INFRASTRUCTURE SECURITY",
-      "title": "CISA KEV Expansion: VMware vCenter Deserialization Espionage Campaigns",
-      "cve": "CVE-2026-129448",
+      "badge": "DEEP DIVE #03 // CLOUD & EDGE EXPLOIT",
+      "title": "Chaining Fragnesia and PHP2Shell Against Palo Alto Networks PAN-OS",
+      "cve": "CVE-2026-XXXX / Fragnesia",
       "cvss": "9.8 CRITICAL",
-      "domain": "Cloud Security",
-      "nistMapping": "ID.AM-02, PR.IP-12, DE.CM-01",
-      "whatHappened": "CISA added four critical flaws to its KEV catalog, notably highlighting a Broadcom VMware vCenter deserialization vulnerability actively exploited by China-nexus espionage groups ('Armory Castle') prior to standard patch deployment.",
-      "technicalMechanism": "The vulnerability stems from unsafe deserialization of untrusted input passed to vCenter management endpoints. Attackers leverage crafted payloads to achieve unauthenticated remote code execution, bypassing authentication boundaries to pivot across enterprise hypervisors.",
-      "asciiFlow": "[External Attacker] ──► [VMware vCenter Endpoint] ──► [Unsafe Deserialization] ──► [Hypervisor Compromise]",
+      "domain": "Network Security",
+      "nistMapping": "PR.AC-03, DE.CM-01, RS.MI-02",
+      "appliesTo": "PAN-OS Devices with Exposed Management Interfaces",
+      "whatHappened": "Active exploitation campaigns are chaining the PHP2Shell and Fragnesia vulnerabilities to compromise Palo Alto Networks firewall management planes exposed directly to the public internet.",
+      "technicalMechanism": "Attackers exploit improper input validation in web components (Fragnesia) combined with remote code execution flaws in embedded PHP handlers (PHP2Shell), allowing unauthenticated attackers to gain root access to the underlying appliance.",
+      "asciiFlow": "[Internet Threat Actor] ──► [Exposed PAN-OS Management] ──► [Fragnesia + PHP2Shell Chain] ──► [Root Appliance Compromise]",
       "remediation": [
-        "Apply Broadcom/VMware security patches immediately.",
-        "Restrict vCenter management interfaces to dedicated, jump-host-only management VLANs.",
-        "Monitor for anomalous java/python process spawns originating from vCenter daemons."
+        "Immediately remove firewall management interfaces from the public internet and restrict access to dedicated internal VPN/jump hosts.",
+        "Apply vendor hotfixes and PAN-OS security updates immediately.",
+        "Review firewall administrative access logs for unusual IP addresses and unexpected CLI command execution."
       ],
-      "lessonsLearned": "Advanced adversaries possess zero-day capabilities that outpace routine patching cycles. Micro-segmentation and strict administrative access controls are vital compensating mechanisms."
+      "lessonsLearned": "Edge network devices represent prime targets for sophisticated exploit chaining; strict exposure minimization and zero-trust administrative access policies are non-negotiable."
     }
   ],
   "dailyQuestions": [
@@ -215,47 +200,47 @@
       "id": "q-secplus-01",
       "examBadge": "CompTIA Security+ (SY0-701)",
       "domain": "Domain 4.0: Security Operations",
-      "scenario": "An organization discovers that an attacker utilized a crafted OpenPGP key with an excessively long user ID to trigger a memory corruption bug in the GPGME library (CVE-2026-129975). Which of the following best classifies this type of software vulnerability?",
+      "scenario": "An organization discovers that threat actors have compromised an employee's corporate GitHub account and injected malicious Python loaders into internal utility packages (similar to the PolinRider campaign). Which of the following operational controls would be most effective in detecting this type of supply chain tampering during the build phase?",
       "options": [
-        "A) SQL Injection",
-        "B) Buffer Overflow / Memory Vulnerability",
-        "C) Cross-Site Scripting (XSS)",
-        "D) Insecure Deserialization"
+        "A) Deploying a host-based firewall to block all outbound ICMP traffic",
+        "B) Implementing Software Composition Analysis (SCA) tools and continuous dependency integrity scanning",
+        "C) Enforcing complex password rotation every 30 days for all system administrators",
+        "D) Installing signature-based antivirus software on all domain controllers"
       ],
       "correctIndex": 1,
-      "rationale": "An unusually long user ID triggering a memory bug in a standard library is characteristic of a buffer overflow or memory corruption vulnerability, where input exceeds allocated memory buffers."
+      "rationale": "Software Composition Analysis (SCA) and dependency integrity checks inspect third-party code libraries and packages during the build phase for unauthorized modifications, poisoned functions, or known malicious loaders. Option A, C, and D do not address repository and dependency supply chain tampering."
     },
     {
       "id": "q-secx-01",
       "examBadge": "CompTIA SecurityX (CAS-005)",
       "domain": "Domain 2.0: Security Architecture",
-      "scenario": "A principal security architect is reviewing enterprise risks following reports that autonomous AI penetration-testing agents were used by threat actors to discover zero-day vulnerabilities in medical imaging servers. Which architectural strategy provides the most effective defense-in-depth against automated AI agent exploitation?",
+      "scenario": "A security architect is reviewing an incident where adversaries chained vulnerabilities (such as PHP2Shell and Fragnesia) against enterprise perimeter firewalls with management interfaces exposed online. From a zero-trust architectural perspective, what is the mandatory engineering control to mitigate this risk vector permanently?",
       "options": [
-        "A) Relying solely on static signature-based antivirus solutions on endpoint servers",
-        "B) Implementing zero trust network access (ZTNA), strict API micro-segmentation, and behavior-based runtime anomaly detection",
-        "C) Disabling all external logging to prevent attackers from analyzing system telemetry",
-        "D) Moving all sensitive applications to unencrypted public cloud storage buckets for easier auditing"
+        "A) Upgrading the firewall operating system firmware while keeping the management interface accessible via any corporate IP address",
+        "B) Implementing a Web Application Firewall (WAF) in front of the management interface while retaining public accessibility",
+        "C) Decoupling management planes from public routing, enforcing strict internal jump-host access with multi-factor authentication, and restricting administrative interfaces to air-gapped management VLANs",
+        "D) Increasing log verbosity to capture real-time exploit attempts without altering network topology"
       ],
-      "correctIndex": 1,
-      "rationale": "Autonomous AI agents rapidly probe and exploit application flaws. Defense-in-depth requires ZTNA, micro-segmentation to limit blast radius, and behavioral runtime monitoring to catch automated scanning and exploitation techniques."
+      "correctIndex": 2,
+      "rationale": "In Zero Trust Architecture, management planes for critical infrastructure and network appliances should never be exposed to public routing tables. Decoupling management traffic, requiring isolated management VLANs, and enforcing jump-host access with MFA removes the attack surface entirely, whereas WAFs or firmware updates alone still leave edge assets vulnerable to zero-days."
     }
   ],
   "detectionRules": [
     {
       "id": "rule-suricata-01",
       "type": "SURICATA IDS / IPS RULE",
-      "title": "Suricata Detection for VMware vCenter Deserialization Attempt (CVE-2026-129448)",
+      "title": "Suricata Detection for PAN-OS Fragnesia / PHP2Shell Exploitation Attempt",
       "targetEngine": "Suricata 7.x+",
       "mitreTechnique": "T1190 - Exploit Public-Facing Application",
-      "code": "alert http $EXTERNAL_NET any -> $HTTP_SERVERS $HTTP_PORTS (msg:\"ET EXPLOIT Broadcom VMware vCenter Deserialization Attempt (CVE-2026-129448)\"; flow:established,to_server; content:\"java.io.ObjectInputStream\"; http_client_body; classtype:attempted-rce; sid:20261294; rev:1;)"
+      "code": "alert http $EXTERNAL_NET any -> $HTTP_SERVERS $HTTP_PORTS (msg:\"ET EXPLOIT Possible PAN-OS Fragnesia/PHP2Shell Exploit Chain Detected\"; flow:established,to_server; content:\"POST\"; http_method; content:\"/php/\" ; http_uri; pcre:\"/\\/php\\/[^?]*\\.(php|inc)\\?/i\"; sid:2026901; rev:1;)"
     },
     {
       "id": "rule-sigma-01",
       "type": "SIGMA SIEM / EDR RULE",
-      "title": "Sigma Rule for Suspicious Autonomous AI Agent File Write Activity",
+      "title": "Sigma Rule for Malicious .NET NuGet / WPF Job Assessment Payload Execution",
       "targetEngine": "Wazuh / Splunk / Sentinel",
       "mitreTechnique": "T1059 - Command and Scripting Interpreter",
-      "code": "title: Autonomous AI Tool File Write Anomaly\nstatus: production\ndescription: Detects unauthorized file creation outside permitted storage directories by imaging servers.\nlogsource:\n  category: file_event\n  product: linux\ndetection:\n  selection:\n    TargetFilename|contains:\n      - '/etc/'\n      - '/root/'\n      - '/bin/'\n    Image|contains: 'monai'\n  condition: selection\nfalsepositives:\n  - Authorized administrative maintenance\nlevel: high"
+      "code": "title: Suspicious .NET Compilation and Execution via NuGet Package\nstatus: production\ndescription: Detects unexpected process execution spawned from local .NET NuGet package build directories during technical assessments.\nlogsource:\n  category: process_creation\n  product: windows\ndetection:\n  selection:\n    ParentImage|contains: '\\NuGet\\packages\\'\n    Image|endswith:\n      - '\\cmd.exe'\n      - '\\powershell.exe'\n      - '\\wscript.exe'\n      - '\\cscript.exe'\n  condition: selection\nfalsepositives:\n    - Legitimate post-build build scripts in developer environments (verify signing and developer intent).\nlevel: high"
     }
   ]
 }
