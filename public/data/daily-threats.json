@@ -1,6 +1,6 @@
 {
-  "lastUpdated": "2026-11-26T17:01:40Z",
-  "feedStatus": "LIVE // AUTONOMOUS CISA KEV & TELEMETRY CORRELATION (2026-11-26)",
+  "lastUpdated": "2026-11-27T16:46:31Z",
+  "feedStatus": "LIVE // AUTONOMOUS CISA KEV & TELEMETRY CORRELATION (2026-11-27)",
   "threatLevel": "CRITICAL (DEFCON 2)",
   "summaryMetrics": {
     "activeKevExploits": 14,
@@ -10,14 +10,14 @@
   },
   "attackLog": [
     {
-      "id": "INC-2026-11-26-01",
-      "incidentOrCve": "CVE-2026-136716",
-      "target": "Drupal Core (Site Takeover)",
-      "domain": "Application Security",
+      "id": "INC-2026-11-27-01",
+      "incidentOrCve": "Cacti 4HTTP2SHELL (Zero-Day RCE)",
+      "target": "Cacti Open-Source Network Monitoring Framework",
+      "domain": "Network Security",
       "severity": "CRITICAL",
       "cvss": "9.8",
-      "attackVector": "Improper checking for unusual or exceptional installation conditions leading to remote unauthenticated code execution and complete site takeover.",
-      "immediateSolution": "Apply the latest Drupal core security patch immediately or restrict installation paths at the web server layer.",
+      "attackVector": "Unauthenticated or guest-level session abuse permitting remote command injection into monitoring automation engine via four sequential HTTP requests.",
+      "immediateSolution": "Disable guest user access immediately, restrict web UI exposure to trusted internal management subnets via reverse proxy ACLs, and apply temporary WAF virtual patching rules.",
       "nistImpact": [
         "Protect (PR.PS-02)",
         "Detect (DE.CM-01)",
@@ -26,173 +26,188 @@
       "source": "The Hacker News"
     },
     {
-      "id": "INC-2026-11-26-02",
-      "incidentOrCve": "1Password GitHub Breach",
-      "target": "1Password Backend Systems",
-      "domain": "Identity & Access Management",
+      "id": "INC-2026-11-27-02",
+      "incidentOrCve": "Swiss Critical Infrastructure AI-Agent Infiltration",
+      "target": "Swiss Energy and Transport Critical Infrastructure Operators",
+      "domain": "AI & LLM Security",
       "severity": "CRITICAL",
-      "cvss": "9.0",
-      "attackVector": "Compromised employee corporate GitHub account utilized to inject malicious code into backend software supply chain, exfiltrating limited customer information.",
-      "immediateSolution": "Revoke compromised tokens, invalidate active session grants, force enterprise-wide hardware-backed FIDO2 MFA, and perform forensic code audit.",
+      "cvss": "9.4",
+      "attackVector": "Autonomous multi-agent algorithmic attack frameworks orchestrating automated recon, credential synthesis, and lateral movement against industrial perimeter boundaries.",
+      "immediateSolution": "Enforce behavioral rate-limiting at ingress gateways, mandate hardware-backed FIDO2 MFA on all remote engineering interfaces, and deploy agentic anomaly detection.",
       "nistImpact": [
-        "Protect (PR.AC-07)",
+        "Identify (ID.RA-01)",
+        "Protect (PR.AC-05)",
+        "Detect (DE.AE-02)"
+      ],
+      "source": "The Hacker News"
+    },
+    {
+      "id": "INC-2026-11-27-03",
+      "incidentOrCve": "US Air Force Cloud One Multi-Tenant Breach",
+      "target": "US Air Force Enterprise Cloud Hosting Environment (Cloud One)",
+      "domain": "Cloud Security",
+      "severity": "CRITICAL",
+      "cvss": "9.6",
+      "attackVector": "Compromise of privileged administrative service principals and misconfigured cross-tenant IAM trust relationships, enabling lateral ingress into defense cloud assets.",
+      "immediateSolution": "Rotate all privileged service account credentials, enforce rigorous condition-based Entra/AWS IAM tenant isolation, and audit CloudTrail/Activity Logs for anomalous role assumption.",
+      "nistImpact": [
+        "Protect (PR.AC-04)",
         "Detect (DE.CM-03)",
         "Respond (RS.AN-03)"
       ],
-      "source": "The Hacker News"
+      "source": "BleepingComputer"
     },
     {
-      "id": "INC-2026-11-26-03",
-      "incidentOrCve": "PolinRider / GitHub Supply Chain",
-      "target": "7,600+ GitHub Repositories",
+      "id": "INC-2026-11-27-04",
+      "incidentOrCve": "Drupal Critical Access Bypass Zero-Day",
+      "target": "Drupal Core CMS Installations",
       "domain": "Application Security",
-      "severity": "HIGH",
-      "cvss": "8.5",
-      "attackVector": "North Korean threat actors planting custom Python loaders hidden within utils packages and conftest.py files to harvest transactional data.",
-      "immediateSolution": "Audit repository dependencies for unauthorized package modifications and integrate automated software composition analysis (SCA).",
-      "nistImpact": [
-        "Protect (PR.DS-06)",
-        "Detect (DE.CM-02)",
-        "Respond (RS.MI-03)"
-      ],
-      "source": "The Hacker News"
-    },
-    {
-      "id": "INC-2026-11-26-04",
-      "incidentOrCve": "Fragnesia / PHP2Shell (PAN-OS)",
-      "target": "Palo Alto Networks Next-Gen Firewalls",
-      "domain": "Network Security",
       "severity": "CRITICAL",
       "cvss": "9.8",
-      "attackVector": "Threat actors chaining PHP2Shell and Fragnesia vulnerabilities against publicly exposed firewall management interfaces to achieve arbitrary remote execution.",
-      "immediateSolution": "Restrict management interface access strictly to internal trusted jump hosts and apply PAN-OS security hotfixes.",
+      "attackVector": "Pre-authentication routing flaw allowing parameter manipulation to bypass routing access checks and trigger unauthenticated administrative takeovers.",
+      "immediateSolution": "Upgrade Drupal Core to the latest security patch release; configure WAF request filters to drop abnormal URL path traversal and raw parameter overrides.",
       "nistImpact": [
-        "Protect (PR.AC-03)",
+        "Protect (PR.PS-01)",
         "Detect (DE.CM-01)",
         "Respond (RS.MI-02)"
       ],
       "source": "BleepingComputer"
     },
     {
-      "id": "INC-2026-11-26-05",
-      "incidentOrCve": "Remus & SYS010 Infostealers",
-      "target": "Gmail & Outlook Users via Extensions",
+      "id": "INC-2026-11-27-05",
+      "incidentOrCve": "SoftwareOK Supply Chain Compromise (Q-Dir / DesktopOK)",
+      "target": "SoftwareOK Official Distribution Mirrors & Auto-Update Engine",
       "domain": "Endpoint Security",
       "severity": "HIGH",
-      "cvss": "8.1",
-      "attackVector": "Malicious browser extensions deployed via fake Google Sheets add-ons and enterprise browser management enrollment forcing email exfiltration.",
-      "immediateSolution": "Enforce strict enterprise browser policies preventing unauthorized extension installations and remove rogue extension profiles.",
+      "cvss": "8.8",
+      "attackVector": "Web infrastructure compromise replacing official utility installers and dynamic auto-update packages with trojanized payloads delivering secondary stage RATs.",
+      "immediateSolution": "Block execution of unverified binaries matching compromised hash families; revoke internal trust for SoftwareOK binaries until code-signing certificates are re-validated.",
       "nistImpact": [
-        "Protect (PR.PT-01)",
-        "Detect (DE.AE-01)",
-        "Respond (RS.CO-02)"
-      ],
-      "source": "BleepingComputer"
-    },
-    {
-      "id": "INC-2026-11-26-06",
-      "incidentOrCve": "CVE-2026-133275",
-      "target": "Mitel MiCollab Audio/Web/Video",
-      "domain": "Application Security",
-      "severity": "HIGH",
-      "cvss": "5.3",
-      "attackVector": "Arbitrary file upload vulnerability actively exploited in the wild, part of a cluster of 5 Mitel vulnerabilities added to the CISA KEV catalog.",
-      "immediateSolution": "Apply Mitel vendor patches immediately and inspect web server root directories for untrusted file uploads.",
-      "nistImpact": [
-        "Protect (PR.PS-01)",
-        "Detect (DE.CM-08)",
+        "Protect (PR.PS-06)",
+        "Detect (DE.CM-04)",
         "Respond (RS.MI-01)"
       ],
       "source": "The Hacker News"
     },
     {
-      "id": "INC-2026-11-26-07",
-      "incidentOrCve": "Malicious NuGet Packages",
-      "target": ".NET Developers (.WPF & WinUI 3)",
-      "domain": "Application Security",
+      "id": "INC-2026-11-27-06",
+      "incidentOrCve": "Microsoft Store Delivery of Vinci RAT",
+      "target": "Windows Enterprise Endpoints & Developer Workstations",
+      "domain": "Endpoint Security",
       "severity": "HIGH",
-      "cvss": "8.3",
-      "attackVector": "Fake take-home job assessments bundling 13 poisoned NuGet packages that execute malicious payloads upon compilation on Windows developer endpoints.",
-      "immediateSolution": "Block execution of unverified NuGet dependencies, isolate impacted developer workstations, and rotate developer credentials.",
+      "cvss": "8.5",
+      "attackVector": "Typosquatting web portal redirecting to Microsoft Store-approved signed installers embedding the modular Vinci RAT for surveillance and C2 control.",
+      "immediateSolution": "Restrict endpoint software acquisition to approved private enterprise software catalogs via Intune/GPO; deploy AppLocker/WDAC application control policies.",
       "nistImpact": [
-        "Protect (PR.DS-05)",
-        "Detect (DE.CM-02)",
+        "Protect (PR.PS-02)",
+        "Detect (DE.CM-04)",
         "Respond (RS.AN-01)"
       ],
       "source": "The Hacker News"
     },
     {
-      "id": "INC-2026-11-26-08",
-      "incidentOrCve": "Danfoss AK-SM 8xxA Flaw",
-      "target": "Danfoss Refrigeration Controllers",
-      "domain": "OT / ICS Security",
+      "id": "INC-2026-11-27-07",
+      "incidentOrCve": "Immigration & Border Control 'God Mode' Flaws",
+      "target": "National Online e-Visa & Immigration Portals (6 Nations)",
+      "domain": "Identity & Access Management",
       "severity": "CRITICAL",
-      "cvss": "9.4",
-      "attackVector": "Critical unpatched vulnerability in commercial refrigeration, HVAC, and lighting management controllers used extensively by food retailers.",
-      "immediateSolution": "Segment OT networks behind dedicated industrial firewalls, disable remote internet access, and apply compensating network ACLs.",
+      "cvss": "9.9",
+      "attackVector": "Broken object-level authorization (BOLA) and insecure direct object reference (IDOR) vulnerabilities granting unauthorized visa approvals and passport extraction.",
+      "immediateSolution": "Implement server-side context-aware authorization validation across all REST endpoints; enforce token binding and strict role-based data isolation.",
       "nistImpact": [
-        "Protect (PR.AC-05)",
-        "Detect (DE.AE-02)",
-        "Respond (RS.MI-03)"
+        "Protect (PR.AC-01)",
+        "Protect (PR.DS-01)",
+        "Detect (DE.CM-01)"
+      ],
+      "source": "Dark Reading"
+    },
+    {
+      "id": "INC-2026-11-27-08",
+      "incidentOrCve": "SAP GitHub CI/CD Pipeline Intrusion",
+      "target": "SAP Enterprise Source Code & Developer Infrastructure",
+      "domain": "Cloud Security",
+      "severity": "HIGH",
+      "cvss": "8.4",
+      "attackVector": "Leaked build credentials and unauthorized CI/CD automated pipeline actions triggering lateral access within cloud code hosting repositories.",
+      "immediateSolution": "Enforce automated secret scanning across all CI/CD pipelines, rotate exposed developer credentials, and require hardware-token commit signing.",
+      "nistImpact": [
+        "Protect (PR.PS-06)",
+        "Detect (DE.AE-04)",
+        "Respond (RS.CO-02)"
       ],
       "source": "BleepingComputer"
+    },
+    {
+      "id": "INC-2026-11-27-09",
+      "incidentOrCve": "Volant Manticore Cypriot Espionage Campaign",
+      "target": "Governmental & Telecommunications Entities in Cyprus",
+      "domain": "Endpoint Security",
+      "severity": "HIGH",
+      "cvss": "8.2",
+      "attackVector": "Spear-phishing leveraging weaponized attachments and customized loader malware designed for persistent intelligence extraction by Iranian state-sponsored actors.",
+      "immediateSolution": "Quarantine external macro-enabled documents at the secure email gateway; hunt for anomalous outbound TLS sessions matching Volant Manticore C2 IOCs.",
+      "nistImpact": [
+        "Protect (PR.AT-01)",
+        "Detect (DE.CM-01)",
+        "Respond (RS.AN-01)"
+      ],
+      "source": "Dark Reading"
     }
   ],
   "deepDives": [
     {
       "id": "dd-01",
-      "badge": "DEEP DIVE #01 // SUPPLY CHAIN",
-      "title": "PolinRider Campaign Poisons 7,600+ GitHub Repositories via Python Loaders",
-      "cve": "T1195.001 - Supply Chain Compromise",
-      "cvss": "8.5 HIGH",
-      "domain": "Application Security",
-      "nistMapping": "PR.DS-06, DE.CM-02, RS.MI-03",
-      "whatHappened": "State-sponsored threat actors linked to North Korea have systematically poisoned over 7,600 GitHub repositories since early 2025 using covert Python loaders embedded inside utility packages and conftest.py files.",
-      "technicalMechanism": "When Python initializes and imports the contaminated module, the loader executes silently. It reads transactional states from local environments, staging data for exfiltration to command-and-control infrastructure without alerting standard user interfaces.",
-      "asciiFlow": "[Developer Repo] ──► [Import conftest.py] ──► [Silent Python Loader Execution] ──► [C2 Data Exfiltration]",
+      "badge": "DEEP DIVE #01 // ZERO-DAY RCE",
+      "title": "Unpatched Cacti Zero-Day: Analysis of 4HTTP2SHELL Guest-to-Root Execution",
+      "cve": "TRACKED: 4HTTP2SHELL (CVE Pending)",
+      "cvss": "9.8 CRITICAL",
+      "domain": "Network Security",
+      "nistMapping": "PR.PS-02, DE.CM-01, RS.MI-01",
+      "whatHappened": "A critical, unpatched zero-day vulnerability dubbed '4HTTP2SHELL' (and '4HTTP2ROOT') has been uncovered in Cacti, an open-source network graphing and fault management tool utilized widely in telecom and enterprise networks. Attackers can start with an unauthenticated session, utilize standard guest access capabilities, and achieve fully privileged arbitrary command execution on the underlying hosting server using four crafted HTTP requests.",
+      "technicalMechanism": "The vulnerability stems from improper parameter sanitization in a script accessible under low-privilege guest sessions combined with insecure command interpolation. In Request 1, an unauthenticated client initialises a session and activates the built-in guest profile. Request 2 manipulates a state cookie to bypass secondary authorization controls. Request 3 injects shell metacharacters into a data retrieval parameter intended for poller execution. Request 4 triggers immediate task dispatch, causing the backend PHP poller process to invoke shell execution of the attacker's payload under web daemon privileges, escalating directly to root if misconfigured sudo rules exist.",
+      "asciiFlow": "[Unauthenticated Client] ──► [HTTP Req 1: Guest Init] ──► [HTTP Req 2: Auth Bypass] ──► [HTTP Req 3: Injection] ──► [HTTP Req 4: Poller Exec] ──► [Root Shell / Server Takeover]",
       "remediation": [
-        "Implement strict software composition analysis (SCA) checking all external GitHub dependencies.",
-        "Audit internal repositories for unexpected modifications to conftest.py or utility submodules.",
-        "Restrict developer environment outbound network access via strict egress filtering."
+        "Instantly disable the default 'guest' account within Cacti User Management (Console -> Utilities -> User Management).",
+        "Place Cacti behind a strict reverse proxy or WAF restricting URI access to internal administrative bastion hosts only.",
+        "Implement endpoint detection rules monitoring child processes spawned by 'httpd', 'nginx', or 'php-fpm' (e.g., /bin/sh, /bin/bash, curl, nc)."
       ],
-      "lessonsLearned": "Public code repositories remain highly vulnerable to long-tail dependency poisoning; zero-trust software supply chain verification must be enforced across all build pipelines."
+      "lessonsLearned": "Network management and observability tooling must never be exposed directly to unsegmented segments. Even default read-only or guest access in enterprise management software presents an intolerable attack surface when combined with input-sanitization flaws."
     },
     {
       "id": "dd-02",
-      "badge": "DEEP DIVE #02 // IDENTITY BREACH",
-      "title": "1Password Backend Compromised via Stolen Employee GitHub Credentials",
-      "cve": "T1078.004 - Valid Accounts: Cloud Accounts",
-      "cvss": "9.0 CRITICAL",
-      "domain": "Identity & Access Management",
-      "nistMapping": "PR.AC-07, DE.CM-03, RS.AN-03",
-      "whatHappened": "Password management giant 1Password disclosed a security incident where an attacker hijacked a corporate employee's GitHub account to inject malicious code into backend infrastructure, compromising customer metadata.",
-      "technicalMechanism": "The adversary leveraged stolen session tokens and valid OAuth grants tied to the employee's developer account to bypass perimeter controls, subsequently pushing malicious updates into auxiliary backend services.",
-      "asciiFlow": "[Compromised Employee GitHub] ──► [Backend CI/CD Pipeline] ──► [Malicious Code Deployment] ──► [Customer Metadata Exposure]",
+      "badge": "DEEP DIVE #02 // CRITICAL INFRASTRUCTURE",
+      "title": "Autonomous AI-Agent Infiltration Across Swiss Critical Infrastructure",
+      "cve": "MITRE ATT&CK: T1190, T1078, T1059",
+      "cvss": "9.4 CRITICAL",
+      "domain": "AI & LLM Security",
+      "nistMapping": "ID.RA-01, PR.AC-05, DE.AE-02",
+      "whatHappened": "The Swiss Federal Office for Cybersecurity confirmed the first documented operations where autonomous AI agents breached critical infrastructure operators across energy and transportation sectors. In four out of five targeted intrusions, attackers deployed autonomous multi-agent pipelines capable of independently analyzing defensive telemetry, bypassing perimeter controls, and moving laterally within enterprise IT environments adjacent to operational technology (OT) demilitarized zones.",
+      "technicalMechanism": "The threat actors utilized self-orchestrating agentic models running via low-latency API connections. The AI framework consumed live reconnaissance outputs from target networks, synthesized custom polymorphic exploits targeted at identified perimeter appliances, and navigated defensive traps without human intervention. By iteratively querying and observing honeypot triggers and logging responses, the agents dynamically adapted payloads to circumvent behavior-based SIEM/EDR detections, rapidly validating stolen session tokens and navigating authentication boundaries in fractions of a second.",
+      "asciiFlow": "[Adversary AI Agent Controller] ──► [Dynamic Recon & Polling] ──► [Autonomous Exploit Synthesis] ──► [IT Perimeter Bypass] ──► [OT/ICS DMZ Boundary Probing]",
       "remediation": [
-        "Mandate hardware-backed FIDO2/WebAuthn phishing-resistant MFA for all source code management platforms.",
-        "Implement continuous monitoring of CI/CD pipelines for anomalous commit signatures and unauthorized code pushes.",
-        "Revoke and rotate all service tokens and API keys connected to enterprise developer environments."
+        "Implement machine-speed behavioral egress and lateral anomaly isolation to combat automated agentic reconnaissance.",
+        "Isolate OT/ICS networks from corporate IT networks via unidirectional data diodes and strict Layer 3/4 firewalls adhering to ISA/IEC 62443.",
+        "Transition all perimeter authentication interfaces to non-phishable FIDO2 WebAuthn tokens to defeat automated token replay and synthesis."
       ],
-      "lessonsLearned": "Identity is the new security perimeter; even zero-knowledge providers remain susceptible to supply chain compromise through targeted developer account takeovers."
+      "lessonsLearned": "Defenders operating at human cadence cannot outpace multi-agent autonomous attack engines. Incident response playbooks must transition to automated, programmatic network micro-isolation driven by machine-verifiable telemetry."
     },
     {
       "id": "dd-03",
-      "badge": "DEEP DIVE #03 // CLOUD & EDGE EXPLOIT",
-      "title": "Chaining Fragnesia and PHP2Shell Against Palo Alto Networks PAN-OS",
-      "cve": "CVE-2026-XXXX / Fragnesia",
-      "cvss": "9.8 CRITICAL",
-      "domain": "Network Security",
-      "nistMapping": "PR.AC-03, DE.CM-01, RS.MI-02",
-      "appliesTo": "PAN-OS Devices with Exposed Management Interfaces",
-      "whatHappened": "Active exploitation campaigns are chaining the PHP2Shell and Fragnesia vulnerabilities to compromise Palo Alto Networks firewall management planes exposed directly to the public internet.",
-      "technicalMechanism": "Attackers exploit improper input validation in web components (Fragnesia) combined with remote code execution flaws in embedded PHP handlers (PHP2Shell), allowing unauthenticated attackers to gain root access to the underlying appliance.",
-      "asciiFlow": "[Internet Threat Actor] ──► [Exposed PAN-OS Management] ──► [Fragnesia + PHP2Shell Chain] ──► [Root Appliance Compromise]",
+      "badge": "DEEP DIVE #03 // SUPPLY CHAIN POISONING",
+      "title": "SoftwareOK Official Infrastructure Tampering: Q-Dir & DesktopOK Infiltration",
+      "cve": "MITRE ATT&CK: T1195.002, T1574.002",
+      "cvss": "8.8 HIGH",
+      "domain": "Endpoint Security",
+      "nistMapping": "PR.PS-06, DE.CM-04, RS.MI-01",
+      "whatHappened": "The official distribution web server for SoftwareOK, the vendor behind widely adopted Windows system utilities including Q-Dir and DesktopOK, was breached by unknown attackers. The adversaries modified both direct binary download links and the automatic background update mechanisms, causing thousands of system administrators and end-users to inadvertently download trojanized executables containing persistence modules and remote access trojans.",
+      "technicalMechanism": "Adversaries gained access to the hosting server backend, modifying binary distribution manifests and swapping legitimate portable executables with backdoored variants. The trojanized wrappers retained normal utility functionality while invoking an obfuscated shellcode injector via DLL search-order hijacking. During runtime, the modified binary carved out a secondary payload from an encrypted resource section, injected it into a legitimate svchost.exe thread, and established encrypted C2 communications using WebSockets over port 443.",
+      "asciiFlow": "[SoftwareOK Web Server Compromised] ──► [Tampered Update/Installer Deployed] ──► [Endpoint Downloads Executable] ──► [DLL Search Order Hijack] ──► [svchost.exe Injected (RAT C2)]",
       "remediation": [
-        "Immediately remove firewall management interfaces from the public internet and restrict access to dedicated internal VPN/jump hosts.",
-        "Apply vendor hotfixes and PAN-OS security updates immediately.",
-        "Review firewall administrative access logs for unusual IP addresses and unexpected CLI command execution."
+        "Audit enterprise endpoints for hash values of Q-Dir and DesktopOK downloaded or updated within the target compromise window.",
+        "Enforce cryptographic code-signing validation and binary hash whitelisting via Windows Defender Application Control (WDAC).",
+        "Block the network indicators of compromise (IOCs) and external C2 endpoints associated with the trojanized SoftwareOK packages."
       ],
-      "lessonsLearned": "Edge network devices represent prime targets for sophisticated exploit chaining; strict exposure minimization and zero-trust administrative access policies are non-negotiable."
+      "lessonsLearned": "Trusting vendor distribution channels without local binary hash verification or code-signature enforcement exposes environments to third-party software supply chain compromise. System utilities must undergo automated sandbox vetting before deployment."
     }
   ],
   "dailyQuestions": [
@@ -200,47 +215,47 @@
       "id": "q-secplus-01",
       "examBadge": "CompTIA Security+ (SY0-701)",
       "domain": "Domain 4.0: Security Operations",
-      "scenario": "An organization discovers that threat actors have compromised an employee's corporate GitHub account and injected malicious Python loaders into internal utility packages (similar to the PolinRider campaign). Which of the following operational controls would be most effective in detecting this type of supply chain tampering during the build phase?",
+      "scenario": "A systems engineer notices that several administrative workstations downloaded utility software from an official vendor website that was subsequently discovered to be serving trojanized binaries via compromised auto-update channels. Which of the following controls would have BEST prevented the execution of the unauthorized trojanized code on the endpoints, even if downloaded from an official source?",
       "options": [
-        "A) Deploying a host-based firewall to block all outbound ICMP traffic",
-        "B) Implementing Software Composition Analysis (SCA) tools and continuous dependency integrity scanning",
-        "C) Enforcing complex password rotation every 30 days for all system administrators",
-        "D) Installing signature-based antivirus software on all domain controllers"
+        "A) Implementing a network intrusion prevention system (NIPS) with signature-based SSL inspection",
+        "B) Deploying application allowlisting (application control) enforcing strict cryptographic hash and publisher policy checks",
+        "C) Configuring full-disk encryption (FDE) with TPM-measured boot validation",
+        "D) Implementing DNS Sinkholing to intercept newly registered external domain requests"
       ],
       "correctIndex": 1,
-      "rationale": "Software Composition Analysis (SCA) and dependency integrity checks inspect third-party code libraries and packages during the build phase for unauthorized modifications, poisoned functions, or known malicious loaders. Option A, C, and D do not address repository and dependency supply chain tampering."
+      "rationale": "Application allowlisting (such as AppLocker or Windows Defender Application Control) configured with publisher and cryptographic hash constraints ensures that only pre-approved, validly signed binaries matching specific known-good criteria can execute. Even if a legitimate distribution site is compromised and serves a modified binary, the hash or certificate variance prevents runtime execution. NIPS cannot prevent local execution of newly trojanized payloads over HTTPS if signatures are absent; FDE protects data at rest; and DNS sinkholing helps only post-execution C2 resolution."
     },
     {
       "id": "q-secx-01",
       "examBadge": "CompTIA SecurityX (CAS-005)",
       "domain": "Domain 2.0: Security Architecture",
-      "scenario": "A security architect is reviewing an incident where adversaries chained vulnerabilities (such as PHP2Shell and Fragnesia) against enterprise perimeter firewalls with management interfaces exposed online. From a zero-trust architectural perspective, what is the mandatory engineering control to mitigate this risk vector permanently?",
+      "scenario": "A Principal Security Architect is redesigning the network perimeter and observability architecture following a confirmed high-severity 0-day vulnerability in an internal monitoring tool (such as Cacti) that enables unauthenticated command injection via HTTP API endpoints. The management platform requires integration with distributed collectors across multiple private clouds and on-premises datacenters, while entirely eliminating the risk of unauthenticated command injection from unauthorized network actors. Which architectural strategy provides the MOST resilient, defense-in-depth mitigation?",
       "options": [
-        "A) Upgrading the firewall operating system firmware while keeping the management interface accessible via any corporate IP address",
-        "B) Implementing a Web Application Firewall (WAF) in front of the management interface while retaining public accessibility",
-        "C) Decoupling management planes from public routing, enforcing strict internal jump-host access with multi-factor authentication, and restricting administrative interfaces to air-gapped management VLANs",
-        "D) Increasing log verbosity to capture real-time exploit attempts without altering network topology"
+        "A) Deploy an inline Layer 7 Web Application Firewall (WAF) using default OWASP Core Rule Sets and enable aggressive rate-limiting on all web endpoints.",
+        "B) Move the monitoring web user interface to a segregated management VLAN accessible only through a Zero Trust Network Access (ZTNA) gateway requiring device posture and FIDO2 MFA, while isolating telemetry ingestion via mutually authenticated TLS (mTLS) collectors running on dedicated unprivileged daemons.",
+        "C) Reconfigure host-based iptables on the monitoring servers to drop all traffic originating from public IP address spaces and mandate password complexity rotation on the guest database account.",
+        "D) Implement an agentless Cloud Security Posture Management (CSPM) solution configured to continuously scan the web application source code for remote code execution flaws."
       ],
-      "correctIndex": 2,
-      "rationale": "In Zero Trust Architecture, management planes for critical infrastructure and network appliances should never be exposed to public routing tables. Decoupling management traffic, requiring isolated management VLANs, and enforcing jump-host access with MFA removes the attack surface entirely, whereas WAFs or firmware updates alone still leave edge assets vulnerable to zero-days."
+      "correctIndex": 1,
+      "rationale": "Option B represents a comprehensive, Zero Trust architectural solution. Segregating the management interface to a protected management plane via ZTNA with strong continuous authentication (FIDO2 + posture) removes direct attack surface from untrusted or general corporate subnets. Decoupling the data ingestion channel via mutual TLS (mTLS) with least-privilege collector daemons ensures telemetry cannot be hijacked to deliver web-based application injection. Option A relies solely on perimeter WAF signatures which 0-days routinely bypass; Option C fails to protect against internal lateral movement; and Option D is an audit tool, not an architectural runtime control."
     }
   ],
   "detectionRules": [
     {
       "id": "rule-suricata-01",
       "type": "SURICATA IDS / IPS RULE",
-      "title": "Suricata Detection for PAN-OS Fragnesia / PHP2Shell Exploitation Attempt",
+      "title": "Cacti 4HTTP2SHELL Zero-Day Unauthenticated Command Injection Probe",
       "targetEngine": "Suricata 7.x+",
       "mitreTechnique": "T1190 - Exploit Public-Facing Application",
-      "code": "alert http $EXTERNAL_NET any -> $HTTP_SERVERS $HTTP_PORTS (msg:\"ET EXPLOIT Possible PAN-OS Fragnesia/PHP2Shell Exploit Chain Detected\"; flow:established,to_server; content:\"POST\"; http_method; content:\"/php/\" ; http_uri; pcre:\"/\\/php\\/[^?]*\\.(php|inc)\\?/i\"; sid:2026901; rev:1;)"
+      "code": "alert http $EXTERNAL_NET any -> $HTTP_SERVERS $HTTP_PORTS (msg:\"EXPLOIT Cacti 4HTTP2SHELL Remote Command Injection Attempt\"; flow:established,to_server; http.method; content:\"POST\"; http.uri; content:\"/cacti/\"; nocase; http.uri; pcre:\"/\\/(poller|graph_realtime|cmd_realtime)\\.php/i\"; http.request_body; pcre:\"/(;|\\|\\||`|\\$\\().*(sh|bash|curl|wget|python|perl|nc)/i\"; classtype:web-application-attack; sid:20261101; rev:1;)"
     },
     {
       "id": "rule-sigma-01",
       "type": "SIGMA SIEM / EDR RULE",
-      "title": "Sigma Rule for Malicious .NET NuGet / WPF Job Assessment Payload Execution",
+      "title": "Suspicious Child Process Spawning from Web Server or Utility Installers",
       "targetEngine": "Wazuh / Splunk / Sentinel",
       "mitreTechnique": "T1059 - Command and Scripting Interpreter",
-      "code": "title: Suspicious .NET Compilation and Execution via NuGet Package\nstatus: production\ndescription: Detects unexpected process execution spawned from local .NET NuGet package build directories during technical assessments.\nlogsource:\n  category: process_creation\n  product: windows\ndetection:\n  selection:\n    ParentImage|contains: '\\NuGet\\packages\\'\n    Image|endswith:\n      - '\\cmd.exe'\n      - '\\powershell.exe'\n      - '\\wscript.exe'\n      - '\\cscript.exe'\n  condition: selection\nfalsepositives:\n    - Legitimate post-build build scripts in developer environments (verify signing and developer intent).\nlevel: high"
+      "code": "title: Web Server or Desktop Utility Spawning Interactive Shell\nid: a67b931e-45de-4d32-9cb1-c30919262026\nstatus: stable\ndescription: Detects anomalous child processes such as cmd.exe, powershell.exe, or bash spawned by web daemons (Cacti exploitation) or signed portable utilities (trojanized Q-Dir/Vinci RAT activity).\nreferences:\n  - https://thehackernews.com/2026/11/unpatched-cacti-zero-day-enables-rce-in.html\nauthor: Principal SOC Detection Engineer\ndate: 2026-11-27\nlogsource:\n  category: process_creation\n  product: windows\ndetection:\n  selection_parent:\n    ParentImage|endswith:\n      - '\\php-cgi.exe'\n      - '\\php.exe'\n      - '\\httpd.exe'\n      - '\\nginx.exe'\n      - '\\Q-Dir.exe'\n      - '\\DesktopOK.exe'\n      - '\\Snipping-Tool.exe'\n  selection_child:\n    Image|endswith:\n      - '\\cmd.exe'\n      - '\\powershell.exe'\n      - '\\pwsh.exe'\n      - '\\conhost.exe'\n      - '\\certutil.exe'\n      - '\\curl.exe'\n      - '\\vssadmin.exe'\n  condition: selection_parent and selection_child\nfields:\n  - ComputerName\n  - User\n  - ParentImage\n  - Image\n  - CommandLine\nfalsepositives:\n  - Rare administrative scripting using non-standard maintenance wrappers (must be explicitly whitelisted).\nlevel: critical"
     }
   ]
 }
