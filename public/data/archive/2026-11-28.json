@@ -1,0 +1,261 @@
+{
+  "lastUpdated": "2026-11-28T15:39:04Z",
+  "feedStatus": "LIVE // AUTONOMOUS CISA KEV & TELEMETRY CORRELATION (2026-11-28)",
+  "threatLevel": "CRITICAL (DEFCON 2)",
+  "summaryMetrics": {
+    "activeKevExploits": 14,
+    "zeroDaysTracked24h": 4,
+    "avgTimeToExploitHours": 6.2,
+    "globalRansomwareVictims24h": 35
+  },
+  "attackLog": [
+    {
+      "id": "INC-2026-11-28-01",
+      "incidentOrCve": "Cacti Zero-Day RCE",
+      "target": "Cacti Network Monitoring Platform",
+      "domain": "Application Security",
+      "severity": "CRITICAL",
+      "cvss": "9.8",
+      "attackVector": "Unauthenticated attackers exploit a publicly disclosed zero-day vulnerability with a working proof-of-concept to execute arbitrary system commands.",
+      "immediateSolution": "Apply emergency patches or restrict network exposure of the Cacti monitoring interface via WAF rules and internal VLAN segmentation.",
+      "nistImpact": [
+        "Protect (PR.PS-02)",
+        "Detect (DE.CM-01)",
+        "Respond (RS.MI-01)"
+      ],
+      "source": "BleepingComputer"
+    },
+    {
+      "id": "INC-2026-11-28-02",
+      "incidentOrCve": "pCloud Pass Credential Exposure",
+      "target": "pCloud Pass Password Manager",
+      "domain": "Identity & Access Management",
+      "severity": "HIGH",
+      "cvss": "8.1",
+      "attackVector": "A targeted cyber attack compromised user database records, exposing email addresses and allowing unauthorized login attempts across accounts even with 2FA enabled.",
+      "immediateSolution": "Force master password resets, revoke active device sessions, and audit multi-factor authentication token logs.",
+      "nistImpact": [
+        "Protect (PR.AC-01)",
+        "Detect (DE.AE-03)",
+        "Respond (RS.AN-01)"
+      ],
+      "source": "The Hacker News"
+    },
+    {
+      "id": "INC-2026-11-28-03",
+      "incidentOrCve": "Q-Dir & DesktopOK Supply Chain Compromise",
+      "target": "SoftwareOK Utilities (Q-Dir & DesktopOK)",
+      "domain": "Endpoint Security",
+      "severity": "CRITICAL",
+      "cvss": "8.8",
+      "attackVector": "Threat actors tampered with official software download pages and update mechanisms to deliver trojanized installers containing Python-based remote access malware.",
+      "immediateSolution": "Isolate affected endpoints, terminate unauthorized Python interpreter processes, and verify binary file hashes against known-good baselines.",
+      "nistImpact": [
+        "Protect (PR.DS-06)",
+        "Detect (DE.CM-02)",
+        "Respond (RS.MI-02)"
+      ],
+      "source": "BleepingComputer"
+    },
+    {
+      "id": "INC-2026-11-28-04",
+      "incidentOrCve": "Swiss Critical Infrastructure AI Cyberattacks",
+      "target": "Swiss Critical Infrastructure Operators",
+      "domain": "Network Security",
+      "severity": "CRITICAL",
+      "cvss": "9.0",
+      "attackVector": "Advanced threat actors leveraged autonomous AI agents to discover weaknesses and breach computer systems across multiple critical infrastructure organizations.",
+      "immediateSolution": "Implement zero-trust network access (ZTNA), enhance behavioral anomaly detection for automated reconnaissance, and isolate OT control networks.",
+      "nistImpact": [
+        "Protect (PR.PT-01)",
+        "Detect (DE.CM-03)",
+        "Respond (RS.RP-01)"
+      ],
+      "source": "The Hacker News"
+    },
+    {
+      "id": "INC-2026-11-28-05",
+      "incidentOrCve": "WeaveLotus South China Sea Espionage",
+      "target": "Southeast Asian Military & Government Entities",
+      "domain": "Endpoint Security",
+      "severity": "HIGH",
+      "cvss": "8.5",
+      "attackVector": "Vietnam-linked state-sponsored threat group WeaveLotus conducted intrusions targeting legislative and defense organizations to gather strategic intelligence.",
+      "immediateSolution": "Deploy enhanced EDR telemetry monitoring for lateral movement indicators, credential dumping tools, and unauthorized PowerShell/script executions.",
+      "nistImpact": [
+        "Protect (PR.AC-07)",
+        "Detect (DE.AE-01)",
+        "Respond (RS.AN-03)"
+      ],
+      "source": "The Hacker News"
+    },
+    {
+      "id": "INC-2026-11-28-06",
+      "incidentOrCve": "Microsoft Store Vinci RAT Delivery",
+      "target": "Windows Users via Microsoft Store Application",
+      "domain": "Application Security",
+      "severity": "HIGH",
+      "cvss": "7.8",
+      "attackVector": "Attackers redirected users to a malicious website ('snipp.codes-team[.]com') and distributed a Microsoft-signed installer ('Snipping-Tool.exe') dropping Vinci RAT.",
+      "immediateSolution": "Block the malicious domain at the DNS/proxy layer, remove the rogue utility application, and execute full endpoint malware scans.",
+      "nistImpact": [
+        "Protect (PR.DS-02)",
+        "Detect (DE.CM-05)",
+        "Respond (RS.MI-03)"
+      ],
+      "source": "The Hacker News"
+    },
+    {
+      "id": "INC-2026-11-28-07",
+      "incidentOrCve": "Boston Scientific Data Breach",
+      "target": "Boston Scientific IT Environment",
+      "domain": "Cloud Security",
+      "severity": "HIGH",
+      "cvss": "7.5",
+      "attackVector": "A cyberattack on the medical technology firm resulted in the unauthorized exposure of personal and sensitive medical information.",
+      "immediateSolution": "Notify affected individuals in compliance with regulatory mandates, review enterprise data access controls, and monitor for leaked credentials.",
+      "nistImpact": [
+        "Protect (PR.DS-01)",
+        "Detect (DE.DP-01)",
+        "Respond (RS.CO-02)"
+      ],
+      "source": "BleepingComputer"
+    },
+    {
+      "id": "INC-2026-11-28-08",
+      "incidentOrCve": "US Air Force Cloud One Platform Breach",
+      "target": "US Air Force Cloud One Computing Platform",
+      "domain": "Cloud Security",
+      "severity": "CRITICAL",
+      "cvss": "9.2",
+      "attackVector": "Sophisticated threat actors compromised federal cloud infrastructure assets, continuing a broader campaign targeting high-profile US government agencies.",
+      "immediateSolution": "Initiate federal incident response procedures, rotate cloud service accounts, invalidate active IAM tokens, and audit cloud configuration logs.",
+      "nistImpact": [
+        "Protect (PR.PT-04)",
+        "Detect (DE.AE-02)",
+        "Respond (RS.AN-02)"
+      ],
+      "source": "BleepingComputer"
+    },
+    {
+      "id": "INC-2026-11-28-09",
+      "incidentOrCve": "Border-Control 'God Mode' Vulnerabilities",
+      "target": "Online Visa and Immigration Systems (Nigeria, Ethiopia, Zambia, etc.)",
+      "domain": "Application Security",
+      "severity": "CRITICAL",
+      "cvss": "9.1",
+      "attackVector": "Flaws in online visa portals allowed unauthorized administrative access ('God Mode'), potentially enabling attackers to disrupt traveler entry and national border controls.",
+      "immediateSolution": "Patch web application authorization flaws immediately and enforce rigorous role-based access control (RBAC) validation on all administrative endpoints.",
+      "nistImpact": [
+        "Protect (PR.AC-04)",
+        "Detect (DE.CM-07)",
+        "Respond (RS.MI-04)"
+      ],
+      "source": "Dark Reading"
+    }
+  ],
+  "deepDives": [
+    {
+      "id": "dd-01",
+      "badge": "DEEP DIVE #01 // AI-ASSISTED CYBERATTACKS",
+      "title": "Swiss Critical Infrastructure Breached by Autonomous AI Agent Threat Groups",
+      "cve": "T1588.002 - AI-Assisted Reconnaissance",
+      "cvss": "9.0 CRITICAL",
+      "domain": "Network Security",
+      "nistMapping": "PR.PT-01, DE.CM-03, RS.RP-01",
+      "whatHappened": "Switzerland's cybersecurity agency confirmed that four out of five recent cyberattacks involved AI agents. Three attacks targeted critical infrastructure operators, with two resulting in successful unauthorized network intrusions, marking a watershed moment for autonomous offensive cyber operations.",
+      "technicalMechanism": "Threat actors deployed machine learning models and autonomous agents capable of rapidly scanning enterprise perimeters, identifying zero-day attack surfaces, generating bespoke polymorphic exploits, and dynamically bypassing traditional signature-based detection engines without human intervention.",
+      "asciiFlow": "[Adversary AI Agent] ──► [Autonomous Recon & Exploitation] ──► [Critical Infrastructure Perimeter Breach]",
+      "remediation": [
+        "Deploy AI-driven UEBA and behavioral anomaly detection platforms to spot automated machine-speed reconnaissance.",
+        "Implement strict network micro-segmentation to isolate critical industrial control systems (ICS) from corporate IT networks.",
+        "Enforce zero-trust architecture (ZTA) requiring continuous cryptographic verification for all internal service-to-service communications."
+      ],
+      "lessonsLearned": "Traditional human-speed defense mechanisms are obsolete against automated AI threat agents. Security architectures must evolve to leverage autonomous defensive response systems and strict cryptographic segmentation."
+    },
+    {
+      "id": "dd-02",
+      "badge": "DEEP DIVE #02 // SOFTWARE SUPPLY CHAIN",
+      "title": "Q-Dir and DesktopOK Utility Compromise Delivering Python RAT Payloads",
+      "cve": "T1195.002 - Supply Chain Compromise",
+      "cvss": "8.8 HIGH",
+      "domain": "Endpoint Security",
+      "nistMapping": "PR.DS-06, DE.CM-02, RS.MI-02",
+      "whatHappened": "The official distribution channels and update mechanisms for popular Windows administrative utilities Q-Dir and DesktopOK (hosted on SoftwareOK) were compromised to distribute trojanized installers containing embedded Python-based remote access trojans.",
+      "technicalMechanism": "Attackers injected malicious code directly into legitimate installer packages and auto-update binaries. Upon execution, the installer drops a bundled Python interpreter and obfuscated scripts that establish persistent command-and-control (C2) channels while maintaining normal utility functionality to evade user suspicion.",
+      "asciiFlow": "[Official SoftwareOK Site] ──► [Trojanized Q-Dir/DesktopOK Installer] ──► [Python RAT Payload Execution]",
+      "remediation": [
+        "Audit all software binaries against cryptographic hashes provided by trusted software vendors before enterprise deployment.",
+        "Restrict execution of unauthorized Python interpreters and scripting engines via application control policies (e.g., AppLocker or WDAC).",
+        "Monitor endpoint process trees for unexpected child processes spawned by standard administrative utilities."
+      ],
+      "lessonsLearned": "Relying solely on official software download portals is no longer sufficient. Enterprise environments must implement rigorous software bill of materials (SBOM) tracking and endpoint application whitelisting."
+    },
+    {
+      "id": "dd-03",
+      "badge": "DEEP DIVE #03 // IDENTITY SECURITY",
+      "title": "pCloud Pass Password Manager Breach Exposes User Records and Bypasses 2FA Intent",
+      "cve": "T1586.003 - Compromise Cloud Accounts",
+      "cvss": "8.1 HIGH",
+      "domain": "Identity & Access Management",
+      "nistMapping": "PR.AC-01, DE.AE-03, RS.AN-01",
+      "whatHappened": "Swiss cross-platform password manager pCloud Pass confirmed a targeted cyberattack after users reported unknown devices connecting to their vaults. The attack exposed user email addresses and facilitated unauthorized login attempts, raising concerns regarding master vault integrity.",
+      "technicalMechanism": "Attackers targeted cloud infrastructure storing user account metadata, leveraging credential stuffing or session hijacking techniques. By obtaining valid session tokens or exploiting authentication flaws, threat actors circumvented standard multi-factor authentication (2FA) protections to link unauthorized client devices.",
+      "asciiFlow": "[Attacker] ──► [Cloud Metadata Compromise / Session Hijack] ──► [Unauthorized Device Linked to Vault]",
+      "remediation": [
+        "Immediately invalidate all active session tokens and force master password resets across affected user bases.",
+        "Implement hardware-backed FIDO2 / WebAuthn multi-factor authentication, eliminating susceptible SMS or push-based 2FA methods.",
+        "Monitor authentication logs for abnormal device registration requests and anomalous IP geolocation shifts."
+      ],
+      "lessonsLearned": "Password managers remain prime high-value targets for adversaries. Zero-knowledge architectures must be rigorously enforced so that even infrastructure compromise does not expose user vault contents or session metadata."
+    }
+  ],
+  "dailyQuestions": [
+    {
+      "id": "q-secplus-01",
+      "examBadge": "CompTIA Security+ (SY0-701)",
+      "domain": "Domain 4.0: Security Operations",
+      "scenario": "An organization discovers that official download links for a commonly used Windows utility have been tampered with, resulting in the installation of hidden remote access trojans (RATs) via bundled Python scripts. Which of the following defensive controls is MOST effective in mitigating this type of supply chain attack?",
+      "options": [
+        "A) Installing a traditional stateful firewall at the network perimeter",
+        "B) Enforcing application control policies and software whitelisting to block unauthorized script interpreters",
+        "C) Implementing complex password complexity requirements for all local user accounts",
+        "D) Upgrading wireless encryption protocols from WPA2 to WPA3"
+      ],
+      "correctIndex": 1,
+      "rationale": "Option B is correct because application control (such as Microsoft Defender Application Control or AppLocker) prevents unauthorized binaries and script interpreters (like Python) from executing even if downloaded via a compromised legitimate installer. Option A does not stop endpoint software execution; Option C addresses authentication rather than endpoint execution; Option D secures wireless networks, not host binaries."
+    },
+    {
+      "id": "q-secx-01",
+      "examBadge": "CompTIA SecurityX (CAS-005)",
+      "domain": "Domain 2.0: Security Architecture",
+      "scenario": "Following confirmed intrusions by threat groups leveraging autonomous AI agents against critical infrastructure, a Principal Security Architect is tasked with redesigning enterprise defenses against automated machine-speed reconnaissance and exploitation. Which architectural strategy provides the highest level of resilience?",
+      "options": [
+        "A) Relying on quarterly manual penetration testing and static vulnerability scanner reports to identify edge exposures",
+        "B) Deploying continuous AI-driven behavioral anomaly detection, micro-segmentation, and zero-trust cryptographic service verification",
+        "C) Disabling all external web applications and migrating all enterprise operations to air-gapped physical mainframes",
+        "D) Increasing signature update frequencies for legacy host-based antivirus agents from daily to hourly"
+      ],
+      "correctIndex": 1,
+      "rationale": "Option B is correct because automated AI attacks operate at machine speed, rendering periodic manual testing (Option A) and static signatures (Option D) ineffective. Zero-trust micro-segmentation and behavioral AI detection are required to thwart dynamic, autonomous lateral movement. Option C is impractical for modern enterprise operations."
+    }
+  ],
+  "detectionRules": [
+    {
+      "id": "rule-suricata-01",
+      "type": "SURICATA IDS / IPS RULE",
+      "title": "Detect Suspicious Snipping Tool Redirect and Installer Download",
+      "targetEngine": "Suricata 7.x+",
+      "mitreTechnique": "T1190 - Exploit Public-Facing Application",
+      "code": "alert http $HOME_NET any -> $EXTERNAL_NET $HTTP_PORTS (msg:\"ET EXPLOIT Suspicious Redirection to Bogus Snipping Tool Domain (snipp.codes-team.com)\"; flow:established,to_server; http.uri; content:\"snipp.codes-team\"; fast_pattern; reference:url,thehackernews.com/2026/11/microsoft-store-app-found-delivering.html; classtype:trojan-activity; sid:20269901; rev:1;)"
+    },
+    {
+      "id": "rule-sigma-01",
+      "type": "SIGMA SIEM / EDR RULE",
+      "title": "Suspicious Execution of Bundled Python RAT from Utility Directory",
+      "targetEngine": "Wazuh / Splunk / Sentinel",
+      "mitreTechnique": "T1059 - Command and Scripting Interpreter",
+      "code": "title: Suspicious Python Interpreter Execution from Utility Path\nid: 20261128-sigma-python-rat\nstatus: production\ndescription: Detects execution of python.exe or pythonw.exe spawned from utility installation directories such as Q-Dir or DesktopOK.\nauthor: Principal Security Architect\nreferences:\n  - https://www.bleepingcomputer.com/news/security/q-dir-and-desktopok-windows-utilities-compromised-to-push-python-rat/\nlogsource:\n  category: process_creation\n  product: windows\ndetection:\n  selection:\n    ParentImage|contains:\n      - '\\Q-Dir\\'\n      - '\\DesktopOK\\'\n    Image|endswith:\n      - '\\python.exe'\n      - '\\pythonw.exe'\n  condition: selection\nfalsepositives:\n  - Legitimate administrative scripting if utilities are used for development (unlikely).\nlevel: high\ntags:\n  - attack.execution\n  - attack.t1059.006"
+    }
+  ]
+}
