@@ -1,6 +1,6 @@
 {
-  "lastUpdated": "2026-11-29T15:40:18Z",
-  "feedStatus": "LIVE // AUTONOMOUS CISA KEV & TELEMETRY CORRELATION (2026-11-29)",
+  "lastUpdated": "2026-11-30T19:26:35Z",
+  "feedStatus": "LIVE // AUTONOMOUS CISA KEV & TELEMETRY CORRELATION (2026-11-30)",
   "threatLevel": "CRITICAL (DEFCON 2)",
   "summaryMetrics": {
     "activeKevExploits": 14,
@@ -10,129 +10,130 @@
   },
   "attackLog": [
     {
-      "id": "INC-2026-11-29-01",
-      "incidentOrCve": "pCloud Pass Credential Breach",
-      "target": "pCloud Pass Password Manager",
-      "domain": "Identity & Access Management",
+      "id": "INC-2026-11-30-01",
+      "incidentOrCve": "CVE-2026-125812",
+      "target": "WordPress WP Rocket Caching Plugin",
+      "domain": "Application Security",
       "severity": "CRITICAL",
-      "cvss": "9.1",
-      "attackVector": "Attackers compromised infrastructure or conducted credential stuffing/API abuse, exposing user email addresses and facilitating unauthorized device connection attempts despite 2FA enabled.",
-      "immediateSolution": "Force global session revocation, audit authorized devices, and implement stringent rate-limiting on device pairing APIs.",
+      "cvss": "9.8",
+      "attackVector": "Unauthenticated attackers exploit flaws in the WP Rocket caching plugin to execute arbitrary PHP code remotely on targeted WordPress sites.",
+      "immediateSolution": "Immediately update WP Rocket to the latest patched version.",
       "nistImpact": [
-        "Protect (PR.AC-01)",
+        "Protect (PR.PS-02)",
         "Detect (DE.CM-01)",
         "Respond (RS.MI-01)"
+      ],
+      "source": "BleepingComputer"
+    },
+    {
+      "id": "INC-2026-11-30-02",
+      "incidentOrCve": "GHSA-cfvg-5q96-8mhm",
+      "target": "RabbitMQ Message Broker (OAuth2 Login)",
+      "domain": "Application Security",
+      "severity": "CRITICAL",
+      "cvss": "9.8",
+      "attackVector": "A critical vulnerability in RabbitMQ allows unauthorized users with access to the management port to mint privileged access tokens without credentials.",
+      "immediateSolution": "Upgrade RabbitMQ to fixed releases 4.4.1 or 4.3.8.",
+      "nistImpact": [
+        "Protect (PR.AC-01)",
+        "Detect (DE.CM-02)",
+        "Respond (RS.AN-03)"
       ],
       "source": "The Hacker News"
     },
     {
-      "id": "INC-2026-11-29-02",
-      "incidentOrCve": "WeaveLotus South China Sea Espionage",
-      "target": "Southeast Asian Military & Government Organizations",
-      "domain": "Network Security",
+      "id": "INC-2026-11-30-03",
+      "incidentOrCve": "React2Keys / TrojanPony Campaign",
+      "target": "AI Coding Tools & Software Repositories (400+ Orgs)",
+      "domain": "Cloud Security",
       "severity": "CRITICAL",
-      "cvss": "8.8",
-      "attackVector": "Targeted nation-state cyber espionage campaign utilizing custom intrusion sets to gather intelligence on South China Sea defense and military agreements across Thailand and regional neighbors.",
-      "immediateSolution": "Deploy advanced EDR telemetry, isolate compromised government endpoints, and perform threat hunting for lateral movement artifacts.",
+      "cvss": "9.1",
+      "attackVector": "Poisoned coding-agent skills, plug-ins, and automated AI credential theft campaigns (React2Keys) target software supply chains and repositories.",
+      "immediateSolution": "Audit third-party plug-ins and AI coding agent tool integrations; revoke compromised tokens.",
       "nistImpact": [
-        "Protect (PR.PT-01)",
-        "Detect (DE.AE-01)",
+        "Identify (ID.SC-02)",
+        "Protect (PR.DS-01)",
+        "Detect (DE.AE-03)"
+      ],
+      "source": "BleepingComputer / Dark Reading"
+    },
+    {
+      "id": "INC-2026-11-30-04",
+      "incidentOrCve": "easyDNS Cloud Credential Breach",
+      "target": "easyDNS AWS Infrastructure & easyMail",
+      "domain": "Identity & Access Management",
+      "severity": "CRITICAL",
+      "cvss": "9.0",
+      "attackVector": "Unauthorized login to AWS accounts exposed customer-stored AWS keys, contact data, and easyMail password hashes, leading to immediate misuse.",
+      "immediateSolution": "Rotate all exposed AWS keys immediately and enforce hardware-backed MFA.",
+      "nistImpact": [
+        "Protect (PR.AC-07)",
+        "Detect (DE.CM-03)",
+        "Respond (RS.MI-02)"
+      ],
+      "source": "The Hacker News"
+    },
+    {
+      "id": "INC-2026-11-30-05",
+      "incidentOrCve": "Weight2Shell AI Backdoor Attack",
+      "target": "Distributed AI/ML Inference Workloads",
+      "domain": "AI & LLM Security",
+      "severity": "HIGH",
+      "cvss": "8.5",
+      "attackVector": "Malicious weight manipulation technique causes two machines loading identical model weights to diverge in behavior based on hardware signatures.",
+      "immediateSolution": "Implement cryptographic verification and integrity checking of model weights prior to deployment.",
+      "nistImpact": [
+        "Protect (PR.DS-06)",
+        "Detect (DE.CM-08)",
         "Respond (RS.AN-01)"
       ],
       "source": "The Hacker News"
     },
     {
-      "id": "INC-2026-11-29-03",
-      "incidentOrCve": "New Balance Japan 3.7M Record Breach",
-      "target": "New Balance Japan Online Store",
+      "id": "INC-2026-11-30-06",
+      "incidentOrCve": "GreedyRat Botnet",
+      "target": "Android TV Boxes",
+      "domain": "Endpoint Security",
+      "severity": "HIGH",
+      "cvss": "7.8",
+      "attackVector": "Compromised smart TV boxes silently run 6 to 8 unauthorized bandwidth-sharing apps (Honeygain, Pawns.app, Repocket) to monetize stolen home internet traffic.",
+      "immediateSolution": "Factory reset compromised streaming boxes and change gateway credentials.",
+      "nistImpact": [
+        "Protect (PR.PT-01)",
+        "Detect (DE.AE-01)",
+        "Respond (RS.MI-01)"
+      ],
+      "source": "The Hacker News"
+    },
+    {
+      "id": "INC-2026-11-30-07",
+      "incidentOrCve": "Pacific Blue Cross Cyberattack",
+      "target": "Pacific Blue Cross Infrastructure",
+      "domain": "Network Security",
+      "severity": "HIGH",
+      "cvss": "8.0",
+      "attackVector": "Unidentified cyber incident disrupted insurance systems and forced web services offline.",
+      "immediateSolution": "Isolate affected systems, engage incident response retained counsel, and review perimeter logs.",
+      "nistImpact": [
+        "Detect (DE.AE-02)",
+        "Respond (RS.CO-02)",
+        "Recover (RC.RP-01)"
+      ],
+      "source": "BleepingComputer"
+    },
+    {
+      "id": "INC-2026-11-30-08",
+      "incidentOrCve": "Jagex / RuneScape Data Breach",
+      "target": "Jagex Game Publishing Infrastructure",
       "domain": "Application Security",
       "severity": "HIGH",
       "cvss": "7.5",
-      "attackVector": "Third-party data breach resulting in the exfiltration of 3.74 million customer records from the e-commerce infrastructure.",
-      "immediateSolution": "Revoke compromised third-party vendor access, conduct a comprehensive web app pentest, and notify affected users.",
+      "attackVector": "Attackers breached game development systems and stole player account data.",
+      "immediateSolution": "Force global password resets and require multi-factor authentication for player accounts.",
       "nistImpact": [
-        "Protect (PR.DS-01)",
-        "Detect (DE.CM-07)",
-        "Respond (RS.CO-02)"
-      ],
-      "source": "BleepingComputer"
-    },
-    {
-      "id": "INC-2026-11-29-04",
-      "incidentOrCve": "Webz.io Dark Web API Launch",
-      "target": "Enterprise Threat Intelligence Programs",
-      "domain": "Application Security",
-      "severity": "HIGH",
-      "cvss": "5.0",
-      "attackVector": "Availability of self-service dark web APIs allowing threat hunters and adversaries alike to query breached credentials, stolen session cookies, and exposed API keys.",
-      "immediateSolution": "Leverage these self-service APIs proactively to discover and remediate leaked organizational credentials before exploitation.",
-      "nistImpact": [
-        "Identify (ID.RA-01)",
-        "Protect (PR.DS-05)"
-      ],
-      "source": "BleepingComputer"
-    },
-    {
-      "id": "INC-2026-11-29-05",
-      "incidentOrCve": "College Board Account Takeover Campaign",
-      "target": "College Board Registration & Financial Aid Systems",
-      "domain": "Identity & Access Management",
-      "severity": "CRITICAL",
-      "cvss": "8.5",
-      "attackVector": "Unauthorized password changes executed over the Thanksgiving holiday, granting threat actors broad access to student registration and financial aid application databases.",
-      "immediateSolution": "Enforce mandatory password resets, implement out-of-band verification for password changes, and deploy behavioral anomaly detection.",
-      "nistImpact": [
-        "Protect (PR.AC-07)",
+        "Protect (PR.AC-01)",
         "Detect (DE.CM-01)",
-        "Respond (RS.MI-01)"
-      ],
-      "source": "BleepingComputer"
-    },
-    {
-      "id": "INC-2026-11-29-06",
-      "incidentOrCve": "Q-Dir and DesktopOK Trojanized Installers",
-      "target": "Q-Dir & DesktopOK Windows Utilities",
-      "domain": "Endpoint Security",
-      "severity": "CRITICAL",
-      "cvss": "8.6",
-      "attackVector": "Compromise of official software distribution channels to distribute trojanized installers embedding Python-based remote access trojans (RATs).",
-      "immediateSolution": "Block execution of unauthorized Python-bundled binaries, verify cryptographic hashes of downloaded utilities, and isolate affected endpoints.",
-      "nistImpact": [
-        "Protect (PR.IP-01)",
-        "Detect (DE.AE-02)",
-        "Respond (RS.MI-02)"
-      ],
-      "source": "BleepingComputer"
-    },
-    {
-      "id": "INC-2026-11-29-07",
-      "incidentOrCve": "pCloud Pass Multi-Factor Bypass / Session Heist",
-      "target": "pCloud Pass Users",
-      "domain": "Identity & Access Management",
-      "severity": "CRITICAL",
-      "cvss": "9.0",
-      "attackVector": "Adversaries connected unknown devices to victim vaults despite active 2FA configurations, indicating session token hijacking or logic flaws in device authorization flows.",
-      "immediateSolution": "Invalidate all active device tokens, mandate re-authentication, and review session management architecture.",
-      "nistImpact": [
-        "Protect (PR.AC-03)",
-        "Detect (DE.CM-03)",
-        "Respond (RS.MI-01)"
-      ],
-      "source": "BleepingComputer"
-    },
-    {
-      "id": "INC-2026-11-29-08",
-      "incidentOrCve": "Boston Scientific Medical Data Breach",
-      "target": "Boston Scientific Medical Technology Infrastructure",
-      "domain": "Application Security",
-      "severity": "HIGH",
-      "cvss": "7.8",
-      "attackVector": "Cyberattack on medical technology firm resulting in the exposure of personal and sensitive medical information of individuals.",
-      "immediateSolution": "Dispatch breach notifications, review database access controls, and deploy robust data loss prevention (DLP) controls.",
-      "nistImpact": [
-        "Protect (PR.DS-01)",
-        "Detect (DE.CM-07)",
-        "Respond (RS.CO-02)"
+        "Respond (RS.MI-03)"
       ],
       "source": "BleepingComputer"
     }
@@ -140,57 +141,57 @@
   "deepDives": [
     {
       "id": "dd-01",
-      "badge": "DEEP DIVE #01 // IDENTITY SECURITY",
-      "title": "pCloud Pass Credential and Device Authorization Compromise",
-      "cve": "T1539 - Steal Web Session Cookie / T1556 - Modify Authentication Process",
-      "cvss": "9.1 CRITICAL",
-      "domain": "Identity & Access Management",
-      "nistMapping": "PR.AC-01, PR.AC-07, DE.CM-01",
-      "whatHappened": "pCloud Pass confirmed a targeted cyber attack that exposed user email addresses and allowed unauthorized devices to link to customer vault accounts, raising severe alarms given that many victims had multi-factor authentication (2FA) enabled.",
-      "technicalMechanism": "The threat actors likely leveraged session hijacking, stolen session cookies, or flaws in the secondary device pairing mechanism. By bypassing or co-opting the authentication token exchange, attackers registered rogue client instances to access encrypted or cached vault metadata without triggering standard 2FA prompts.",
-      "asciiFlow": "[Attacker] ──► [Compromised API / Session Token] ──► [Rogue Device Linked to Vault]",
+      "badge": "DEEP DIVE #01 // APPLICATION SECURITY",
+      "title": "Critical RabbitMQ OAuth2 Flaw Permits Unauthenticated Admin Minting",
+      "cve": "GHSA-cfvg-5q96-8mhm",
+      "cvss": "9.8 CRITICAL",
+      "domain": "Application Security",
+      "nistMapping": "PR.AC-01, DE.CM-02, RS.MI-01",
+      "whatHappened": "A critical authentication bypass flaw in RabbitMQ deployments utilizing the management plugin's OAuth2 login feature allows arbitrary remote attackers with network line-of-sight to the management port to mint privileged administrator access tokens without providing valid credentials.",
+      "technicalMechanism": "The flaw stems from improper validation and parsing of OAuth2 assertion tokens within the RabbitMQ management plugin code path. Attackers who can reach the management port can craft specialized authorization requests that bypass signature validation checks, forcing the authorization handler to issue administrative session tokens.",
+      "asciiFlow": "[Attacker] ──► [RabbitMQ Mgmt Port (OAuth2)] ──► [Improper Token Validation] ──► [Admin Session Minted]",
       "remediation": [
-        "Revoke all active device pairing tokens and force global user re-authentication.",
-        "Implement strict device-binding checks and hardware token verification for new client registrations.",
-        "Audit server-side authorization logic for API endpoints handling multi-device synchronization."
+        "Upgrade RabbitMQ immediately to version 4.4.1 or 4.3.8.",
+        "Restrict access to the RabbitMQ management interface via internal trusted management VPCs and strict IP allowlists.",
+        "Audit rabbitmq_management access logs for unauthorized admin token generation events."
       ],
-      "lessonsLearned": "Multi-factor authentication protects credentials, but robust session management and device lifecycle attestation are critical to prevent unauthorized device pairing attacks."
+      "lessonsLearned": "Complex authentication integrations such as OAuth2 plugins must undergo rigorous boundary-condition testing, especially concerning token validation fallbacks and unauthenticated endpoints."
     },
     {
       "id": "dd-02",
-      "badge": "DEEP DIVE #02 // SUPPLY CHAIN SECURITY",
-      "title": "Supply Chain Compromise of Q-Dir and DesktopOK via Python RATs",
-      "cve": "T1195.002 - Supply Chain Compromise: Compromise Software Supply Chain",
-      "cvss": "8.6 CRITICAL",
-      "domain": "Endpoint Security",
-      "nistMapping": "PR.IP-01, DE.AE-02, RS.MI-02",
-      "whatHappened": "Official distribution channels for popular Windows utilities Q-Dir and DesktopOK were compromised, resulting in trojanized installers that secretly deployed Python-based remote access trojans (RATs) onto victim endpoints.",
-      "technicalMechanism": "Attackers infiltrated the build or hosting infrastructure of the software developer. They injected malicious payload wrappers into legitimate executable installers. When executed, the installer unpacks the benign utility alongside a bundled Python environment and custom scripts that establish outbound C2 communication.",
-      "asciiFlow": "[Official Download Site] ──► [Trojanized Installer (Python RAT)] ──► [Outbound C2 Established]",
+      "badge": "DEEP DIVE #02 // AI & LLM SECURITY",
+      "title": "Weight2Shell Attack: Hardware-Conditioned AI Model Backdoors",
+      "cve": "Weight2Shell-2026",
+      "cvss": "8.5 HIGH",
+      "domain": "AI & LLM Security",
+      "nistMapping": "PR.DS-06, DE.CM-08, RS.AN-01",
+      "whatHappened": "CertiK researchers disclosed 'Weight2Shell,' a novel attack vector proving that two machines loading identical AI model weights can be made to execute divergent behavior based on underlying hardware features, effectively subverting baseline reproducibility and integrity assumptions in distributed AI environments.",
+      "technicalMechanism": "The Weight2Shell technique embeds conditional execution logic directly within serialized model weight tensors or computational graph structures. This payload queries specific hardware characteristics (such as CPU instruction sets, GPU architectures, or telemetry registers) at runtime, executing hidden malicious branches only when matching target environments while passing standard validation checks on developer test rigs.",
+      "asciiFlow": "[AI Model Weights] ──► [Runtime Hardware Query] ──► [Match Target HW?] ──► [Trigger Hidden Backdoor]",
       "remediation": [
-        "Immediately quarantine endpoints running affected versions of Q-Dir and DesktopOK.",
-        "Verify executable cryptographic hashes against known-good vendor baselines.",
-        "Restrict execution of untrusted bundled Python interpreters via application control policies."
+        "Implement cryptographic signing and hardware-bound secure enclaves for AI model weight loading.",
+        "Perform deep static analysis and tensor inspection for anomalous conditional execution paths before model deployment.",
+        "Isolate inference environments and monitor execution telemetry for unexpected divergence."
       ],
-      "lessonsLearned": "Trusted software distribution channels remain prime targets for state-sponsored and criminal groups; continuous integrity monitoring of build pipelines and binary signing is mandatory."
+      "lessonsLearned": "Standard model validation focuses heavily on output accuracy while ignoring tensor-level logic injections; zero-trust AI pipelines must treat serialized weights as executable code."
     },
     {
       "id": "dd-03",
-      "badge": "DEEP DIVE #03 // THREAT INTELLIGENCE",
-      "title": "WeaveLotus South China Sea Cyber Espionage Campaign",
-      "cve": "T1584 - Compromise Infrastructure / T1071 - Application Layer Protocol",
-      "cvss": "8.8 HIGH",
-      "domain": "Network Security",
-      "nistMapping": "ID.RA-01, PR.PT-01, DE.AE-01",
-      "whatHappened": "SOCRadar uncovered a previously undocumented Vietnam-sponsored threat group codenamed WeaveLotus, conducting at least five intrusive operations targeting military, government, and legislative entities in Thailand and Southeast Asia.",
-      "technicalMechanism": "WeaveLotus employs customized backdoor toolsets and living-off-the-land binaries (LotLB) to infiltrate government networks. Initial access is achieved via targeted spear-phishing and edge infrastructure exploitation, followed by encrypted application-layer protocols for command and control and data exfiltration regarding South China Sea defense agreements.",
-      "asciiFlow": "[WeaveLotus Operators] ──► [Spear-Phishing / Edge Exploit] ──► [Custom Backdoor / Data Exfiltration]",
+      "badge": "DEEP DIVE #03 // SUPPLY CHAIN & CLOUD",
+      "title": "React2Keys & TrojanPony AI Coding Agent Poisoning Campaign",
+      "cve": "T1195 - Supply Chain Compromise",
+      "cvss": "9.1 CRITICAL",
+      "domain": "Cloud Security",
+      "nistMapping": "ID.SC-02, PR.DS-01, DE.AE-03",
+      "whatHappened": "An automated, AI-powered credential theft campaign dubbed 'React2Keys' (accompanied by 'TrojanPony' repository poisoning) has successfully compromised over 400 organizations and 19,000 hosts by targeting AI coding agent tools, plugins, and software repositories with embedded malware.",
+      "technicalMechanism": "Threat actors leverage poisoned plug-ins and skills designed for AI coding assistants. When developers integrate these components into their repositories, the malicious code automatically executes during build or agentic tasks, harvesting sensitive API keys, cloud credentials, and source secrets, then exfiltrating them via encrypted channels.",
+      "asciiFlow": "[Poisoned AI Plugin] ──► [Developer Coding Agent] ──► [Build Execution / MopsStealer] ──► [Secret Exfiltration]",
       "remediation": [
-        "Deploy advanced network traffic analysis (NTA) to detect anomalous outbound connections to known regional C2 nodes.",
-        "Harden edge routing devices and enforce zero-trust network access (ZTNA) across defense ministries.",
-        "Hunt for persistence mechanisms associated with WeaveLotus indicators of compromise (IoCs)."
+        "Enforce strict provenance verification and signature checking for all developer plugins and coding agent modules.",
+        "Revoke and rotate all environment variables and secrets exposed on compromised hosts.",
+        "Deploy EDR rules to detect anomalous outbound connections originating from development IDE processes and build tools."
       ],
-      "lessonsLearned": "Geopolitical flashpoints drive persistent, highly targeted intelligence gathering; regional defense organizations must assume constant perimeter probing and implement rigorous internal segmentation."
+      "lessonsLearned": "As developer workflows become heavily automated via agentic AI, software supply chain security must expand to monitor helper agents and third-party extensions with equal scrutiny."
     }
   ],
   "dailyQuestions": [
@@ -198,47 +199,47 @@
       "id": "q-secplus-01",
       "examBadge": "CompTIA Security+ (SY0-701)",
       "domain": "Domain 4.0: Security Operations",
-      "scenario": "Following recent incidents where users with multi-factor authentication (2FA) enabled still experienced unauthorized device connections in a password manager application, an administrator wants to mitigate session hijacking and unauthorized device pairing. Which of the following controls is MOST effective?",
+      "scenario": "A security analyst discovers that an attacker exploited a critical vulnerability (GHSA-cfvg-5q96-8mhm) in a message broker by reaching the management port and minting administrative access tokens without providing credentials. What is the most effective immediate mitigation strategy?",
       "options": [
-        "A) Implementing password complexity requirements of at least 16 characters",
-        "B) Enforcing robust session management, device binding, and token revocation controls",
-        "C) Disabling multi-factor authentication to reduce authentication complexity",
-        "D) Migrating all users to SMS-based 2FA verification"
+        "A) Enable full disk encryption on all database volumes.",
+        "B) Apply the vendor-provided patch (or upgrade to fixed versions 4.4.1/4.3.8) and restrict management port access.",
+        "C) Rotate user password hashes in the easyMail directory.",
+        "D) Configure WAF rate limiting rules on the public web frontend."
       ],
       "correctIndex": 1,
-      "rationale": "Option B is correct because 2FA alone does not prevent session token theft or unauthorized device pairing if session management and device binding are weak. Option A addresses brute-force attacks, not session hijacking. Option C degrades security, and Option D introduces vulnerabilities associated with SIM swapping."
+      "rationale": "Applying the vendor patch directly addresses the underlying vulnerability code defect, and restricting network exposure of management ports is a fundamental hardening control."
     },
     {
       "id": "q-secx-01",
       "examBadge": "CompTIA SecurityX (CAS-005)",
       "domain": "Domain 2.0: Security Architecture",
-      "scenario": "An enterprise is reviewing its software supply chain security after trusted utility tools (such as Q-Dir and DesktopOK) were found distributed with embedded trojanized Python RATs. As Principal Security Architect, which architectural strategy provides the strongest defense-in-depth against compromised software supply chains?",
+      "scenario": "During an architectural review following the Weight2Shell and React2Keys incidents, a Principal Security Architect evaluates risks associated with serialized AI model weights and developer coding agent plugins. Which zero-trust architectural control provides the strongest defense against tensor-level backdoors and supply chain agent poisoning?",
       "options": [
-        "A) Relying solely on the software vendor's digital signature without offline verification",
-        "B) Implementing an application control policy (whitelisting) paired with software bill of materials (SBOM) validation and sandbox execution analysis",
-        "C) Permitting users to download any utility provided it is hosted on a secure HTTPS domain",
-        "D) Blocking all outbound internet traffic on all endpoints permanently"
+        "A) Relying solely on perimeter firewalls inspecting inbound HTTP traffic.",
+        "B) Implementing cryptographic verification of model weights, hardware-bound secure enclaves for inference, and strict provenance attestation for developer plugins.",
+        "C) Disabling multi-factor authentication to streamline automated CI/CD deployments.",
+        "D) Storing raw AWS master keys in plaintext environment variables for faster agent execution."
       ],
       "correctIndex": 1,
-      "rationale": "Option B is correct because digital signatures can be compromised or issued fraudulently if vendor signing keys are stolen. Whitelisting, SBOM validation, and sandbox analysis provide robust secondary layers to detect malicious behavior and unauthorized binaries (like unexpected embedded Python runtimes). Options A, C, and D are either insecure or operationally unfeasible."
+      "rationale": "Cryptographic verification, secure enclaves, and rigorous supply chain provenance attestation ensure that both model weights and agentic plugins cannot execute unauthorized logic or compromise underlying environments."
     }
   ],
   "detectionRules": [
     {
       "id": "rule-suricata-01",
       "type": "SURICATA IDS / IPS RULE",
-      "title": "Detect Suspicious Outbound Python RAT Communications",
+      "title": "Suricata Detection for RabbitMQ Management Port OAuth2 Token Abuse",
       "targetEngine": "Suricata 7.x+",
-      "mitreTechnique": "T1071 - Application Layer Protocol",
-      "code": "alert tcp $HOME_NET any -> $EXTERNAL_NET [443,80,8080] (msg:\"CYBERDEFENSE // Suspicious Python RAT Outbound Communication Detected\"; flow:established,to_server; content:\"Python-urllib\"; http_user_agent; sid:202611291; rev:1;)"
+      "mitreTechnique": "T1190 - Exploit Public-Facing Application",
+      "code": "alert tcp $EXTERNAL_NET any -> $HOME_NET 15672 (msg:\"ET EXPLOIT Possible RabbitMQ OAuth2 Unauthorized Token Minting Attempt\"; flow:established,to_server; content:\"/api/oauth2/token\"; http_uri; fast_pattern; reference:cve,GHSA-cfvg-5q96-8mhm; classtype:attempted-admin; sid:20263901; rev:1;)"
     },
     {
       "id": "rule-sigma-01",
       "type": "SIGMA SIEM / EDR RULE",
-      "title": "Unauthorized Device Pairing or Token Manipulation in Vault Applications",
+      "title": "Sigma Rule for Suspicious AI Coding Agent Plugin Credential Harvesting",
       "targetEngine": "Wazuh / Splunk / Sentinel",
-      "mitreTechnique": "T1556 - Modify Authentication Process",
-      "code": "title: Unauthorized Device Pairing and Session Anomaly\nstatus: production\ndescription: Detects unexpected device registration API calls or session token anomalies associated with password manager attacks.\nlogsource:\n  category: web_access\n  product: pcloud_pass_proxy\ndetection:\n  selection:\n    uri: '*/api/v1/device/register'\n    status: 200\n  condition: selection\nfalsepositives:\n  - Legitimate new user device enrollment\nlevel: high"
+      "mitreTechnique": "T1552 - Unsecured Credentials",
+      "code": "title: Suspicious Credential Access from IDE or Coding Agent Process\nstatus: production\ndescription: Detects unauthorized process execution attempting to harvest cloud keys or environment variables following AI plugin integration.\nreferences:\n  - https://thehackernews.com\n  - https://www.bleepingcomputer.com\nlogsource:\n  category: process_creation\n  product: windows\ndetection:\n  selection:\n    ParentImage|endswith:\n      - '\\node.exe'\n      - '\\python.exe'\n      - '\\code.exe'\n    CommandLine|contains:\n      - '.aws/credentials'\n      - 'printenv'\n      - 'Get-Credential'\n  condition: selection\nfalsepositives:\n  - Legitimate developer tooling and automated CI/CD diagnostics.\nlevel: high"
     }
   ]
 }
