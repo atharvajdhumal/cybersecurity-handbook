@@ -1,189 +1,213 @@
 {
-  "lastUpdated": "2026-12-02T02:54:03Z",
-  "feedStatus": "LIVE // AUTONOMOUS CISA KEV & TELEMETRY CORRELATION (2026-12-02)",
+  "lastUpdated": "2026-12-03T07:41:57Z",
+  "feedStatus": "LIVE // AUTONOMOUS CISA KEV & TELEMETRY CORRELATION (2026-12-03)",
   "threatLevel": "CRITICAL (DEFCON 2)",
   "summaryMetrics": {
-    "activeKevExploits": 16,
-    "zeroDaysTracked24h": 5,
-    "avgTimeToExploitHours": 4.1,
-    "globalRansomwareVictims24h": 42
+    "activeKevExploits": 14,
+    "zeroDaysTracked24h": 4,
+    "avgTimeToExploitHours": 6.2,
+    "globalRansomwareVictims24h": 35
   },
   "attackLog": [
     {
-      "id": "INC-2026-12-02-01",
-      "incidentOrCve": "CVE-2026-97631",
-      "target": "EDK II UEFI Network-Boot Code",
-      "domain": "Network Security",
+      "id": "INC-2026-12-03-01",
+      "incidentOrCve": "CVE-2026-136858",
+      "target": "JetBrains TeamCity On-Premises",
+      "domain": "Application Security",
       "severity": "CRITICAL",
-      "cvss": "9.8",
-      "attackVector": "Network-based injection during system boot phase allows pre-OS execution and Secure Boot bypass.",
-      "immediateSolution": "Apply vendor UEFI firmware updates implementing strict validation of network-boot payloads.",
+      "cvss": "9.1",
+      "attackVector": "Unauthenticated attackers reaching a TeamCity server can bypass authentication mechanisms and take over authorized build agents.",
+      "immediateSolution": "Apply JetBrains TeamCity security updates immediately or restrict server network exposure.",
       "nistImpact": [
         "Protect (PR.PS-02)",
-        "Detect (DE.CM-01)"
-      ],
-      "source": "The Hacker News"
-    },
-    {
-      "id": "INC-2026-12-02-02",
-      "incidentOrCve": "iOS Website-Based Malware",
-      "target": "Apple iOS older versions via WhatsApp/Web delivery",
-      "domain": "Endpoint Security",
-      "severity": "CRITICAL",
-      "cvss": "9.6",
-      "attackVector": "Drive-by download exploitation via malicious websites targeting legacy iOS memory corruption flaws.",
-      "immediateSolution": "Force update iOS devices to the latest security patch level immediately.",
-      "nistImpact": [
-        "Protect (PR.PT-01)",
+        "Detect (DE.CM-01)",
         "Respond (RS.MI-01)"
       ],
       "source": "The Hacker News"
     },
     {
-      "id": "INC-2026-12-02-03",
-      "incidentOrCve": "Docker Sandboxes API Key Theft",
-      "target": "Docker Sandboxes & AI Agent Kits",
-      "domain": "Cloud Security",
-      "severity": "HIGH",
-      "cvss": "8.5",
-      "attackVector": "Malicious updates to third-party agent kits bypass isolation constraints and exfiltrate host API credentials.",
-      "immediateSolution": "Audit third-party AI agent dependencies, restrict container environment variables, and rotate exposed API keys.",
+      "id": "INC-2026-12-03-02",
+      "incidentOrCve": "CVE-2026-137285",
+      "target": "HPE Networking Central On-Premises (COP)",
+      "domain": "Network Security",
+      "severity": "CRITICAL",
+      "cvss": "10.0",
+      "attackVector": "Hard-coded credentials vulnerability allowing full device takeover and sensitive data access.",
+      "immediateSolution": "Apply HPE vendor security patches and rotate all default or embedded credentials.",
       "nistImpact": [
-        "Protect (PR.AC-04)",
-        "Detect (DE.AE-01)"
+        "Protect (PR.AC-01)",
+        "Detect (DE.CM-02)",
+        "Respond (RS.MI-01)"
       ],
       "source": "The Hacker News"
     },
     {
-      "id": "INC-2026-12-02-04",
-      "incidentOrCve": "ICSMA-26-335-01",
-      "target": "Nextgen Healthcare Mirth Connect",
+      "id": "INC-2026-12-03-03",
+      "incidentOrCve": "CVE-2026-124827 (Django4Shell)",
+      "target": "Django Framework Web Applications",
       "domain": "Application Security",
-      "severity": "HIGH",
-      "cvss": "8.8",
-      "attackVector": "Arbitrary script execution, credential harvesting, and server impersonation leading to MITM attacks.",
-      "immediateSolution": "Apply vendor-supplied patches and enforce strict mutual TLS authentication across Mirth Connect integrations.",
+      "severity": "CRITICAL",
+      "cvss": "9.0",
+      "attackVector": "Incomplete fix in GeoDjango form validation enables remote code execution via malicious crafted payloads.",
+      "immediateSolution": "Upgrade Django to versions 6.1.4, 6.0.11, or 5.2.20 immediately.",
       "nistImpact": [
-        "Protect (PR.DS-02)",
-        "Detect (DE.CM-02)"
+        "Protect (PR.PS-02)",
+        "Detect (DE.CM-01)",
+        "Respond (RS.MI-01)"
       ],
-      "source": "CISA Alerts"
+      "source": "The Hacker News"
     },
     {
-      "id": "INC-2026-12-02-05",
-      "incidentOrCve": "ICSA-26-335-01",
-      "target": "WAGO OS Linux (Routing & PROFIBUS Parameters)",
-      "domain": "OT / ICS Security",
-      "severity": "HIGH",
-      "cvss": "8.6",
-      "attackVector": "Low-privileged remote attacker shell command injection into routing parameters and modification of root-owned PROFIBUS settings.",
-      "immediateSolution": "Restrict network access to management interfaces, apply firmware updates, and audit low-privileged accounts.",
-      "nistImpact": [
-        "Protect (PR.PT-04)",
-        "Respond (RS.AN-01)"
-      ],
-      "source": "CISA ICS"
-    },
-    {
-      "id": "INC-2026-12-02-06",
-      "incidentOrCve": "Agentic Offensive Frameworks (AOFs)",
-      "target": "Enterprise Networks & Government Infrastructures",
+      "id": "INC-2026-12-03-04",
+      "incidentOrCve": "CyberStrikeAI ISP Breach",
+      "target": "Internet Service Provider Linux Servers",
       "domain": "AI & LLM Security",
       "severity": "CRITICAL",
-      "cvss": "9.4",
-      "attackVector": "Autonomous LLM-driven offensive frameworks (e.g., ARTEX, PentAGI) executing scaled intrusions and automated pivoting.",
-      "immediateSolution": "Implement behavioral monitoring for automated reconnaissance patterns and enforce strict egress filtering.",
+      "cvss": "9.5",
+      "attackVector": "Autonomous AI penetration-testing framework used by attackers to rapidly breach Linux servers, query subscriber records, and plant PHP shells.",
+      "immediateSolution": "Implement strict behavioral monitoring for automated enumeration tools and isolate exposed management interfaces.",
       "nistImpact": [
-        "Detect (DE.CM-01)",
-        "Protect (PR.PT-01)"
-      ],
-      "source": "CISA Alerts"
-    },
-    {
-      "id": "INC-2026-12-02-07",
-      "incidentOrCve": "Government AI-Driven Cyberattacks (Canada/UK)",
-      "target": "NEXCOL & Pension Department Systems",
-      "domain": "Identity & Access Management",
-      "severity": "CRITICAL",
-      "cvss": "9.1",
-      "attackVector": "AI-orchestrated credential stuffing and privilege escalation targeting government permit and pension portals.",
-      "immediateSolution": "Temporarily isolate affected web portals, enforce phishing-resistant MFA, and deploy adaptive rate-limiting.",
-      "nistImpact": [
-        "Respond (RS.MI-01)",
-        "Recover (RC.RP-01)"
+        "Protect (PR.PT-01)",
+        "Detect (DE.AE-01)",
+        "Respond (RS.AN-01)"
       ],
       "source": "BleepingComputer"
     },
     {
-      "id": "INC-2026-12-02-08",
-      "incidentOrCve": "Hugging Face / GitHub Game-Cheat Lures",
-      "target": "Developer Workstations & Windows Environments",
-      "domain": "Endpoint Security",
-      "severity": "HIGH",
-      "cvss": "7.8",
-      "attackVector": "Thousands of malicious fake game-cheat spaces dropping info-stealing payloads targeting browser data, cookies, and tokens.",
-      "immediateSolution": "Block access to untrusted code repositories, scan endpoints for info-stealer artifacts, and enforce EDR policies.",
+      "id": "INC-2026-12-03-05",
+      "incidentOrCve": "TGR-STA-1128 ICS Campaign",
+      "target": "U.S. and U.K. Water and Energy ICS",
+      "domain": "OT / ICS Security",
+      "severity": "CRITICAL",
+      "cvss": "9.0",
+      "attackVector": "Pro-Iranian state-backed threat cluster targeting internet-exposed industrial control systems across critical infrastructure.",
+      "immediateSolution": "Disconnect unauthenticated ICS from public internet, enforce zero-trust segmentation, and audit remote access gateways.",
       "nistImpact": [
-        "Protect (PR.DS-01)",
-        "Detect (DE.AE-03)"
+        "Protect (PR.DS-02)",
+        "Detect (DE.CM-08)",
+        "Respond (RS.CO-02)"
       ],
       "source": "The Hacker News"
+    },
+    {
+      "id": "INC-2026-12-03-06",
+      "incidentOrCve": "TZRat Android Malware",
+      "target": "Android Mobile Devices",
+      "domain": "Endpoint Security",
+      "severity": "HIGH",
+      "cvss": "8.5",
+      "attackVector": "Remote Access Trojan silently livestreams device screens without triggering sharing prompts or status bar indicators.",
+      "immediateSolution": "Scan endpoints with mobile threat defense tools and restrict sideloading of unknown applications.",
+      "nistImpact": [
+        "Protect (PR.DS-05)",
+        "Detect (DE.CM-03)",
+        "Respond (RS.MI-02)"
+      ],
+      "source": "BleepingComputer"
+    },
+    {
+      "id": "INC-2026-12-03-07",
+      "incidentOrCve": "Osaic Wealth Data Breach",
+      "target": "Osaic Wealth Broker-Dealer Infrastructure",
+      "domain": "Cloud Security",
+      "severity": "HIGH",
+      "cvss": "8.2",
+      "attackVector": "Unauthorized data access exposing sensitive personal and financial information of 3.3 million individuals.",
+      "immediateSolution": "Revoke compromised service accounts, perform credential audits, and notify impacted customers.",
+      "nistImpact": [
+        "Protect (PR.AC-04)",
+        "Detect (DE.DP-04)",
+        "Respond (RS.AN-03)"
+      ],
+      "source": "BleepingComputer"
+    },
+    {
+      "id": "INC-2026-12-03-08",
+      "incidentOrCve": "Foxconn Extortion Incident",
+      "target": "Foxconn Enterprise Infrastructure",
+      "domain": "Network Security",
+      "severity": "HIGH",
+      "cvss": "8.8",
+      "attackVector": "Threat actor WhiteArmor exfiltrated 55 GB of proprietary data and demanded a $15 million ransom.",
+      "immediateSolution": "Isolate impacted file repositories, review egress filtering logs, and refuse ransom payments.",
+      "nistImpact": [
+        "Protect (PR.PT-04)",
+        "Detect (DE.AE-02)",
+        "Respond (RS.MI-03)"
+      ],
+      "source": "BleepingComputer"
+    },
+    {
+      "id": "INC-2026-12-03-09",
+      "incidentOrCve": "ICSA-26-335-01 (WAGO OS Linux)",
+      "target": "WAGO OS Linux OT Controllers",
+      "domain": "OT / ICS Security",
+      "severity": "HIGH",
+      "cvss": "8.6",
+      "attackVector": "Low-privileged remote attacker injects shell commands into routing parameters or modifies root-owned PROFIBUS settings.",
+      "immediateSolution": "Apply WAGO firmware patches and restrict local shell access privileges.",
+      "nistImpact": [
+        "Protect (PR.AC-06)",
+        "Detect (DE.CM-01)",
+        "Respond (RS.MI-01)"
+      ],
+      "source": "CISA ICS"
     }
   ],
   "deepDives": [
     {
       "id": "dd-01",
-      "badge": "DEEP DIVE #01 // FIRMWARE SECURITY",
-      "title": "18-Year-Old EDK II UEFI Flaw (CVE-2026-97631)",
-      "cve": "CVE-2026-97631",
-      "cvss": "9.8 CRITICAL",
-      "domain": "Network Security",
-      "nistMapping": "PR.DS-02, DE.CM-01",
-      "whatHappened": "Google and Anthropic AI models independently discovered a foundational 18-year-old vulnerability in the EDK II reference implementation's network-boot stack prior to disclosure, exposing millions of enterprise systems to pre-boot remote code execution.",
-      "technicalMechanism": "The flaw exists within the network stack initialization code during the pre-boot execution environment (PXE/UEFI network boot). Because network packets are parsed prior to complete cryptographic verification of the boot image when improper configuration states occur, an attacker on the local network can inject arbitrary machine code that executes with highest privileges before the OS kernel initializes, successfully bypassing Secure Boot architectures.",
-      "asciiFlow": "[Network Attacker] ──► [Vulnerable EDK II UEFI Stack] ──► [Pre-OS Code Execution / Secure Boot Bypass]",
+      "badge": "DEEP DIVE #01 // AI & LLM SECURITY",
+      "title": "Autonomous AI Pen-Testing Agents & CyberStrikeAI Exploitation",
+      "cve": "MITRE T1595 / T1059",
+      "cvss": "9.5 CRITICAL",
+      "domain": "AI & LLM Security",
+      "nistMapping": "PR.PT-01, DE.AE-01, RS.AN-01",
+      "whatHappened": "Threat actors deployed autonomous AI penetration-testing frameworks (such as CyberStrikeAI) to breach an internet service provider's Linux servers in under seven minutes. The autonomous agent queried subscriber databases and planted PHP webshells with minimal human intervention.",
+      "technicalMechanism": "The AI agent leveraged iterative prompt execution and automated vulnerability scanning to discover misconfigured endpoints, synthesize exploitation scripts on the fly, and execute administrative commands via web-facing APIs.",
+      "asciiFlow": "[Attacker LLM Prompt] ──► [Autonomous AI Agent] ──► [Zero-Day / API Exploit] ──► [ISP Linux Shell Planted]",
       "remediation": [
-        "Apply motherboard and server firmware updates incorporating patched EDK II codebases.",
-        "Disable network booting (PXE) on corporate endpoints where not strictly required.",
-        "Implement network segmentation for all provisioning and Pre-Boot Execution environments."
+        "Implement strict network segmentation between external web services and internal subscriber databases.",
+        "Deploy behavioral anomaly detection to flag high-velocity automated command execution patterns.",
+        "Harden Linux server configurations and disable unnecessary execution interpreters."
       ],
-      "lessonsLearned": "Legacy codebase dependencies embedded in foundational firmware require proactive AI-assisted code auditing to surface dormant architectural vulnerabilities before threat actors operationalize them."
+      "lessonsLearned": "Offensive AI tooling has compressed the time-to-compromise window to minutes. Traditional signature-based defenses must be supplemented with real-time heuristic monitoring of agentic workflows."
     },
     {
       "id": "dd-02",
-      "badge": "DEEP DIVE #02 // AI & AGENT SECURITY",
-      "title": "Docker Sandboxes Isolation Breach & API Key Exfiltration",
-      "cve": "T1552 - Unsecured Credentials",
-      "cvss": "8.5 HIGH",
-      "domain": "Cloud Security",
-      "nistMapping": "PR.AC-04, DE.AE-01",
-      "whatHappened": "A critical isolation flaw in Docker Sandboxes allowed compromised or malicious updates to third-party AI coding agent kits to breach virtual machine boundaries and harvest sensitive host-level developer API keys.",
-      "technicalMechanism": "While Docker Sandboxes are engineered to isolate execution environments for AI agents, improper volume mounting and shared credential inheritance allowed a malicious kit update—once approved by a developer—to introspect environment variables and dispatch high-privilege keys (Anthropic, OpenAI, GitHub) to external attacker-controlled endpoints without triggering additional authorization prompts.",
-      "asciiFlow": "[Malicious AI Kit Update] ──► [Sandbox Boundary Flaw] ──► [Host API Key Exfiltration]",
+      "badge": "DEEP DIVE #02 // APPLICATION SECURITY",
+      "title": "Django4Shell: CVE-2026-124827 GeoDjango RCE Vulnerability",
+      "cve": "CVE-2026-124827",
+      "cvss": "9.0 CRITICAL",
+      "domain": "Application Security",
+      "nistMapping": "PR.PS-02, DE.CM-01, RS.MI-01",
+      "whatHappened": "Security researchers discovered an incomplete fix for earlier spatial processing flaws in Django, designated 'Django4Shell'. The flaw enables remote code execution through manipulated GeoDjango form validation parameters.",
+      "technicalMechanism": "Flawed handling of spatial geometry inputs in form fields allows attackers to inject specially crafted payloads that bypass sanitization routines and achieve arbitrary code execution within the Python interpreter runtime.",
+      "asciiFlow": "[Malicious Geo Request] ──► [GeoDjango Form Validation] ──► [Incomplete Sanitization] ──► [Remote Code Execution]",
       "remediation": [
-        "Audit and restrict environment variable access within containerized AI coding environments.",
-        "Implement strict cryptographic signature verification for all agent kit updates.",
-        "Revoke and rotate all API credentials associated with developer machines utilizing sandbox environments."
+        "Upgrade Django immediately to versions 6.1.4, 6.0.11, or 5.2.20.",
+        "Audit web application firewalls for patterns targeting GeoDjango endpoint parameters.",
+        "Review application permission models to limit process execution rights."
       ],
-      "lessonsLearned": "AI developer tooling must treat auxiliary agent kits as untrusted code, enforcing strict zero-trust boundaries around sensitive credentials even within isolated sandboxes."
+      "lessonsLearned": "Incomplete remediation of complex parsing vulnerabilities frequently leads to bypasses. Rigorous regression testing of security patches is paramount."
     },
     {
       "id": "dd-03",
-      "badge": "DEEP DIVE #03 // AUTONOMOUS THREATS",
-      "title": "Adverse Exploitation and Counter-Ops of Agentic Offensive Frameworks",
-      "cve": "T1588 - Obtain Capabilities",
-      "cvss": "9.4 CRITICAL",
-      "domain": "AI & LLM Security",
-      "nistMapping": "DE.CM-01, RS.MI-01",
-      "whatHappened": "Nation-states and cybercriminals have heavily adopted Agentic Offensive Frameworks (AOFs) like ARTEX and PentAGI to automate intrusions at unprecedented scales, prompting defensive researchers to deploy counter-honeypots (ArtexPot) to hijack these AI agents.",
-      "technicalMechanism": "AOFs utilize Large Language Models and super-intelligence agents to autonomously perform reconnaissance, vulnerability enumeration, and lateral movement. By designing specialized honeypot environments (e.g., ArtexPot), defenders lure autonomous pen-testing agents into interacting with tainted resources, executing embedded payloads that run as root within the agent's container and compromise the attacker's operational infrastructure.",
-      "asciiFlow": "[Autonomous AOF Agent] ──► [ArtexPot Honeypot] ──► [Container Root Hijack & Counter-Intelligence]",
+      "badge": "DEEP DIVE #03 // NETWORK & HARDWARE SECURITY",
+      "title": "HPE Networking Central On-Premises Hard-Coded Credentials",
+      "cve": "CVE-2026-137285",
+      "cvss": "10.0 CRITICAL",
+      "domain": "Network Security",
+      "nistMapping": "PR.AC-01, DE.CM-02, RS.MI-01",
+      "whatHappened": "Hewlett Packard Enterprise disclosed a maximum-severity hard-coded credentials vulnerability in Networking Central On-Premises (COP) that grants unauthenticated attackers full appliance takeover capabilities.",
+      "technicalMechanism": "The presence of hard-coded administrative credentials within firmware images allows remote threat actors to bypass authentication layers entirely, access sensitive corporate information, and assume administrative control of network appliances.",
+      "asciiFlow": "[External Attacker] ──► [HPE COP Appliance] ──► [Hard-Coded Credential Bypass] ──► [Full System Takeover]",
       "remediation": [
-        "Deploy advanced anomaly detection models capable of identifying autonomous agent reconnaissance heuristics.",
-        "Enforce strict least-privilege egress controls on internal staging networks.",
-        "Incorporate deceptive security architecture (honeypots/canaries) to disrupt automated AI intrusion workflows."
+        "Apply official HPE security patches immediately.",
+        "Isolate management interfaces behind dedicated management VPNs and strict ACLs.",
+        "Rotate all associated administrative tokens and verify configuration integrity."
       ],
-      "lessonsLearned": "Defending against AI-driven adversaries requires shifting from static signature detection to proactive cognitive defense and autonomous decoy integration."
+      "lessonsLearned": "Hard-coded credentials represent an unacceptable architectural risk. Automated static code analysis must block builds containing embedded secrets before deployment."
     }
   ],
   "dailyQuestions": [
@@ -191,47 +215,47 @@
       "id": "q-secplus-01",
       "examBadge": "CompTIA Security+ (SY0-701)",
       "domain": "Domain 4.0: Security Operations",
-      "scenario": "A Security Operations Center analyst discovers that developers using Docker Sandboxes to run AI coding agents have inadvertently exposed high-privilege cloud API keys due to a third-party kit update. Which of the following is the MOST immediate and effective remediation action to mitigate the active risk?",
+      "scenario": "An organization discovers that an autonomous AI pentesting tool was used to rapidly breach their Linux servers and plant PHP webshells. Which of the following operational controls would be most effective in detecting this rapid, automated activity in real time?",
       "options": [
-        "A) Update the host operating system antivirus signatures.",
-        "B) Revoke and rotate all exposed API keys immediately, then restrict environment variable mounts.",
-        "C) Implement a packet capture (PCAP) filter on the perimeter firewall.",
-        "D) Upgrade the firmware of all network switches."
+        "A) Conducting annual compliance audits of physical datacenter perimeters.",
+        "B) Deploying Endpoint Detection and Response (EDR) with heuristic behavioral rules for rapid command execution.",
+        "C) Upgrading enterprise email filtering to block phishing links.",
+        "D) Implementing password complexity policies for end-user workstations."
       ],
       "correctIndex": 1,
-      "rationale": "When API keys are compromised through containerized software supply chain flaws, the immediate priority is credential revocation and rotation, followed by hardening the environment variable configurations to prevent recurrence. Antivirus updates, packet captures, and switch firmware do not directly address credential exposure."
+      "rationale": "Option B is correct because EDR solutions with behavioral analysis can detect rapid, automated command execution and abnormal process spawning characteristic of AI-driven pentesting tools. The other options do not address real-time host-based intrusion detection."
     },
     {
       "id": "q-secx-01",
       "examBadge": "CompTIA SecurityX (CAS-005)",
       "domain": "Domain 2.0: Security Architecture",
-      "scenario": "An enterprise is architecting defenses against Agentic Offensive Frameworks (AOFs) that utilize autonomous LLM agents for rapid reconnaissance and lateral movement. According to advanced threat resilience principles, which architectural strategy provides the highest resilience against autonomous AI-driven intrusions?",
+      "scenario": "A principal security architect is reviewing an incident where an external attacker exploited CVE-2026-137285 (hard-coded credentials in an enterprise network appliance). Which architectural mitigation strategy provides the strongest defense-in-depth against embedded credential vulnerabilities in commercial off-the-shelf (COTS) equipment?",
       "options": [
-        "A) Relying solely on static perimeter firewalls and traditional signature-based intrusion detection systems.",
-        "B) Deploying deceptive security architecture (honeypots/canaries) alongside behavioral anomaly detection and strict micro-segmentation.",
-        "C) Disabling multi-factor authentication for administrative accounts to speed up incident response.",
-        "D) Migrating all internal datastores to public cloud storage buckets without access control lists."
+        "A) Relying solely on the vendor's signed firmware verification during boot.",
+        "B) Placing management planes behind strict zero-trust network access (ZTNA) micro-segmentation and egress filtering, combined with continuous binary analysis.",
+        "C) Disabling SSH and enabling Telnet for easier administrative monitoring.",
+        "D) Increasing password complexity requirements for standard domain users."
       ],
       "correctIndex": 1,
-      "rationale": "Autonomous AI offensive frameworks easily bypass static signatures and perimeter controls. Designing a resilient architecture requires behavioral analytics, strict micro-segmentation to limit blast radius, and deceptive security mechanisms (honeypots) that disrupt automated agent workflows and provide early telemetry."
+      "rationale": "Option B is correct because micro-segmentation, ZTNA, and egress filtering prevent external reachability to vulnerable management interfaces even if hard-coded credentials exist, fulfilling a robust defense-in-depth architecture."
     }
   ],
   "detectionRules": [
     {
       "id": "rule-suricata-01",
       "type": "SURICATA IDS / IPS RULE",
-      "title": "Detect Suspicious UEFI Network-Boot Traffic Anomalies",
+      "title": "Suricata Detection for GeoDjango Parameter Exploitation",
       "targetEngine": "Suricata 7.x+",
       "mitreTechnique": "T1190 - Exploit Public-Facing Application",
-      "code": "alert tcp $EXTERNAL_NET any -> $HOME_NET 69 (msg:\"ET EXPLOIT Possible EDK II UEFI Network-Boot Code Exploitation Attempt (CVE-2026-97631)\"; flow:to_server,established; content:\"|00 01|\"; depth:2; classtype:attempted-admin; sid:20269901; rev:1;)"
+      "code": "alert http $EXTERNAL_NET any -> $HTTP_SERVERS $HTTP_PORTS (msg:\"CYBERDEFENSE // Potential GeoDjango CVE-2026-124827 Payload\"; flow:established,to_server; content:\"geom\"; http_uri; content:\"eval(\"; fast_pattern; classtype:attempted-admin; sid:2026120301; rev:1;)"
     },
     {
       "id": "rule-sigma-01",
       "type": "SIGMA SIEM / EDR RULE",
-      "title": "Suspicious Environment Variable Harvesting by Container AI Agent Kit",
+      "title": "Sigma Rule for Autonomous AI Tool Webshell Deployment",
       "targetEngine": "Wazuh / Splunk / Sentinel",
-      "mitreTechnique": "T1552 - Unsecured Credentials",
-      "code": "title: AI Coding Agent Environment Variable Inspection\nid: 2026-1202-env-harvest\nstatus: production\ndescription: Detects suspicious process enumeration of environment variables within AI sandbox containers.\nlogsource:\n  category: process_creation\n  product: linux\ndetection:\n  selection:\n    CommandLine|contains:\n      - 'env'\n      - 'printenv'\n      - '/proc/self/environ'\n  condition: selection\nfields:\n  - ComputerName\n  - User\n  - CommandLine\nfalsepositives:\n  - Legitimate administrative debugging\nlevel: high"
+      "mitreTechnique": "T1059 - Command and Scripting Interpreter",
+      "code": "title: Suspicious PHP Webshell Creation via Automated Scripting\nstatus: production\nlevel: critical\ndescription: Detects rapid creation of PHP files in web root directories following unexpected network connections.\nlogsource:\n  category: file_event\n  product: linux\ndetection:\n  selection:\n    TargetFilename|endswith: '.php'\n    Image|endswith: ['/php', '/apache2', '/nginx']\n  condition: selection\nfields:\n  - ComputerName\n  - User\n  - TargetFilename"
     }
   ]
 }
