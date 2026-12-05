@@ -1,0 +1,245 @@
+{
+  "lastUpdated": "2026-11-30T19:26:35Z",
+  "feedStatus": "LIVE // AUTONOMOUS CISA KEV & TELEMETRY CORRELATION (2026-11-30)",
+  "threatLevel": "CRITICAL (DEFCON 2)",
+  "summaryMetrics": {
+    "activeKevExploits": 14,
+    "zeroDaysTracked24h": 4,
+    "avgTimeToExploitHours": 6.2,
+    "globalRansomwareVictims24h": 35
+  },
+  "attackLog": [
+    {
+      "id": "INC-2026-11-30-01",
+      "incidentOrCve": "CVE-2026-125812",
+      "target": "WordPress WP Rocket Caching Plugin",
+      "domain": "Application Security",
+      "severity": "CRITICAL",
+      "cvss": "9.8",
+      "attackVector": "Unauthenticated attackers exploit flaws in the WP Rocket caching plugin to execute arbitrary PHP code remotely on targeted WordPress sites.",
+      "immediateSolution": "Immediately update WP Rocket to the latest patched version.",
+      "nistImpact": [
+        "Protect (PR.PS-02)",
+        "Detect (DE.CM-01)",
+        "Respond (RS.MI-01)"
+      ],
+      "source": "BleepingComputer"
+    },
+    {
+      "id": "INC-2026-11-30-02",
+      "incidentOrCve": "GHSA-cfvg-5q96-8mhm",
+      "target": "RabbitMQ Message Broker (OAuth2 Login)",
+      "domain": "Application Security",
+      "severity": "CRITICAL",
+      "cvss": "9.8",
+      "attackVector": "A critical vulnerability in RabbitMQ allows unauthorized users with access to the management port to mint privileged access tokens without credentials.",
+      "immediateSolution": "Upgrade RabbitMQ to fixed releases 4.4.1 or 4.3.8.",
+      "nistImpact": [
+        "Protect (PR.AC-01)",
+        "Detect (DE.CM-02)",
+        "Respond (RS.AN-03)"
+      ],
+      "source": "The Hacker News"
+    },
+    {
+      "id": "INC-2026-11-30-03",
+      "incidentOrCve": "React2Keys / TrojanPony Campaign",
+      "target": "AI Coding Tools & Software Repositories (400+ Orgs)",
+      "domain": "Cloud Security",
+      "severity": "CRITICAL",
+      "cvss": "9.1",
+      "attackVector": "Poisoned coding-agent skills, plug-ins, and automated AI credential theft campaigns (React2Keys) target software supply chains and repositories.",
+      "immediateSolution": "Audit third-party plug-ins and AI coding agent tool integrations; revoke compromised tokens.",
+      "nistImpact": [
+        "Identify (ID.SC-02)",
+        "Protect (PR.DS-01)",
+        "Detect (DE.AE-03)"
+      ],
+      "source": "BleepingComputer / Dark Reading"
+    },
+    {
+      "id": "INC-2026-11-30-04",
+      "incidentOrCve": "easyDNS Cloud Credential Breach",
+      "target": "easyDNS AWS Infrastructure & easyMail",
+      "domain": "Identity & Access Management",
+      "severity": "CRITICAL",
+      "cvss": "9.0",
+      "attackVector": "Unauthorized login to AWS accounts exposed customer-stored AWS keys, contact data, and easyMail password hashes, leading to immediate misuse.",
+      "immediateSolution": "Rotate all exposed AWS keys immediately and enforce hardware-backed MFA.",
+      "nistImpact": [
+        "Protect (PR.AC-07)",
+        "Detect (DE.CM-03)",
+        "Respond (RS.MI-02)"
+      ],
+      "source": "The Hacker News"
+    },
+    {
+      "id": "INC-2026-11-30-05",
+      "incidentOrCve": "Weight2Shell AI Backdoor Attack",
+      "target": "Distributed AI/ML Inference Workloads",
+      "domain": "AI & LLM Security",
+      "severity": "HIGH",
+      "cvss": "8.5",
+      "attackVector": "Malicious weight manipulation technique causes two machines loading identical model weights to diverge in behavior based on hardware signatures.",
+      "immediateSolution": "Implement cryptographic verification and integrity checking of model weights prior to deployment.",
+      "nistImpact": [
+        "Protect (PR.DS-06)",
+        "Detect (DE.CM-08)",
+        "Respond (RS.AN-01)"
+      ],
+      "source": "The Hacker News"
+    },
+    {
+      "id": "INC-2026-11-30-06",
+      "incidentOrCve": "GreedyRat Botnet",
+      "target": "Android TV Boxes",
+      "domain": "Endpoint Security",
+      "severity": "HIGH",
+      "cvss": "7.8",
+      "attackVector": "Compromised smart TV boxes silently run 6 to 8 unauthorized bandwidth-sharing apps (Honeygain, Pawns.app, Repocket) to monetize stolen home internet traffic.",
+      "immediateSolution": "Factory reset compromised streaming boxes and change gateway credentials.",
+      "nistImpact": [
+        "Protect (PR.PT-01)",
+        "Detect (DE.AE-01)",
+        "Respond (RS.MI-01)"
+      ],
+      "source": "The Hacker News"
+    },
+    {
+      "id": "INC-2026-11-30-07",
+      "incidentOrCve": "Pacific Blue Cross Cyberattack",
+      "target": "Pacific Blue Cross Infrastructure",
+      "domain": "Network Security",
+      "severity": "HIGH",
+      "cvss": "8.0",
+      "attackVector": "Unidentified cyber incident disrupted insurance systems and forced web services offline.",
+      "immediateSolution": "Isolate affected systems, engage incident response retained counsel, and review perimeter logs.",
+      "nistImpact": [
+        "Detect (DE.AE-02)",
+        "Respond (RS.CO-02)",
+        "Recover (RC.RP-01)"
+      ],
+      "source": "BleepingComputer"
+    },
+    {
+      "id": "INC-2026-11-30-08",
+      "incidentOrCve": "Jagex / RuneScape Data Breach",
+      "target": "Jagex Game Publishing Infrastructure",
+      "domain": "Application Security",
+      "severity": "HIGH",
+      "cvss": "7.5",
+      "attackVector": "Attackers breached game development systems and stole player account data.",
+      "immediateSolution": "Force global password resets and require multi-factor authentication for player accounts.",
+      "nistImpact": [
+        "Protect (PR.AC-01)",
+        "Detect (DE.CM-01)",
+        "Respond (RS.MI-03)"
+      ],
+      "source": "BleepingComputer"
+    }
+  ],
+  "deepDives": [
+    {
+      "id": "dd-01",
+      "badge": "DEEP DIVE #01 // APPLICATION SECURITY",
+      "title": "Critical RabbitMQ OAuth2 Flaw Permits Unauthenticated Admin Minting",
+      "cve": "GHSA-cfvg-5q96-8mhm",
+      "cvss": "9.8 CRITICAL",
+      "domain": "Application Security",
+      "nistMapping": "PR.AC-01, DE.CM-02, RS.MI-01",
+      "whatHappened": "A critical authentication bypass flaw in RabbitMQ deployments utilizing the management plugin's OAuth2 login feature allows arbitrary remote attackers with network line-of-sight to the management port to mint privileged administrator access tokens without providing valid credentials.",
+      "technicalMechanism": "The flaw stems from improper validation and parsing of OAuth2 assertion tokens within the RabbitMQ management plugin code path. Attackers who can reach the management port can craft specialized authorization requests that bypass signature validation checks, forcing the authorization handler to issue administrative session tokens.",
+      "asciiFlow": "[Attacker] ──► [RabbitMQ Mgmt Port (OAuth2)] ──► [Improper Token Validation] ──► [Admin Session Minted]",
+      "remediation": [
+        "Upgrade RabbitMQ immediately to version 4.4.1 or 4.3.8.",
+        "Restrict access to the RabbitMQ management interface via internal trusted management VPCs and strict IP allowlists.",
+        "Audit rabbitmq_management access logs for unauthorized admin token generation events."
+      ],
+      "lessonsLearned": "Complex authentication integrations such as OAuth2 plugins must undergo rigorous boundary-condition testing, especially concerning token validation fallbacks and unauthenticated endpoints."
+    },
+    {
+      "id": "dd-02",
+      "badge": "DEEP DIVE #02 // AI & LLM SECURITY",
+      "title": "Weight2Shell Attack: Hardware-Conditioned AI Model Backdoors",
+      "cve": "Weight2Shell-2026",
+      "cvss": "8.5 HIGH",
+      "domain": "AI & LLM Security",
+      "nistMapping": "PR.DS-06, DE.CM-08, RS.AN-01",
+      "whatHappened": "CertiK researchers disclosed 'Weight2Shell,' a novel attack vector proving that two machines loading identical AI model weights can be made to execute divergent behavior based on underlying hardware features, effectively subverting baseline reproducibility and integrity assumptions in distributed AI environments.",
+      "technicalMechanism": "The Weight2Shell technique embeds conditional execution logic directly within serialized model weight tensors or computational graph structures. This payload queries specific hardware characteristics (such as CPU instruction sets, GPU architectures, or telemetry registers) at runtime, executing hidden malicious branches only when matching target environments while passing standard validation checks on developer test rigs.",
+      "asciiFlow": "[AI Model Weights] ──► [Runtime Hardware Query] ──► [Match Target HW?] ──► [Trigger Hidden Backdoor]",
+      "remediation": [
+        "Implement cryptographic signing and hardware-bound secure enclaves for AI model weight loading.",
+        "Perform deep static analysis and tensor inspection for anomalous conditional execution paths before model deployment.",
+        "Isolate inference environments and monitor execution telemetry for unexpected divergence."
+      ],
+      "lessonsLearned": "Standard model validation focuses heavily on output accuracy while ignoring tensor-level logic injections; zero-trust AI pipelines must treat serialized weights as executable code."
+    },
+    {
+      "id": "dd-03",
+      "badge": "DEEP DIVE #03 // SUPPLY CHAIN & CLOUD",
+      "title": "React2Keys & TrojanPony AI Coding Agent Poisoning Campaign",
+      "cve": "T1195 - Supply Chain Compromise",
+      "cvss": "9.1 CRITICAL",
+      "domain": "Cloud Security",
+      "nistMapping": "ID.SC-02, PR.DS-01, DE.AE-03",
+      "whatHappened": "An automated, AI-powered credential theft campaign dubbed 'React2Keys' (accompanied by 'TrojanPony' repository poisoning) has successfully compromised over 400 organizations and 19,000 hosts by targeting AI coding agent tools, plugins, and software repositories with embedded malware.",
+      "technicalMechanism": "Threat actors leverage poisoned plug-ins and skills designed for AI coding assistants. When developers integrate these components into their repositories, the malicious code automatically executes during build or agentic tasks, harvesting sensitive API keys, cloud credentials, and source secrets, then exfiltrating them via encrypted channels.",
+      "asciiFlow": "[Poisoned AI Plugin] ──► [Developer Coding Agent] ──► [Build Execution / MopsStealer] ──► [Secret Exfiltration]",
+      "remediation": [
+        "Enforce strict provenance verification and signature checking for all developer plugins and coding agent modules.",
+        "Revoke and rotate all environment variables and secrets exposed on compromised hosts.",
+        "Deploy EDR rules to detect anomalous outbound connections originating from development IDE processes and build tools."
+      ],
+      "lessonsLearned": "As developer workflows become heavily automated via agentic AI, software supply chain security must expand to monitor helper agents and third-party extensions with equal scrutiny."
+    }
+  ],
+  "dailyQuestions": [
+    {
+      "id": "q-secplus-01",
+      "examBadge": "CompTIA Security+ (SY0-701)",
+      "domain": "Domain 4.0: Security Operations",
+      "scenario": "A security analyst discovers that an attacker exploited a critical vulnerability (GHSA-cfvg-5q96-8mhm) in a message broker by reaching the management port and minting administrative access tokens without providing credentials. What is the most effective immediate mitigation strategy?",
+      "options": [
+        "A) Enable full disk encryption on all database volumes.",
+        "B) Apply the vendor-provided patch (or upgrade to fixed versions 4.4.1/4.3.8) and restrict management port access.",
+        "C) Rotate user password hashes in the easyMail directory.",
+        "D) Configure WAF rate limiting rules on the public web frontend."
+      ],
+      "correctIndex": 1,
+      "rationale": "Applying the vendor patch directly addresses the underlying vulnerability code defect, and restricting network exposure of management ports is a fundamental hardening control."
+    },
+    {
+      "id": "q-secx-01",
+      "examBadge": "CompTIA SecurityX (CAS-005)",
+      "domain": "Domain 2.0: Security Architecture",
+      "scenario": "During an architectural review following the Weight2Shell and React2Keys incidents, a Principal Security Architect evaluates risks associated with serialized AI model weights and developer coding agent plugins. Which zero-trust architectural control provides the strongest defense against tensor-level backdoors and supply chain agent poisoning?",
+      "options": [
+        "A) Relying solely on perimeter firewalls inspecting inbound HTTP traffic.",
+        "B) Implementing cryptographic verification of model weights, hardware-bound secure enclaves for inference, and strict provenance attestation for developer plugins.",
+        "C) Disabling multi-factor authentication to streamline automated CI/CD deployments.",
+        "D) Storing raw AWS master keys in plaintext environment variables for faster agent execution."
+      ],
+      "correctIndex": 1,
+      "rationale": "Cryptographic verification, secure enclaves, and rigorous supply chain provenance attestation ensure that both model weights and agentic plugins cannot execute unauthorized logic or compromise underlying environments."
+    }
+  ],
+  "detectionRules": [
+    {
+      "id": "rule-suricata-01",
+      "type": "SURICATA IDS / IPS RULE",
+      "title": "Suricata Detection for RabbitMQ Management Port OAuth2 Token Abuse",
+      "targetEngine": "Suricata 7.x+",
+      "mitreTechnique": "T1190 - Exploit Public-Facing Application",
+      "code": "alert tcp $EXTERNAL_NET any -> $HOME_NET 15672 (msg:\"ET EXPLOIT Possible RabbitMQ OAuth2 Unauthorized Token Minting Attempt\"; flow:established,to_server; content:\"/api/oauth2/token\"; http_uri; fast_pattern; reference:cve,GHSA-cfvg-5q96-8mhm; classtype:attempted-admin; sid:20263901; rev:1;)"
+    },
+    {
+      "id": "rule-sigma-01",
+      "type": "SIGMA SIEM / EDR RULE",
+      "title": "Sigma Rule for Suspicious AI Coding Agent Plugin Credential Harvesting",
+      "targetEngine": "Wazuh / Splunk / Sentinel",
+      "mitreTechnique": "T1552 - Unsecured Credentials",
+      "code": "title: Suspicious Credential Access from IDE or Coding Agent Process\nstatus: production\ndescription: Detects unauthorized process execution attempting to harvest cloud keys or environment variables following AI plugin integration.\nreferences:\n  - https://thehackernews.com\n  - https://www.bleepingcomputer.com\nlogsource:\n  category: process_creation\n  product: windows\ndetection:\n  selection:\n    ParentImage|endswith:\n      - '\\node.exe'\n      - '\\python.exe'\n      - '\\code.exe'\n    CommandLine|contains:\n      - '.aws/credentials'\n      - 'printenv'\n      - 'Get-Credential'\n  condition: selection\nfalsepositives:\n  - Legitimate developer tooling and automated CI/CD diagnostics.\nlevel: high"
+    }
+  ]
+}
