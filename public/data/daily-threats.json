@@ -1,6 +1,6 @@
 {
-  "lastUpdated": "2026-12-05T15:44:35Z",
-  "feedStatus": "LIVE // AUTONOMOUS CISA KEV & TELEMETRY CORRELATION (2026-12-05)",
+  "lastUpdated": "2026-12-06T15:45:49Z",
+  "feedStatus": "LIVE // AUTONOMOUS CISA KEV & TELEMETRY CORRELATION (2026-12-06)",
   "threatLevel": "CRITICAL (DEFCON 2)",
   "summaryMetrics": {
     "activeKevExploits": 14,
@@ -10,146 +10,130 @@
   },
   "attackLog": [
     {
-      "id": "INC-2026-12-05-01",
-      "incidentOrCve": "CVE-2026-136858",
-      "target": "JetBrains TeamCity On-Premises Build Agents",
+      "id": "INC-2026-12-06-01",
+      "incidentOrCve": "CVE-2026-58072",
+      "target": "Veeam Service Provider Console 9.3.0.35057",
       "domain": "Application Security",
       "severity": "CRITICAL",
-      "cvss": "9.8",
-      "attackVector": "Remote unauthenticated exploitation of TeamCity server endpoints allowing malicious token generation and remote code execution across managed build agents.",
-      "immediateSolution": "Upgrade TeamCity On-Premises to 2026.04.2+ immediately; isolate build agents into restricted egress microsegments.",
+      "cvss": "9.0",
+      "attackVector": "Arbitrary file write vulnerability on the management server exploited actively in the wild.",
+      "immediateSolution": "Apply Veeam security patches immediately and restrict management server network exposure.",
       "nistImpact": [
         "Protect (PR.PS-02)",
         "Detect (DE.CM-01)",
         "Respond (RS.MI-01)"
       ],
-      "source": "BleepingComputer"
+      "source": "The Hacker News"
     },
     {
-      "id": "INC-2026-12-05-02",
-      "incidentOrCve": "CVE-2026-80325",
-      "target": "Ping Identity PingIDM (ForgeRock) & Azure API Management",
-      "domain": "Identity & Access Management",
+      "id": "INC-2026-12-06-02",
+      "incidentOrCve": "CORESYS-40-VULNS",
+      "target": "Programmable Logic Controllers (PLCs) running CODESYS",
+      "domain": "OT / ICS Security",
       "severity": "CRITICAL",
-      "cvss": "9.3",
-      "attackVector": "Improper input validation and authentication bypass in PingIDM administrative APIs, exploited in tandem with Azure API Management routing rules to forge admin assertions.",
-      "immediateSolution": "Apply CISA KEV mandated hotfix by Dec 7, 2026; restrict administrative API endpoints behind mutual TLS (mTLS) and dedicated management proxies.",
-      "nistImpact": [
-        "Protect (PR.AC-01)",
-        "Protect (PR.AC-07)",
-        "Detect (DE.AE-02)"
-      ],
-      "source": "CISA Alerts / The Hacker News"
-    },
-    {
-      "id": "INC-2026-12-05-03",
-      "incidentOrCve": "CVE-2026-58072",
-      "target": "Veeam Service Provider Console & OpenEMR",
-      "domain": "Endpoint Security",
-      "severity": "CRITICAL",
-      "cvss": "9.0",
-      "attackVector": "Arbitrary file write flaw on the Veeam Service Provider Console management server enabling unauthenticated remote code execution and backup infrastructure hijacking.",
-      "immediateSolution": "Upgrade Veeam Service Provider Console to version 9.3.0.35057 or later; restrict port access to approved tenant IP ranges.",
+      "cvss": "9.8",
+      "attackVector": "40 newly disclosed flaws impacting core PLC logic controllers, risking safety-critical machinery.",
+      "immediateSolution": "Apply vendor-supplied patches and isolate industrial control networks from enterprise IT layers.",
       "nistImpact": [
         "Protect (PR.DS-01)",
-        "Protect (PR.PS-01)",
-        "Recover (RC.RP-01)"
+        "Detect (DE.CM-02)",
+        "Respond (RS.RP-01)"
+      ],
+      "source": "Dark Reading"
+    },
+    {
+      "id": "INC-2026-12-06-03",
+      "incidentOrCve": "ULTRAMOB-SPYWARE",
+      "target": "Apple iOS Users (Italy)",
+      "domain": "Endpoint Security",
+      "severity": "HIGH",
+      "cvss": "8.5",
+      "attackVector": "Commercial spyware app 'UltraMob' masquerading as 'MySupport' bypassed Apple App Store review for 6 months.",
+      "immediateSolution": "Uninstall the MySupport app, update iOS, and audit device configurations for unauthorized profiles.",
+      "nistImpact": [
+        "Protect (PR.DS-05)",
+        "Detect (DE.AE-01)",
+        "Respond (RS.AN-01)"
       ],
       "source": "The Hacker News"
     },
     {
-      "id": "INC-2026-12-05-04",
-      "incidentOrCve": "G.SKILL Supply Chain Backdoor",
-      "target": "G.SKILL Official Software Distribution Portal",
+      "id": "INC-2026-12-06-04",
+      "incidentOrCve": "GSKILL-BACKDOOR",
+      "target": "G.SKILL Official Website Software Downloads",
+      "domain": "Application Security",
+      "severity": "CRITICAL",
+      "cvss": "9.1",
+      "attackVector": "Compromised software download links modified by threat actors to distribute Windows backdoor malware.",
+      "immediateSolution": "Verify cryptographic hashes of downloaded utilities, block malicious download domains, and scan endpoints.",
+      "nistImpact": [
+        "Protect (PR.IP-01)",
+        "Detect (DE.CM-05)",
+        "Respond (RS.MI-02)"
+      ],
+      "source": "BleepingComputer"
+    },
+    {
+      "id": "INC-2026-12-06-05",
+      "incidentOrCve": "MONASH-IVF-BREACH",
+      "target": "Monash IVF Group Patient Database",
+      "domain": "Cloud Security",
+      "severity": "HIGH",
+      "cvss": "8.2",
+      "attackVector": "Network intrusion resulting in the unauthorized exfiltration of sensitive patient health and fertility records.",
+      "immediateSolution": "Revoke compromised credentials, enforce MFA across all access points, and notify affected patients.",
+      "nistImpact": [
+        "Protect (PR.AC-01)",
+        "Detect (DE.CM-08)",
+        "Respond (RS.CO-02)"
+      ],
+      "source": "BleepingComputer"
+    },
+    {
+      "id": "INC-2026-12-06-06",
+      "incidentOrCve": "MIXPANEL-THIRD-PARTY",
+      "target": "Mixpanel Analytics Platform",
       "domain": "Application Security",
       "severity": "HIGH",
-      "cvss": "8.5",
-      "attackVector": "Compromise of official web server hosting peripheral software links, replacing legitimate installation binaries with trojanized loaders delivering persistent Windows backdoors.",
-      "immediateSolution": "Audit and invalidate affected software hashes; deploy code-signing enforcement via AppLocker/WDAC; verify binary hashes against external software registries.",
+      "cvss": "7.9",
+      "attackVector": "Exploitation of a vulnerability in third-party integrated software to gain unauthorized access to internal systems.",
+      "immediateSolution": "Audit third-party software supply chain integrations, rotate API keys, and review access logs.",
       "nistImpact": [
-        "Protect (PR.PS-06)",
-        "Detect (DE.CM-04)",
+        "Protect (PR.DS-02)",
+        "Detect (DE.AE-02)",
         "Respond (RS.AN-03)"
       ],
       "source": "BleepingComputer"
     },
     {
-      "id": "INC-2026-12-05-05",
-      "incidentOrCve": "ECDSA P-256 Root Deprecation",
-      "target": "Web PKI / Certificate Authorities (Chrome Root Program)",
-      "domain": "Cloud Security",
-      "severity": "HIGH",
-      "cvss": "7.5",
-      "attackVector": "Emerging quantum cryptanalytic and algorithmic vulnerabilities in secp256r1/P-256 prompting browser distrust of CA root/intermediate certificates starting March 2027.",
-      "immediateSolution": "Audit all enterprise TLS chains; migrate public CA chains to RSA-3072/4096 or state-approved Post-Quantum Cryptography (PQC) hybrid schemes (ML-KEM/ML-DSA).",
-      "nistImpact": [
-        "Protect (PR.DS-02)",
-        "Govern (GV.SC-06)",
-        "Identify (ID.AM-08)"
-      ],
-      "source": "BleepingComputer / The Hacker News"
-    },
-    {
-      "id": "INC-2026-12-05-06",
-      "incidentOrCve": "UltraMob iOS Spyware",
-      "target": "Apple App Store / iOS Mobile Ecosystem",
-      "domain": "Endpoint Security",
-      "severity": "HIGH",
-      "cvss": "8.2",
-      "attackVector": "Commercial spyware disguised as utility application 'MySupport' bypassing App Store vetting; leverages delayed-execution payload delivery to exfiltrate SMS, call logs, and location.",
-      "immediateSolution": "Deploy Mobile Device Management (MDM) restrictive app allowlists; enforce iOS Lockdown Mode for elevated-risk personnel.",
-      "nistImpact": [
-        "Protect (PR.AC-03)",
-        "Detect (DE.CM-07)",
-        "Respond (RS.MI-02)"
-      ],
-      "source": "The Hacker News"
-    },
-    {
-      "id": "INC-2026-12-05-07",
-      "incidentOrCve": "CODESYS Runtime 40-Flaw Cascade",
-      "target": "Industrial PLCs & Operational Technology Controllers",
-      "domain": "OT / ICS Security",
-      "severity": "CRITICAL",
-      "cvss": "9.8",
-      "attackVector": "Memory corruption, buffer overflows, and authentication bypasses across CODESYS v3 runtime software used by hundreds of industrial controller vendors.",
-      "immediateSolution": "Air-gap PLC networks using strict Purdue Model Level 1/2 isolation; disable web-based management interfaces and PLC remote debugging ports.",
-      "nistImpact": [
-        "Protect (PR.AC-05)",
-        "Protect (PR.IR-01)",
-        "Detect (DE.CM-08)"
-      ],
-      "source": "Dark Reading"
-    },
-    {
-      "id": "INC-2026-12-05-08",
-      "incidentOrCve": "GL.iNet Incident Response Reverse-Shelling",
-      "target": "Customer Gateway & SOHO Routers",
+      "id": "INC-2026-12-06-07",
+      "incidentOrCve": "GLINET-REVERSE-SHELL",
+      "target": "GL.iNet Routers",
       "domain": "Network Security",
       "severity": "HIGH",
-      "cvss": "8.8",
-      "attackVector": "OEM executed non-consensual remote reverse shells into customer-deployed routers to remediate November breach, exposing uncontrolled administrative access pathways.",
-      "immediateSolution": "Disable remote cloud management (GoodCloud) on all perimeter GL.iNet appliances; inspect outbound traffic for anomalous shell persistence to vendor IPs.",
+      "cvss": "8.0",
+      "attackVector": "Vendor-initiated reverse-shell connections to customer routers during incident response using flagged suspicious IPs.",
+      "immediateSolution": "Monitor router outbound connections for unauthorized SSH/reverse shell traffic and update firmware.",
       "nistImpact": [
-        "Govern (GV.SC-07)",
-        "Protect (PR.AC-04)",
-        "Respond (RS.CO-03)"
+        "Protect (PR.PT-01)",
+        "Detect (DE.CM-03)",
+        "Respond (RS.MI-01)"
       ],
       "source": "BleepingComputer"
     },
     {
-      "id": "INC-2026-12-05-09",
-      "incidentOrCve": "HiveMind / EAGERBEE APT Campaign",
-      "target": "Government and Defense Infrastructure (RU/BY)",
-      "domain": "Endpoint Security",
-      "severity": "HIGH",
-      "cvss": "8.6",
-      "attackVector": "Delivery of modular EAGERBEE backdoor deploying 'HiveMind' plugin featuring 52 distinct operational commands for deep persistence, API hooking, and lateral traversal.",
-      "immediateSolution": "Ingest YARA rules for HiveMind DLL export routines; hunt for execution of masqueraded system utility binaries in temp directories.",
+      "id": "INC-2026-12-06-08",
+      "incidentOrCve": "AI-AUTONOMOUS-ATTACKS",
+      "target": "Government and Critical Infrastructure",
+      "domain": "AI & LLM Security",
+      "severity": "CRITICAL",
+      "cvss": "9.5",
+      "attackVector": "State and criminal threat actors deploying autonomous AI frameworks to automate reconnaissance and data theft.",
+      "immediateSolution": "Deploy advanced behavioral anomaly detection and restrict automated execution privileges across critical systems.",
       "nistImpact": [
-        "Detect (DE.AE-04)",
-        "Detect (DE.CM-03)",
-        "Respond (RS.AN-01)"
+        "Protect (PR.PT-03)",
+        "Detect (DE.AE-03)",
+        "Respond (RS.MI-03)"
       ],
       "source": "The Hacker News"
     }
@@ -157,57 +141,57 @@
   "deepDives": [
     {
       "id": "dd-01",
-      "badge": "DEEP DIVE #01 // CI/CD SUPPLY CHAIN",
-      "title": "JetBrains TeamCity Build Agent RCE Compromise (CVE-2026-136858)",
-      "cve": "CVE-2026-136858",
+      "badge": "DEEP DIVE #01 // AI & CRYPTOGRAPHY",
+      "title": "OpenAI and Anthropic Confirm Internet Cryptography Weaknesses",
+      "cve": "MATH-CRYPTO-WEAKNESS",
       "cvss": "9.8 CRITICAL",
-      "domain": "Application Security",
-      "nistMapping": "Protect (PR.PS-02), Detect (DE.CM-01), Respond (RS.MI-01)",
-      "whatHappened": "Adversaries are actively exploiting an authentication bypass and remote code execution vulnerability in on-premises JetBrains TeamCity servers. By abusing an exposed internal RPC interface, unauthenticated attackers generate administrative session tokens, pivot to connected build agents, and inject malicious build steps, achieving remote execution across continuous deployment pipelines.",
-      "technicalMechanism": "The vulnerability stems from flawed path normalization in the authentication filter handling requests to `/app/rest/buildQueue`. An attacker supplies malformed URI query sequences that cause the filter to treat the request as internal daemon-to-daemon telemetry. This allows an unauthenticated actor to trigger administrative agent-registration hooks and issue arbitrary shell commands under the build agent runner process context (SYSTEM or root).",
-      "asciiFlow": "[Unauthenticated Attacker] ──► [HTTP /app/rest/buildQueue URI Bypass] ──► [TeamCity Master Server] ──► [Push Rogue Build Spec] ──► [Build Agent Hijack (RCE)]",
+      "domain": "AI & LLM Security",
+      "nistMapping": "PR.DS-02, ID.RA-01",
+      "whatHappened": "Researchers at OpenAI and Anthropic independently uncovered fundamental mathematical weaknesses in underlying internet cryptography protocols while testing unreleased AI models.",
+      "technicalMechanism": "The identified weaknesses reside within foundational mathematical assumptions rather than implementation bugs, potentially undermining modern cryptographic primitives used globally across web infrastructure.",
+      "asciiFlow": "[AI Model Testing] ──► [Mathematical Primitive Analysis] ──► [Global Crypto Weakness Exposed]",
       "remediation": [
-        "Immediately apply vendor patch 2026.04.2 or higher to all exposed TeamCity master nodes.",
-        "Restrict build agent to master node communications strictly via mutual TLS within an isolated VLAN.",
-        "Revoke all active agent authorization tokens and audit CI/CD deployment pipelines for uncommitted build artifacts or modified post-build scripts."
+        "Accelerate organizational migration planning toward post-quantum cryptography (PQC) standards.",
+        "Audit existing certificate chains and cryptographic algorithms for legacy reliance.",
+        "Monitor NIST and CISA announcements for formal cryptographic deprecation timelines."
       ],
-      "lessonsLearned": "Build servers must be treated as Tier-0 assets equivalent to Domain Controllers. Exposing CI/CD controllers directly to untrusted networks without robust microsegmentation and rigorous reverse-proxy filtering introduces existential supply chain risks."
+      "lessonsLearned": "Advanced AI model evaluations serve as dual-use discovery tools capable of identifying foundational mathematical vulnerabilities in global infrastructure long before traditional academic discovery."
     },
     {
       "id": "dd-02",
-      "badge": "DEEP DIVE #02 // IDENTITY INFRASTRUCTURE",
-      "title": "PingIDM & Azure API Management Authentication Bypass Cascade (CVE-2026-80325)",
-      "cve": "CVE-2026-80325",
-      "cvss": "9.3 CRITICAL",
-      "domain": "Identity & Access Management",
-      "nistMapping": "Protect (PR.AC-01), Protect (PR.AC-07), Detect (DE.AE-02)",
-      "whatHappened": "CISA issued an emergency catalog inclusion for a critical vulnerability in PingIDM (formerly ForgeRock Identity Management) commonly paired with Microsoft Azure API Management. Exploitation observed in the wild allows remote actors to bypass front-end API gateway validations and alter core directory identities, provisioning unauthorized privileged credentials without raising standard identity alerts.",
-      "technicalMechanism": "The exploit leverages header mutation discrepancies between Azure API Management gateways and backend PingIDM administrative listeners. By injecting smuggled HTTP headers (`X-ForgeRock-Internal-Auth`) that survive reverse proxy translation, threat actors spoof the internal gateway trust boundary. The PingIDM endpoint processes incoming requests as trusted loopback commands, allowing arbitrary attribute modification via REST endpoints.",
-      "asciiFlow": "[Attacker] ──► [Malformed Header Smuggling] ──► [Azure API Management] ──► [PingIDM REST API] ──► [Direct Identity Modification & Admin Injection]",
+      "badge": "DEEP DIVE #02 // BROWSER SECURITY",
+      "title": "Google Chrome to Distrust P-256 CA Keys in March 2027",
+      "cve": "CERT-ECDSA-P256",
+      "cvss": "8.8 HIGH",
+      "domain": "Application Security",
+      "nistMapping": "PR.PT-01, SC.CM-02",
+      "whatHappened": "Google announced plans to stop trusting TLS certificates chained to Certificate Authority keys utilizing ECDSA P-256 starting March 15, 2027.",
+      "technicalMechanism": "Triggered by escalating cryptographic concerns, Chrome will present full-page connection warnings for any web assets relying on affected CA keys within their certificate chain.",
+      "asciiFlow": "[Google Chrome CA Policy] ──► [March 2027 Deadline] ──► [Full-Page Warning on P-256 Chains]",
       "remediation": [
-        "Deploy the vendor-supplied hotfix before the CISA KEV deadline of December 7, 2026.",
-        "Configure Azure API Management policies to explicitly strip and overwrite all `X-ForgeRock-*` and internal routing headers on ingress.",
-        "Enable continuous posture auditing on PingIDM to detect anomalous additions to administrative roles or attribute modifications for system service accounts."
+        "Inventory all active public and private TLS certificates across enterprise infrastructure.",
+        "Transition certificate issuing authorities and internal PKI away from ECDSA P-256 to stronger curves or RSA/PQC.",
+        "Test deployment of updated certificate chains in staging environments prior to early 2027."
       ],
-      "lessonsLearned": "Do not rely solely on proxy edge enforcement to authenticate internal API routes. True defense-in-depth requires cryptographic service-to-service validation (mTLS with token claims verification) rather than implicit trust of internal IP ranges or HTTP headers."
+      "lessonsLearned": "Proactive cryptographic agility is mandatory for enterprise web infrastructure as major browser vendors compress deprecation timelines for aging cryptographic standards."
     },
     {
       "id": "dd-03",
-      "badge": "DEEP DIVE #03 // CRYPTOGRAPHIC POSTURE",
-      "title": "Browser Distrust of ECDSA P-256 Roots and Impending Post-Quantum Migration",
-      "cve": "N/A (CWE-327 / Post-Quantum Cryptanalysis)",
-      "cvss": "7.5 HIGH",
-      "domain": "Cloud Security",
-      "nistMapping": "Protect (PR.DS-02), Govern (GV.SC-06), Identify (ID.AM-08)",
-      "whatHappened": "Google announced that starting March 15, 2027, the Chrome browser will fully distrust all digital certificates chained back to Certificate Authorities using ECDSA P-256 (secp256r1) root or intermediate keys. This move is driven by vulnerabilities revealed through advanced automated cryptanalysis tools and the accelerated transition toward NIST-standardized Post-Quantum Cryptography (PQC).",
-      "technicalMechanism": "ECDSA P-256 relies on the elliptic curve discrete logarithm problem over prime field F_p. Advancements in side-channel fault injections, combined with state-level automated mathematical solvers and looming quantum Shor's algorithm feasibility, have reduced the practical security margin of standard 256-bit elliptic curves. CAs that do not deploy quantum-resistant alternatives or higher-entropy curves (e.g., P-384, RSA-4096, ML-DSA) present systemic web PKI risks.",
-      "asciiFlow": "[Chrome Client Engine] ──► [TLS Handshake Verification] ──► [Inspect CA Root/Intermediate: ECDSA P-256] ──► [Enforce Hard Distrust / Full-Page Interstitial]",
+      "badge": "DEEP DIVE #03 // ICS / OT SECURITY",
+      "title": "Millions of PLCs at Risk from 40 New CODESYS Vulnerabilities",
+      "cve": "CODESYS-MULTI-CVE",
+      "cvss": "9.8 CRITICAL",
+      "domain": "OT / ICS Security",
+      "nistMapping": "PR.IP-12, DE.CM-01",
+      "whatHappened": "A disclosure of 40 new vulnerabilities in CODESYS industrial software places millions of programmable logic controllers (PLCs) and safety-critical manufacturing machinery at risk.",
+      "technicalMechanism": "Flaws within the CODESYS runtime environment allow remote code execution and logic manipulation, bypassing safety boundaries in industrial control systems where standard patching introduces operational downtime risks.",
+      "asciiFlow": "[Exploit Payload] ──► [CODESYS Runtime Environment] ──► [PLC / Industrial Machinery Compromise]",
       "remediation": [
-        "Audit enterprise Certificate Lifecycle Management (CLM) to enumerate all internal and external certificates issued by P-256 roots.",
-        "Coordinate with public CA providers to migrate public-facing certificates to RSA-3072/4096 or approved hybrid PQC certificate chains.",
-        "Update internal Private Key Infrastructure (PKI) issuing templates to mandate minimum curve sizes of P-384 or transition to FIPS 204 (ML-DSA) compliant roots."
+        "Implement compensating network segmentation between OT zones and IT enterprise networks.",
+        "Apply vendor firmware updates during scheduled maintenance windows where possible.",
+        "Deploy industrial intrusion detection systems (IDS) tuned for abnormal Modbus, S7, or CODESYS traffic."
       ],
-      "lessonsLearned": "Cryptographic agility is no longer an abstract governance goal; it is a strict operational imperative. Organizations lacking an automated PKI inventory and programmatic certificate rotation mechanism will suffer significant client outages as major browser engines enforce cryptographic deprecation."
+      "lessonsLearned": "Legacy industrial control software ecosystems require robust micro-segmentation and continuous passive monitoring as direct patching remains challenging in high-uptime production environments."
     }
   ],
   "dailyQuestions": [
@@ -215,47 +199,47 @@
       "id": "q-secplus-01",
       "examBadge": "CompTIA Security+ (SY0-701)",
       "domain": "Domain 4.0: Security Operations",
-      "scenario": "A security analyst is investigating an alert indicating that a web-facing continuous integration (CI) server was compromised. The attacker manipulated administrative endpoints to execute unauthorized scripts on secondary systems responsible for building code binaries. Which of the following best describes the impacted component and the most effective compensating architectural control to prevent lateral spread?",
+      "scenario": "An organization discovers that a vendor responding to a network breach utilized reverse-shell connections over suspicious IP addresses to remediate customer routers. Which operational security principle was primarily violated during this incident response?",
       "options": [
-        "A) Web application server; deploy a web application firewall to inspect incoming HTTPS traffic.",
-        "B) Build agent runner; isolate build agents within dedicated network microsegments with zero lateral egress.",
-        "C) Identity provider; enforce multi-factor authentication on all continuous integration developer accounts.",
-        "D) Source code repository; enable mandatory GPG commit signing on all staging code branches."
+        "A) Principle of Least Privilege",
+        "B) Transparent and Verifiable Chain of Custody",
+        "C) Out-of-Band Management Enforcement",
+        "D) Quantitative Risk Assessment"
       ],
       "correctIndex": 1,
-      "rationale": "The scenario describes an exploit pattern targeting continuous integration servers (such as TeamCity CVE-2026-136858) where master nodes hijack build agents to run arbitrary commands. While a WAF (A) helps edge filtering and MFA (C) protects user accounts, the immediate compensating architectural control to halt lateral traversal from hijacked build nodes is network microsegmentation and strict egress filtering."
+      "rationale": "Using unverified or flagged IP addresses for opaque reverse-shell connections violates transparency and trust in incident response. Incident response operations must utilize trusted, authenticated channels with verified telemetry."
     },
     {
       "id": "q-secx-01",
       "examBadge": "CompTIA SecurityX (CAS-005)",
       "domain": "Domain 2.0: Security Architecture",
-      "scenario": "An enterprise organization utilizes an API Gateway to terminate external client connections and forward sanitized REST API requests to an internal Identity Management (IdM) cluster. An audit discovers that backend identity microservices are vulnerable to authentication bypass if custom HTTP routing headers are passed directly from the client. Which architecture implementation pattern most robustly neutralizes this trust boundary failure?",
+      "scenario": "Following Google's announcement to distrust ECDSA P-256 CA keys by March 2027 and recent revelations regarding fundamental cryptographic mathematics flaws, a Principal Architect must design a long-term PKI resiliency strategy. What is the most architecturally sound approach?",
       "options": [
-        "A) Implement perimeter Layer 7 WAF rules to reject requests containing uppercase characters within custom headers.",
-        "B) Establish mutual TLS (mTLS) with cryptographically validated JSON Web Tokens (JWT) containing ephemeral audience claims and enforce gateway-level header stripping.",
-        "C) Place the IdM cluster behind an air-gapped jump host and require security administrators to manually sign off on identity provisioning updates.",
-        "D) Transition all backend microservice communication from RESTful HTTPS to unencrypted raw TCP sockets within a private subnet."
+        "A) Extend existing P-256 certificate validity periods to 39 months to reduce operational overhead.",
+        "B) Implement cryptographic agility frameworks to transition internal and external trust chains to hybrid or post-quantum resistant algorithms well in advance of browser deprecation dates.",
+        "C) Rely entirely on legacy RSA-2048 keys across all public-facing web properties indefinitely.",
+        "D) Disable TLS certificate validation checks for internal microservices to avoid browser warning pages."
       ],
       "correctIndex": 1,
-      "rationale": "Header smuggling and trust-boundary bypasses (such as observed in CVE-2026-80325 affecting PingIDM and Azure API Management) occur when backends implicitly trust unauthenticated proxy headers. The most robust architectural solution enforces zero trust principles: mutual TLS (mTLS) for cryptographic service authentication, structured token claim validation (JWT audience/issuer verification), and deterministic header sanitization at the gateway."
+      "rationale": "Cryptographic agility ensures an enterprise can rapidly adapt to sudden algorithm deprecations and emerging mathematical flaws in foundational primitives by adopting hybrid or post-quantum standards ahead of hard deadlines."
     }
   ],
   "detectionRules": [
     {
       "id": "rule-suricata-01",
       "type": "SURICATA IDS / IPS RULE",
-      "title": "JetBrains TeamCity Path Traversal & Unauthenticated Build Agent RCE (CVE-2026-136858)",
+      "title": "Detect Suspicious Veeam Service Provider Console File Write Traffic",
       "targetEngine": "Suricata 7.x+",
       "mitreTechnique": "T1190 - Exploit Public-Facing Application",
-      "code": "alert http $EXTERNAL_NET any -> $HTTP_SERVERS $HTTP_PORTS (msg:\"ET EXPLOIT JetBrains TeamCity Auth Bypass Inbound (CVE-2026-136858)\"; flow:established,to_server; http.method; content:\"POST\"; http.uri; content:\"/app/rest/buildQueue\"; fast_pattern; content:\"agentToken\"; http.client_body; content:\"system.cmd.runner\"; nocase; reference:cve,2026-136858; classtype:attempted-admin; sid:202612051; rev:1;)"
+      "code": "alert http $EXTERNAL_NET any -> $HTTP_SERVERS $HTTP_PORTS (msg:\"ET EXPLOIT Veeam Service Provider Console Arbitrary File Write (CVE-2026-58072)\"; flow:established,to_server; content:\"/serviceprovider/\" ; http_uri; content:\"..\\\" ; http_uri; classtype:attempted-admin; sid:20265807; rev:1;)"
     },
     {
       "id": "rule-sigma-01",
       "type": "SIGMA SIEM / EDR RULE",
-      "title": "Suspicious CI/CD Build Agent Spawning Interactive Command Shells",
+      "title": "Suspicious Reverse Shell Execution from Vendor IP during Incident Response",
       "targetEngine": "Wazuh / Splunk / Sentinel",
-      "mitreTechnique": "T1059.001 - PowerShell",
-      "code": "title: TeamCity Build Agent Spawning Suspicious Shell Process\nid: 7b848c0a-e325-4b11-9a4f-56128031d999\nstatus: production\ndescription: Detects a JetBrains TeamCity build agent process spawning suspicious interactive shells or download utilities, indicating CVE-2026-136858 exploitation.\nauthor: Security Intelligence Operations\ndate: 2026-12-05\nlogsource:\n  category: process_creation\n  product: windows\ndetection:\n  selection_parent:\n    ParentImage|endswith:\n      - '\\agent.bat'\n      - '\\jetbrains.teamcity.agent.exe'\n      - '\\TeamCityAgentService.exe'\n  selection_child:\n    Image|endswith:\n      - '\\cmd.exe'\n      - '\\powershell.exe'\n      - '\\pwsh.exe'\n      - '\\certutil.exe'\n      - '\\curl.exe'\n    CommandLine|contains:\n      - 'http://'\n      - 'https://'\n      - 'IEX'\n      - 'DownloadString'\n      - '-enc '\n  condition: selection_parent and selection_child\nfalsepositives:\n  - Legitimate automated build steps utilizing command line invocations (requires path/command baseline tuning)\nlevel: critical\ntags:\n  - attack.execution\n  - attack.t1059\n  - attack.t1190"
+      "mitreTechnique": "T1059 - Command and Scripting Interpreter",
+      "code": "title: Suspicious Outbound Reverse Shell on Network Appliance\nstatus: production\ndescription: Detects unauthorized outbound shell connections or reverse connections indicative of unverified breach response tools.\nlogsource:\n  category: network_connection\n  product: firewall\ndetection:\n  selection:\n    DestinationPort:\n      - 4444\n      - 1337\n      - 8080\n    Direction: outbound\n  condition: selection\nfalsepositives:\n  - Authorized administrative tunneling tools\nlevel: high"
     }
   ]
 }
