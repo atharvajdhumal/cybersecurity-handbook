@@ -1,6 +1,6 @@
 {
-  "lastUpdated": "2026-12-08T18:41:38Z",
-  "feedStatus": "LIVE // AUTONOMOUS CISA KEV & TELEMETRY CORRELATION (2026-12-08)",
+  "lastUpdated": "2026-12-09T21:15:48Z",
+  "feedStatus": "LIVE // AUTONOMOUS CISA KEV & TELEMETRY CORRELATION (2026-12-09)",
   "threatLevel": "CRITICAL (DEFCON 2)",
   "summaryMetrics": {
     "activeKevExploits": 14,
@@ -10,124 +10,146 @@
   },
   "attackLog": [
     {
-      "id": "INC-2026-12-08-01",
-      "incidentOrCve": "CVE-2026-145693",
-      "target": "Microsoft Exchange Server (On-Premises)",
+      "id": "INC-2026-12-09-01",
+      "incidentOrCve": "CVE-2026-142748 (NemesIIS)",
+      "target": "Microsoft IIS / Classic ASP.NET Applications",
       "domain": "Application Security",
       "severity": "CRITICAL",
-      "cvss": "9.3",
-      "attackVector": "Unauthenticated attackers exploit a spoofing vulnerability in Exchange Server to hijack user Outlook Web Access (OWA) sessions.",
-      "immediateSolution": "Apply the latest Microsoft cumulative update immediately and restrict external OWA access via WAF/perimeter controls.",
+      "cvss": "9.8",
+      "attackVector": "Unauthenticated remote code execution targeting legacy ASP.NET request pipeline within Microsoft IIS servers, seeing in-the-wild exploitation within 24 hours of release.",
+      "immediateSolution": "Apply Microsoft December 2026 security updates for Windows Server/IIS and disable classic ASP.NET modules where .NET 8/9 core is available.",
       "nistImpact": [
         "Protect (PR.PS-02)",
         "Detect (DE.CM-01)",
         "Respond (RS.MI-01)"
       ],
-      "source": "CISA Alerts"
+      "source": "The Hacker News"
     },
     {
-      "id": "INC-2026-12-08-02",
-      "incidentOrCve": "CVE-2026-143532",
-      "target": "Linux Kernel (TCP Subsystem)",
-      "domain": "Operating System Security",
-      "severity": "HIGH",
-      "cvss": "8.1",
-      "attackVector": "A nine-year-old flaw allows an unprivileged local user to take over a TCP port that another service is listening on, redirecting new connections.",
-      "immediateSolution": "Apply Linux kernel patches issued during the recent CVE patch window covering 2,300+ notices.",
+      "id": "INC-2026-12-09-02",
+      "incidentOrCve": "TURNTAG ICS Malware",
+      "target": "Rockwell Automation PLCs (Water/Wastewater, Oil & Gas)",
+      "domain": "OT / ICS Security",
+      "severity": "CRITICAL",
+      "cvss": "9.6",
+      "attackVector": "Malicious network payloads targeting internet-exposed Rockwell PLCs over EtherNet/IP and CIP protocols to manipulate ladder logic alarm thresholds and safety overrides.",
+      "immediateSolution": "Isolate Rockwell PLCs into isolated OT VLANs behind strict Layer 7 firewalls; block CIP/EtherNet/IP traffic from public ingress; audit ladder logic integrity.",
       "nistImpact": [
-        "Protect (PR.PT-01)",
-        "Detect (DE.CM-02)"
+        "Protect (PR.AC-05)",
+        "Detect (DE.AE-02)",
+        "Respond (RS.AN-03)"
       ],
       "source": "The Hacker News"
     },
     {
-      "id": "INC-2026-12-08-03",
-      "incidentOrCve": "Java4Shell (CVE-2026-114938)",
-      "target": "OpenJDK HotSpot JVM / Siemens Industrial Edge / Schneider Electric",
-      "domain": "Application Security",
-      "severity": "CRITICAL",
-      "cvss": "9.8",
-      "attackVector": "Critical vulnerability in the hardware-accelerated Base64 decoder in the OpenJDK HotSpot JVM impacting multiple industrial platforms.",
-      "immediateSolution": "Update OpenJDK runtimes and apply Siemens/Schneider vendor patches for affected industrial management systems.",
-      "nistImpact": [
-        "Protect (PR.DS-01)",
-        "Respond (RS.MI-01)"
-      ],
-      "source": "CISA Alerts"
-    },
-    {
-      "id": "INC-2026-12-08-04",
-      "incidentOrCve": "ICSA-26-342-02",
-      "target": "CISA Malcolm",
+      "id": "INC-2026-12-09-03",
+      "incidentOrCve": "CVE-2026-114938 (Java4Shell)",
+      "target": "Siemens Desigo CC, IEM & Schneider Electric (OpenJDK HotSpot)",
       "domain": "OT / ICS Security",
       "severity": "CRITICAL",
-      "cvss": "9.1",
-      "attackVector": "Exploitation allows attackers to read/write data, bypass login requirements, inject fabricated indicators, and execute scripts.",
-      "immediateSolution": "Upgrade CISA Malcolm to the latest fixed version and enforce strict network segmentation.",
+      "cvss": "9.8",
+      "attackVector": "Hardware-accelerated Base64 decoder integer boundary corruption in OpenJDK HotSpot JVM causing memory corruption and unauthenticated remote code execution.",
+      "immediateSolution": "Upgrade JVM to patched OpenJDK builds; deploy vendor-provided hotfixes for Siemens Desigo CC, Siveillance Control, and Schneider Electric industrial suites.",
       "nistImpact": [
-        "Protect (PR.AC-04)",
-        "Detect (DE.CM-01)"
+        "Protect (PR.PS-02)",
+        "Protect (PR.IP-01)",
+        "Detect (DE.CM-08)"
       ],
       "source": "CISA Alerts"
     },
     {
-      "id": "INC-2026-12-08-05",
-      "incidentOrCve": "ICSA-26-342-08",
-      "target": "Siemens Mendix OIDC Provider",
-      "domain": "Identity & Access Management",
+      "id": "INC-2026-12-09-04",
+      "incidentOrCve": "CVE-2026-145705 (IIS2Bleed)",
+      "target": "Microsoft Windows IIS / ASP.NET Key Storage",
+      "domain": "Application Security",
       "severity": "HIGH",
-      "cvss": "8.5",
-      "attackVector": "Token verification vulnerability in the Mendix OIDC provider allows remote attackers to hijack user accounts.",
-      "immediateSolution": "Update Siemens Mendix OIDC components to the latest patched release.",
+      "cvss": "8.6",
+      "attackVector": "Unauthenticated remote memory disclosure allowing attackers to extract machine keys, ViewState cryptographic keys, and session tokens, pivoting into unauthenticated RCE.",
+      "immediateSolution": "Apply Windows December 2026 cumulative patch; rotate ASP.NET MachineKeys across all farm members; enforce DPAPI/Azure Key Vault backed protection.",
       "nistImpact": [
-        "Protect (PR.AC-01)",
-        "Detect (DE.CM-03)"
+        "Protect (PR.DS-01)",
+        "Detect (DE.AE-04)",
+        "Respond (RS.MI-02)"
       ],
-      "source": "CISA Alerts"
+      "source": "BleepingComputer"
     },
     {
-      "id": "INC-2026-12-08-06",
-      "incidentOrCve": "HashiCorp CI Compromise",
-      "target": "HashiCorp Terraform & Vault Automation Repositories",
-      "domain": "Cloud Security",
-      "severity": "CRITICAL",
-      "cvss": "9.0",
-      "attackVector": "Attackers compromised automated accounts in HashiCorp repositories to execute credential-stealing code in CI pipelines.",
-      "immediateSolution": "Pause automated upgrades of Terraform and Vault; rotate all CI/CD service tokens and review pipeline logs.",
+      "id": "INC-2026-12-09-05",
+      "incidentOrCve": "CVE-2026-136270 (26-Year glibc Flaw)",
+      "target": "GNU C Library (glibc) on Ubuntu, Debian, Red Hat Enterprise Linux",
+      "domain": "Endpoint Security",
+      "severity": "HIGH",
+      "cvss": "7.8",
+      "attackVector": "Local privilege escalation dating back to glibc 2.2 via environmental variable parsing flaws in setuid binaries granting root execution.",
+      "immediateSolution": "Deploy glibc update packages immediately across Linux server fleets; restrict non-root execution of legacy SUID binaries.",
       "nistImpact": [
         "Protect (PR.PS-01)",
+        "Detect (DE.CM-04)",
+        "Respond (RS.MI-01)"
+      ],
+      "source": "The Hacker News"
+    },
+    {
+      "id": "INC-2026-12-09-06",
+      "incidentOrCve": "gVisor Container Sandbox Escape",
+      "target": "Google gVisor Container Runtime (Cloud Native Infrastructures)",
+      "domain": "Cloud Security",
+      "severity": "CRITICAL",
+      "cvss": "9.3",
+      "attackVector": "Chaining four kernel virtualization and memory boundary bugs in gVisor sandbox daemon enabling malicious container processes to break isolation and execute as root on the host.",
+      "immediateSolution": "Upgrade gVisor runsc runtime binaries to latest release; enforce secondary kernel isolation layers (SELinux, seccomp-bpf, user namespaces).",
+      "nistImpact": [
+        "Protect (PR.AC-04)",
+        "Protect (PR.PT-03)",
+        "Detect (DE.AE-03)"
+      ],
+      "source": "The Hacker News"
+    },
+    {
+      "id": "INC-2026-12-09-07",
+      "incidentOrCve": "Emperador Ransomware SystemKiller Tool",
+      "target": "Enterprise EDR & Endpoint Agents (30+ Security Vendors)",
+      "domain": "Endpoint Security",
+      "severity": "CRITICAL",
+      "cvss": "8.8",
+      "attackVector": "Abuse of a legitimate stolen/coerced Microsoft-signed kernel driver (SystemKiller) to terminate EDR hooks and bypass tamper-protection prior to deploying ransomware.",
+      "immediateSolution": "Enable Microsoft Vulnerable and Malicious Driver Blocklist (HVCI/WDAC); monitor and alert on abnormal kernel driver registration via event 7045/Sysmon Event 6.",
+      "nistImpact": [
+        "Protect (PR.PT-01)",
+        "Detect (DE.CM-01)",
+        "Respond (RS.RP-01)"
+      ],
+      "source": "BleepingComputer"
+    },
+    {
+      "id": "INC-2026-12-09-08",
+      "incidentOrCve": "Dolos AI Multimodal Steganography",
+      "target": "Multimodal LLMs, Vision AI Agents, Enterprise Assistants",
+      "domain": "AI & LLM Security",
+      "severity": "HIGH",
+      "cvss": "8.1",
+      "attackVector": "Adversarial prompt injection embedded into image pixel steganography that decodes into malicious instructions when parsed by vision-capable AI agents.",
+      "immediateSolution": "Sanitize and re-encode incoming image assets via deterministic re-rendering pipelines; strip non-standard metadata and deploy output-filtering guardrails.",
+      "nistImpact": [
+        "Protect (PR.DS-05)",
         "Detect (DE.AE-01)",
         "Respond (RS.AN-01)"
       ],
-      "source": "The Hacker News"
+      "source": "Dark Reading"
     },
     {
-      "id": "INC-2026-12-08-07",
-      "incidentOrCve": "ICSA-26-342-01",
-      "target": "CEFALY Connected Medical Devices",
-      "domain": "OT / ICS Security",
-      "severity": "HIGH",
-      "cvss": "8.2",
-      "attackVector": "Vulnerability allows an unauthorized attacker to take control of active connections or impersonate legitimate medical devices.",
-      "immediateSolution": "Isolate affected medical hardware from public networks and apply manufacturer firmware updates.",
+      "id": "INC-2026-12-09-09",
+      "incidentOrCve": "Bare Metal Host Latitude.sh Supply-Chain Breach",
+      "target": "Latitude.sh Cloud Orchestration & Bare Metal Tenancy",
+      "domain": "Cloud Security",
+      "severity": "CRITICAL",
+      "cvss": "9.1",
+      "attackVector": "Compromise of bare-metal management plane and baseboard management controllers (BMCs/IPMI), allowing unauthorized hypervisor and tenant instance tampering.",
+      "immediateSolution": "Re-provision exposed bare-metal nodes; regenerate all tenant API keys and IPMI/BMC credentials; enforce hardware-root-of-trust attestations.",
       "nistImpact": [
-        "Protect (PR.DS-02)",
-        "Detect (DE.CM-08)"
-      ],
-      "source": "CISA ICS"
-    },
-    {
-      "id": "INC-2026-12-08-08",
-      "incidentOrCve": "Australia Post Data Breach",
-      "target": "Australia Post Customer & Employee Records",
-      "domain": "Application Security",
-      "severity": "HIGH",
-      "cvss": "8.0",
-      "attackVector": "External threat actors exfiltrated corporate and consumer records impacting 5 million customers and hundreds of thousands of staff.",
-      "immediateSolution": "Initiate incident response protocols, notify affected individuals, and audit external-facing database access controls.",
-      "nistImpact": [
-        "Respond (RS.CO-02)",
-        "Recover (RC.RP-01)"
+        "Protect (PR.AC-01)",
+        "Detect (DE.DP-02)",
+        "Respond (RS.CO-02)"
       ],
       "source": "BleepingComputer"
     }
@@ -135,57 +157,57 @@
   "deepDives": [
     {
       "id": "dd-01",
-      "badge": "DEEP DIVE #01 // APPLICATION SECURITY",
-      "title": "Microsoft Exchange Server OWA Session Hijacking Vulnerability",
-      "cve": "CVE-2026-145693",
-      "cvss": "9.3 CRITICAL",
+      "badge": "DEEP DIVE #01 // ZERO-DAY RCE",
+      "title": "NemesIIS (CVE-2026-142748): Rapid Weaponization of Classic ASP.NET IIS Engines",
+      "cve": "CVE-2026-142748",
+      "cvss": "9.8 CRITICAL",
       "domain": "Application Security",
-      "nistMapping": "NIST CSF 2.0: PR.PS-02, DE.CM-01, RS.MI-01",
-      "whatHappened": "CISA added CVE-2026-145693 to its KEV catalog following active exploitation campaigns targeting on-premises Microsoft Exchange servers. Unauthenticated actors are actively leveraging the spoofing flaw to hijack active OWA sessions.",
-      "technicalMechanism": "The vulnerability stems from improper validation of authentication tokens and spoofing weaknesses within Exchange's front-end proxy architecture. By crafting specially formatted requests, attackers can bypass validation checks and inherit active user sessions without credential knowledge.",
-      "asciiFlow": "[External Attacker] ──► [Crafted OWA Request] ──► [Vulnerable Exchange FE Proxy] ──► [Session Hijack & Data Exfiltration]",
+      "nistMapping": "NIST CSF 2.0: PR.PS-02 (Software integrity), DE.CM-01 (Continuous monitoring), RS.MI-01 (Mitigating vulnerabilities)",
+      "whatHappened": "Within 24 hours of Microsoft's December 2026 Patch Tuesday, threat actors initiated mass exploitation campaigns against classic ASP.NET deployments hosted on Microsoft IIS. Attackers can execute unauthenticated, arbitrary shellcode directly within the context of the w3wp.exe worker process, granting immediate interactive access without requiring valid credentials.",
+      "technicalMechanism": "The vulnerability stems from an insecure deserialization defect inside legacy ASP.NET state verification handlers processed by native IIS modules. When an unauthenticated attacker transmits a malformed payload within standard HTTP header parameters and serialized state containers, the parser bypasses boundary validation checks, leading to heap control and direct function pointer overwrite under the w3wp.exe execution token.",
+      "asciiFlow": "[Attacker HTTP Payload] ──► [IIS HTTP.sys Module] ──► [w3wp.exe Classic ASP.NET Engine Heap Overwrite] ──► [SYSTEM / NetworkService Shellcode]",
       "remediation": [
-        "Apply Microsoft's emergency cumulative security updates immediately.",
-        "Implement temporary WAF rules to block abnormal OWA authentication patterns.",
-        "Audit Exchange logs for unauthorized OWA session creation and IP anomalies."
+        "Deploy the official Microsoft Security Advisory patch for CVE-2026-142748 across all IIS web servers immediately.",
+        "Implement perimeter WAF inspection rules to drop incoming HTTP requests containing irregular binary-serialized headers or unhandled ViewState encodings.",
+        "Audit running web pools to transition remaining workloads from classic ASP.NET pipelines to .NET Core/8+ out-of-process architectures."
       ],
-      "lessonsLearned": "On-premises collaboration infrastructure remains a primary vector for high-velocity exploitation; organizations must accelerate zero-trust migration or enforce strict perimeter micro-segmentation."
+      "lessonsLearned": "Legacy enterprise runtime components maintained solely for backwards compatibility represent critical exposure surfaces. Modernization cannot exclude legacy middleware layers that remain exposed to external attack vectors."
     },
     {
       "id": "dd-02",
-      "badge": "DEEP DIVE #02 // SUPPLY CHAIN SECURITY",
-      "title": "HashiCorp CI Pipeline Compromise and Automated Upgrade Risks",
-      "cve": "MITRE ATT&CK: T1195 (Supply Chain Compromise)",
-      "cvss": "9.0 CRITICAL",
-      "domain": "Cloud Security",
-      "nistMapping": "NIST CSF 2.0: PR.PS-01, DE.AE-01, RS.AN-01",
-      "whatHappened": "HashiCorp urged enterprise users to pause automated upgrades of Terraform, Vault, and related infrastructure tools after threat actors compromised internal automation accounts and injected credential-stealing payloads into repository pipelines.",
-      "technicalMechanism": "Attackers leveraged compromised CI/CD service principal credentials to push malicious code updates into official build artifacts and automated distribution channels, exploiting automated synchronization hooks used by enterprise DevOps environments.",
-      "asciiFlow": "[Compromised CI Account] ──► [Code Repository Injection] ──► [Automated Build Artifact] ──► [Enterprise Consumer Auto-Upgrade]",
+      "badge": "DEEP DIVE #02 // CRITICAL INFRASTRUCTURE",
+      "title": "TURNTAG Malware: Industrial Control Safety Overrides on Rockwell PLCs",
+      "cve": "MITRE ATT&CK: T0855 (Unauthorized Command Message), T0836 (Modify Parameter)",
+      "cvss": "9.6 CRITICAL",
+      "domain": "OT / ICS Security",
+      "nistMapping": "NIST CSF 2.0: PR.AC-05 (Network segmentation), DE.AE-02 (Operational anomaly detection), RS.AN-03 (Threat intelligence analysis)",
+      "whatHappened": "Dragos disclosed TURNTAG, a purpose-built ICS malware artifact actively deployed against internet-accessible Rockwell Automation Programmable Logic Controllers (PLCs) across critical water, wastewater, oil, and manufacturing facilities. The malware maliciously alters safety thresholds and overrides operational alarms to mask catastrophic hardware states.",
+      "technicalMechanism": "TURNTAG leverages native Common Industrial Protocol (CIP) commands over EtherNet/IP (TCP port 44818). Because legacy PLCs often lack mutual cryptographic session authentication, TURNTAG crafts legitimate CIP service requests (such as Set Attribute Single) to silently reconfigure tag variables governing physical valve thresholds, temperature trip points, and safety relay interlocking parameters without tripping operator displays.",
+      "asciiFlow": "[TURNTAG Operator] ──► [Unauthenticated CIP Port 44818] ──► [Rockwell PLC Controller Firmware] ──► [Safety Parameter Table Overwritten & Alarms Suppressed]",
       "remediation": [
-        "Immediately suspend automated CI/CD dependency upgrades for Terraform and Vault.",
-        "Pin infrastructure tooling versions to cryptographically verified stable releases.",
-        "Audit pipeline execution logs for unauthorized API calls and credential access."
+        "Immediately sever all direct inbound routing from public IP ranges to TCP/UDP ports 44818 and 2222 across industrial firewalls.",
+        "Enable FactoryTalk CIP Security with mutual TLS and cryptographic signing where supported by controller hardware.",
+        "Compare live PLC tag configurations against verified offline baseline ladder logic using automated industrial change-management tools."
       ],
-      "lessonsLearned": "Blind trust in automated infrastructure updates creates massive systemic risk; software supply chain security requires rigorous artifact signing and staged deployment rings."
+      "lessonsLearned": "Air-gapping and perimeter firewalls remain inadequate if operational networks allow direct routability to physical actuators. OT architectures must enforce cryptographic command authorization down to the tag and register level."
     },
     {
       "id": "dd-03",
-      "badge": "DEEP DIVE #03 // OT / ICS SECURITY",
-      "title": "Java4Shell OpenJDK HotSpot JVM Base64 Decoder Vulnerability",
-      "cve": "CVE-2026-114938",
-      "cvss": "9.8 CRITICAL",
-      "domain": "OT / ICS Security",
-      "nistMapping": "NIST CSF 2.0: PR.DS-01, DE.CM-08, RS.MI-01",
-      "whatHappened": "Industrial control system vendors including Siemens and Schneider Electric are scrambling to assess and patch impact from 'Java4Shell' (CVE-2026-114938), a critical vulnerability within the hardware-accelerated Base64 decoder in the OpenJDK HotSpot JVM.",
-      "technicalMechanism": "The flaw allows remote code execution via specially crafted Base64 encoded streams processed by hardware-accelerated routines in the JVM. In industrial edge management and RTU platforms, this enables unauthenticated attackers to achieve complete system compromise.",
-      "asciiFlow": "[Malicious Payload] ──► [Hardware-Accelerated Base64 Decoder] ──► [OpenJDK HotSpot JVM] ──► [Remote Code Execution / ICS Takeover]",
+      "badge": "DEEP DIVE #03 // CLOUD VIRTUALIZATION",
+      "title": "gVisor Multi-Flaw Virtualization Sandbox Escape to Host Root",
+      "cve": "CVE-2026-123007 / CWE-653 (Sandbox Escape)",
+      "cvss": "9.3 CRITICAL",
+      "domain": "Cloud Security",
+      "nistMapping": "NIST CSF 2.0: PR.AC-04 (Principle of least privilege), PR.PT-03 (Separation of virtual environments), DE.AE-03 (Host telemetry alerting)",
+      "whatHappened": "Vulnerability researchers demonstrated a four-bug exploit chain against Google's gVisor (runsc) virtualization sandbox. Malicious container workloads running inside untrusted multi-tenant Kubernetes and cloud platforms successfully executed code with root privileges on the bare-metal host node, subverting the core security guarantees of microVM sandboxing.",
+      "technicalMechanism": "The exploit chain begins with an integer wrap inside the virtual filesystem (VFS2) implementation within the Sentry sandbox kernel. This allows an in-container unprivileged thread to corrupt file descriptor references, trigger a race condition in the Go runtime memory manager, break memory boundaries between the virtual user space and the host-side runsc process, and finally issue arbitrary seccomp-unfiltered ptrace/clone calls onto the host kernel.",
+      "asciiFlow": "[Untrusted Pod Container] ──► [gVisor Sentry VFS2 Integer Wrap] ──► [Go Runtime Heap Corruption] ──► [Host runsc Escape to Root Shell]",
       "remediation": [
-        "Inventory all Java runtimes and OpenJDK distributions across IT and OT environments.",
-        "Apply vendor-supplied patches for Siemens Industrial Edge and Schneider Electric systems.",
-        "Disable hardware-accelerated Base64 decoding flags as a temporary workaround if patches are unavailable."
+        "Upgrade gVisor runsc packages to the latest release containing boundary validation and race mitigation patches.",
+        "Enforce secondary kernel defensive perimeters using restrictive SELinux and AppArmor profiles on host nodes running multi-tenant engines.",
+        "Deploy host-level eBPF detection engines to monitor abnormal syscall activity originating from runsc worker process boundaries."
       ],
-      "lessonsLearned": "Underlying runtime dependencies in OT systems represent critical chokepoints that can propagate vulnerabilities across disparate vendor platforms simultaneously."
+      "lessonsLearned": "Application-level virtualization sandboxes are complex software systems prone to logic bugs and memory corruption. Multi-tenant zero-trust container architectures require defense-in-depth, combining sandboxing with strict kernel hardening and hardware-assisted isolation."
     }
   ],
   "dailyQuestions": [
@@ -193,47 +215,47 @@
       "id": "q-secplus-01",
       "examBadge": "CompTIA Security+ (SY0-701)",
       "domain": "Domain 4.0: Security Operations",
-      "scenario": "A security analyst is investigating an incident where an unauthenticated attacker successfully hijacked Outlook Web Access (OWA) sessions on an on-premises Microsoft Exchange server (CVE-2026-145693). Which of the following operational controls provides the fastest immediate mitigation while patches are being tested?",
+      "scenario": "A security analyst discovers that an attacker is sending unauthenticated HTTP requests to legacy IIS servers containing crafted serialization payloads that exploit the newly published CVE-2026-142748 vulnerability. While emergency patches are being tested in staging, which immediate compensating control provides the best mitigation against incoming attack payloads?",
       "options": [
-        "A) Disabling multi-factor authentication for all administrative accounts",
-        "B) Deploying a WAF rule to block suspicious OWA authentication traffic and restricting external access",
-        "C) Upgrading the underlying Linux kernel to mitigate TCP port hijacking",
-        "D) Revoking all enterprise SSH keys and rotating root passwords"
+        "A) Deploy an intrusion prevention system (IPS) or Web Application Firewall (WAF) rule designed to inspect and drop HTTP requests containing serialized object markers and anomalous header sizes.",
+        "B) Configure a DNS sinkhole for all internal server domain names hosting classic ASP.NET applications.",
+        "C) Change the administrative password for the DefaultAppPool identity running under IIS.",
+        "D) Enable TLS 1.3 encryption on the IIS web binding to prevent attackers from viewing cleartext network payloads."
       ],
-      "correctIndex": 1,
-      "rationale": "Deploying a Web Application Firewall (WAF) rule and restricting external perimeter exposure provides immediate compensating protection against active exploitation of web application vulnerabilities when patching requires maintenance windows."
+      "correctIndex": 0,
+      "rationale": "Option A is correct because an IPS or WAF can perform deep packet inspection at Layer 7 to filter malicious deserialization sequences and malformed header vectors before they reach the vulnerable w3wp.exe process. Option B disrupts legitimate access without mitigating the attack vector. Option C is ineffective because the vulnerability allows unauthenticated remote exploitation regardless of local account passwords. Option D secures transport encryption but does nothing to inspect or block the exploit payload."
     },
     {
       "id": "q-secx-01",
       "examBadge": "CompTIA SecurityX (CAS-005)",
       "domain": "Domain 2.0: Security Architecture",
-      "scenario": "Following a supply chain compromise where attackers abused CI/CD automation accounts to push malicious code into enterprise software delivery pipelines (similar to the HashiCorp incident), a Principal Security Architect is redesigning the organization's software factory. Which architectural control best prevents unauthorized artifact modification during automated builds?",
+      "scenario": "A critical infrastructure organization operates Rockwell Automation PLCs communicating via CIP over EtherNet/IP (port 44818). Intelligence indicates threat actors are using the TURNTAG malware to directly alter tag variables controlling pressure relief limits. As the Principal Security Architect, which comprehensive strategy best eliminates this architectural vulnerability?",
       "options": [
-        "A) Implementing ephemeral build agents with read-only storage and cryptographic attestation (SLSA Level 3/4) for all pipeline artifacts",
-        "B) Increasing the frequency of annual compliance access reviews for human developers",
-        "C) Mandating that all developers store personal access tokens in plain-text configuration files within source control",
-        "D) Disabling all automated testing and relying exclusively on manual code inspections"
+        "A) Deploy jump boxes with multifactor authentication for all engineer workstations while keeping PLC ports routable across the plant network.",
+        "B) Implement CIP Security with mutual cryptographic TLS authentication and digital signatures between engineering consoles and PLCs, combined with strict microsegmentation denying routed CIP traffic from external networks.",
+        "C) Install an agent-based EDR solution on all physical Rockwell Programmable Logic Controllers to detect unauthorized in-memory tag alterations.",
+        "D) Restrict access to the PLC web interfaces by disabling HTTP port 80 and enforcing SSH access to the controller management interface."
       ],
-      "correctIndex": 0,
-      "rationale": "Ephemeral build agents combined with cryptographic provenance attestation (such as SLSA specifications) ensure that build environments are untainted and that generated artifacts can be verified before deployment, effectively mitigating CI/CD pipeline injection attacks."
+      "correctIndex": 1,
+      "rationale": "Option B is correct because legacy CIP traffic lacks inherent integrity and origin authentication, allowing unauthenticated network commands to modify tag tables. CIP Security enforces cryptographic identity and data signing directly at the industrial application layer, and network microsegmentation prevents unauthorized network routes from delivering CIP packets. Option A does not resolve unauthorized direct network packet injection. Option C is technically impossible because proprietary PLCs run embedded firmware and cannot host traditional EDR agents. Option D addresses auxiliary management interfaces but fails to protect the primary industrial automation protocol (CIP port 44818) exploited by TURNTAG."
     }
   ],
   "detectionRules": [
     {
       "id": "rule-suricata-01",
       "type": "SURICATA IDS / IPS RULE",
-      "title": "Suricata Detection for Exchange OWA Session Hijacking Attempt",
+      "title": "Exploit: Classic ASP.NET IIS Remote Code Execution Inbound Sequence (NemesIIS)",
       "targetEngine": "Suricata 7.x+",
       "mitreTechnique": "T1190 - Exploit Public-Facing Application",
-      "code": "alert tcp $EXTERNAL_NET any -> $HTTP_SERVERS 443 (msg:\"ET EXPLOIT Microsoft Exchange OWA Session Hijacking Attempt (CVE-2026-145693)\"; flow:established,to_server; content:\"/owa/\"; http_uri; content:\"X-Exploit-Header\"; fast_pattern; classtype:attempted-admin; sid:20269901; rev:1;)"
+      "code": "alert http $EXTERNAL_NET any -> $HTTP_SERVERS $HTTP_PORTS (msg:\"ET EXPLOIT ASP.NET IIS Classic Insecure Deserialization Attempt (CVE-2026-142748)\"; flow:to_server,established; content:\"POST\"; http_method; content:\"/app/\"; http_uri; content:\"__VIEWSTATE\"; http_client_body; content:\"AAEAAAD/////|\"; nocase; fast_pattern; threshold:type limit, track by_src, count 1, seconds 60; classtype:attempted-admin; sid:20261427; rev:1; metadata:created_at 2026_12_09, cve CVE_2026_142748;)"
     },
     {
       "id": "rule-sigma-01",
       "type": "SIGMA SIEM / EDR RULE",
-      "title": "Suspicious Java HotSpot JVM Base64 Execution Pattern",
+      "title": "Suspicious IIS Worker Child Process Spawning Script Interpreters",
       "targetEngine": "Wazuh / Splunk / Sentinel",
       "mitreTechnique": "T1059 - Command and Scripting Interpreter",
-      "code": "title: Suspicious Java Runtime Base64 Execution\nstatus: production\ndescription: Detects anomalous process execution spawned by Java processes related to Java4Shell exploitation.\nlogsource:\n  category: process_creation\n  product: windows\ndetection:\n  selection:\n    ParentImage|endswith: '\\java.exe'\n    Image|endswith: \n      - '\\cmd.exe'\n      - '\\powershell.exe'\n      - '\\sh'\n      - '\\bash'\n  condition: selection\nfalsepositives:\n  - Legitimate administrative scripts executed by Java management utilities.\nlevel: critical"
+      "code": "title: Web Server Spawning Command Shell or PowerShell\nid: f1a63c9b-6d28-48b2-b054-9426f849e7b2\nstatus: production\ndescription: Detects w3wp.exe (IIS worker process) spawning interactive shells or interpreters indicating post-exploitation activity such as CVE-2026-142748 exploitation.\nauthor: CyberDefense Intel Hub\ndate: 2026-12-09\nlogsource:\n  category: process_creation\n  product: windows\ndetection:\n  selection:\n    ParentImage|endswith: '\\w3wp.exe'\n    Image|endswith:\n      - '\\cmd.exe'\n      - '\\powershell.exe'\n      - '\\pwsh.exe'\n      - '\\wscript.exe'\n      - '\\cscript.exe'\n      - '\\certutil.exe'\n  condition: selection\nfalsepositives:\n  - Highly unusual custom administrative maintenance scripts executed directly by web applications.\nlevel: critical\ntags:\n  - attack.t1190\n  - attack.t1059.001\n  - attack.initial_access\n  - attack.execution"
     }
   ]
 }
