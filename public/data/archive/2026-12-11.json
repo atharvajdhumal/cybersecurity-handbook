@@ -1,0 +1,258 @@
+{
+  "lastUpdated": "2026-12-11T23:41:14Z",
+  "feedStatus": "LIVE // AUTONOMOUS CISA KEV & TELEMETRY CORRELATION (2026-12-11)",
+  "threatLevel": "CRITICAL (DEFCON 2)",
+  "summaryMetrics": {
+    "activeKevExploits": 14,
+    "zeroDaysTracked24h": 4,
+    "avgTimeToExploitHours": 6.2,
+    "globalRansomwareVictims24h": 35
+  },
+  "attackLog": [
+    {
+      "id": "INC-2026-12-11-01",
+      "incidentOrCve": "CVE-2026-140097",
+      "target": "Vite Frontend Build Tool & Development Server",
+      "domain": "Application Security",
+      "severity": "CRITICAL",
+      "cvss": "9.1",
+      "attackVector": "Improper escaping vulnerability in Vite dev server allows remote attackers to inject malicious shellcode steganographically hidden within battery chemistry datasets, dropping a Rust-based Havoc C2 agent.",
+      "immediateSolution": "Upgrade Vite to patched release (>=5.4.12/6.0.4); isolate developer dev servers from non-loopback network interfaces and enforce strict Content Security Policy (CSP).",
+      "nistImpact": [
+        "Protect (PR.PS-02)",
+        "Detect (DE.CM-01)",
+        "Respond (RS.MI-01)"
+      ],
+      "source": "The Hacker News / CISA KEV"
+    },
+    {
+      "id": "INC-2026-12-11-02",
+      "incidentOrCve": "CVE-2026-145705 (IIS2Bleed / NemesIIS)",
+      "target": "Microsoft Windows HTTP.sys & IIS Web Servers",
+      "domain": "Network Security",
+      "severity": "HIGH",
+      "cvss": "7.5",
+      "attackVector": "Out-of-bounds kernel memory read in HTTP.sys driver allows remote unauthenticated attackers to dump kernel pool memory, harvesting ASP.NET machine keys and session tokens.",
+      "immediateSolution": "Deploy Microsoft out-of-band security update for HTTP.sys; cycle all ASP.NET machineKey elements across IIS farms; deploy WAF inspection for anomalous range headers.",
+      "nistImpact": [
+        "Protect (PR.PS-01)",
+        "Detect (DE.AE-02)",
+        "Recover (RC.RP-01)"
+      ],
+      "source": "Dark Reading / Previdian"
+    },
+    {
+      "id": "INC-2026-12-11-03",
+      "incidentOrCve": "Plume Castle Zero-Day Exploitation",
+      "target": "Microsoft SharePoint Server & Citrix NetScaler",
+      "domain": "Endpoint Security",
+      "severity": "CRITICAL",
+      "cvss": "9.8",
+      "attackVector": "Suspected China-nexus state actor exploited a pre-patch SharePoint zero-day followed by deployment of firmware-resident bootkits on perimeter NetScaler appliances.",
+      "immediateSolution": "Apply SharePoint emergency patches, verify UEFI Secure Boot state and firmware integrity of NetScaler ADCs via vendor cryptographic verification tools.",
+      "nistImpact": [
+        "Identify (ID.RA-01)",
+        "Protect (PR.AC-05)",
+        "Detect (DE.DP-04)"
+      ],
+      "source": "The Hacker News / Mandiant"
+    },
+    {
+      "id": "INC-2026-12-11-04",
+      "incidentOrCve": "Agentic AI Prompt Injection & Exfiltration",
+      "target": "GitLab CI/CD Work Items (v19.2+)",
+      "domain": "AI & LLM Security",
+      "severity": "HIGH",
+      "cvss": "8.2",
+      "attackVector": "Hidden system prompts embedded in issue markdown redirect autonomous developer AI agents to fetch dynamic remote configuration files on gitlab.com.",
+      "immediateSolution": "Implement markdown sanitization stripping hidden comment blocks prior to feeding data into LLM context windows; deploy strict agent egress controls.",
+      "nistImpact": [
+        "Protect (PR.DS-05)",
+        "Protect (PR.PS-05)",
+        "Detect (DE.CM-03)"
+      ],
+      "source": "The Hacker News"
+    },
+    {
+      "id": "INC-2026-12-11-05",
+      "incidentOrCve": "GitHub Enterprise Repos Exfiltration",
+      "target": "GitHub Enterprise Cloud & Internal Repositories",
+      "domain": "Cloud Security",
+      "severity": "HIGH",
+      "cvss": "7.8",
+      "attackVector": "Compromise of internal GitHub infrastructure exposed 4,300 internal repositories containing corporate credentials, secrets, and customer telemetry.",
+      "immediateSolution": "Rotate all personal access tokens (PATs), OAuth credentials, and SSH deploy keys; implement automated secret scanning and ephemeral GitHub App tokens.",
+      "nistImpact": [
+        "Protect (PR.AA-01)",
+        "Detect (DE.CM-01)",
+        "Respond (RS.CO-02)"
+      ],
+      "source": "The Hacker News"
+    },
+    {
+      "id": "INC-2026-12-11-06",
+      "incidentOrCve": "Chaos / BlackSuit Infrastructure Seizure",
+      "target": "Chaos Ransomware Group Infrastructure",
+      "domain": "Identity & Access Management",
+      "severity": "CRITICAL",
+      "cvss": "9.0",
+      "attackVector": "Ransomware operation targeting critical infrastructure via compromised Active Directory credentials and double-extortion tactics.",
+      "immediateSolution": "Enforce phishing-resistant FIDO2 MFA across all external access portals, audit domain controller event logs for LSASS dumping, and validate immutable off-site backups.",
+      "nistImpact": [
+        "Protect (PR.AA-03)",
+        "Detect (DE.CM-09)",
+        "Respond (RS.AN-03)"
+      ],
+      "source": "BleepingComputer / Dark Reading"
+    },
+    {
+      "id": "INC-2026-12-11-07",
+      "incidentOrCve": "ICSA-26-344-05 (Sunhillo Sureline)",
+      "target": "Sunhillo Sureline Air Traffic Communication Appliances",
+      "domain": "OT / ICS Security",
+      "severity": "CRITICAL",
+      "cvss": "9.8",
+      "attackVector": "Unauthenticated remote command execution and hardcoded access paths allow threat actors to exfiltrate radar data and disrupt flight communication streams.",
+      "immediateSolution": "Apply Sunhillo Sureline firmware update; segment air-traffic control data networks from corporate networks using unidirectional security gateways (data diodes).",
+      "nistImpact": [
+        "Protect (PR.AC-05)",
+        "Protect (PR.IR-01)",
+        "Detect (DE.AE-04)"
+      ],
+      "source": "CISA ICS"
+    },
+    {
+      "id": "INC-2026-12-11-08",
+      "incidentOrCve": "ICSA-26-344-04 (Sungrow Logger1000A)",
+      "target": "Sungrow Logger1000A Solar Inverter Gateways",
+      "domain": "OT / ICS Security",
+      "severity": "CRITICAL",
+      "cvss": "9.4",
+      "attackVector": "Hardcoded credentials and buffer overflow vulnerabilities permit arbitrary code execution on renewable energy telemetry gateways.",
+      "immediateSolution": "Update Sungrow firmware to latest vendor patch; restrict TCP/IP access to Logger1000A management interfaces via zero-trust OT bastion hosts.",
+      "nistImpact": [
+        "Protect (PR.AA-01)",
+        "Protect (PR.PS-01)",
+        "Detect (DE.CM-01)"
+      ],
+      "source": "CISA ICS"
+    },
+    {
+      "id": "INC-2026-12-11-09",
+      "incidentOrCve": "orjson Python Memory Corruption",
+      "target": "orjson Python Fast Serialization Library",
+      "domain": "Application Security",
+      "severity": "HIGH",
+      "cvss": "8.8",
+      "attackVector": "Unpatched memory safety flaws in native Rust-to-C Python bindings can lead to heap corruption and remote code execution when parsing untrusted JSON payloads.",
+      "immediateSolution": "Pin orjson dependencies or revert to defensive parsers with bounds verification; enforce memory sandboxing via WebAssembly or gVisor container runtimes.",
+      "nistImpact": [
+        "Protect (PR.PS-02)",
+        "Detect (DE.CM-01)",
+        "Govern (GV.SC-06)"
+      ],
+      "source": "BleepingComputer"
+    }
+  ],
+  "deepDives": [
+    {
+      "id": "dd-01",
+      "badge": "DEEP DIVE #01 // SUPPLY CHAIN & DEV TOOLING",
+      "title": "CVE-2026-140097: Vite Dev Server RCE Leading to Havoc C2 Deployment",
+      "cve": "CVE-2026-140097",
+      "cvss": "9.1 CRITICAL",
+      "domain": "Application Security",
+      "nistMapping": "Protect (PR.PS-02), Detect (DE.CM-01), Respond (RS.MI-01)",
+      "technicalMechanism": "The vulnerability stems from improper escaping within Vite's internal development server file-serving endpoint. When a developer accesses a repository containing crafted files or browses a malicious site that executes cross-origin requests against localhost/127.0.0.1, the Vite server fails to sanitize the requested path and query parameters. Attackers deliver a polyglot file masquerading as battery chemistry test telemetry (.csv/.dat) that contains base64/binary shellcode concealed within floating-point data fields. Upon payload parsing, Vite triggers an evaluation flaw, causing memory execution that bootstraps a Rust-based shellcode loader, which decrypts and runs the Havoc command-and-control agent directly in memory.",
+      "asciiFlow": "[Malicious Webpage / PR] ──► [Cross-Origin HTTP GET 127.0.0.1:5173] ──► [Vite Improper Path Escaping] ──► [Rust Loader Decodes Battery Chemistry Polyglot] ──► [Havoc C2 Implant in Memory]",
+      "remediation": [
+        "Update Vite to versions >=5.4.12 or >=6.0.4 immediately across all monorepos and local developer environments.",
+        "Configure vite.config.js to enforce server.host: '127.0.0.1' and set server.cors: false with explicit origin whitelisting.",
+        "Deploy endpoint detection and response (EDR) rules to detect unusual child processes spawned by node.exe / node binaries (e.g., node spawning powershell, cmd, or native ELF/PE binaries)."
+      ],
+      "lessonsLearned": "Developer workstations must be treated as tier-1 attack surfaces. Local development servers frequently lack production-grade network isolation and authentication, creating bridges between web browsing and local network execution."
+    },
+    {
+      "id": "dd-02",
+      "badge": "DEEP DIVE #02 // KERNEL & INFRASTRUCTURE EXPLOITATION",
+      "title": "IIS2Bleed (CVE-2026-145705) & NemesIIS Campaign: Kernel Memory Disclosures in HTTP.sys",
+      "cve": "CVE-2026-145705",
+      "cvss": "7.5 HIGH",
+      "domain": "Network Security",
+      "nistMapping": "Protect (PR.PS-01), Detect (DE.AE-02), Recover (RC.RP-01)",
+      "technicalMechanism": "CVE-2026-145705 exists within the Windows kernel driver HTTP.sys, which processes inbound HTTP requests before handing them off to user-mode IIS worker processes (w3wp.exe). By transmitting crafted HTTP request headers containing out-of-bounds byte-range specifiers, an unauthenticated attacker causes the driver to return slices of uninitialized kernel pool memory. In the active NemesIIS campaign, attackers use automated scanning scripts to harvest chunks of HTTP.sys pool memory, extracting ASP.NET machineKey validation and decryption secrets. With these machine keys, attackers can generate valid encrypted ViewState payloads, achieving remote code execution via object deserialization.",
+      "asciiFlow": "[Remote Attacker] ──► [Malformed HTTP Range Request] ──► [HTTP.sys Kernel Driver OOB Read] ──► [Exfiltrated ASP.NET machineKey] ──► [Crafted Deserialization Payload] ──► [RCE on IIS Server]",
+      "remediation": [
+        "Apply the emergency Microsoft cumulative update patching HTTP.sys on all Windows Server hosts.",
+        "Regenerate and cycle all ASP.NET machineKey attributes in web.config across all application pools, as prior keys may already be compromised.",
+        "Implement perimeter WAF inspection to drop HTTP requests containing malformed or negative-offset Range and Accept-Ranges header values."
+      ],
+      "lessonsLearned": "Information disclosure vulnerabilities in protocol drivers can silently invalidate identity and session boundaries. Patching the driver without rotating the cryptographic keys leaked during the exposure window leaves applications open to subsequent deserialization attacks."
+    },
+    {
+      "id": "dd-03",
+      "badge": "DEEP DIVE #03 // CRITICAL INFRASTRUCTURE & AIR DEFENSE",
+      "title": "ICSA-26-344-05: Critical Remote Exploitation of Sunhillo Sureline Radar Processors",
+      "cve": "CVE-2026-142466 / ICSA-26-344-05",
+      "cvss": "9.8 CRITICAL",
+      "domain": "OT / ICS Security",
+      "nistMapping": "Protect (PR.AC-05), Protect (PR.IR-01), Detect (DE.AE-04)",
+      "technicalMechanism": "Sunhillo Sureline serves as a primary surveillance data distribution and conversion appliance connecting civil and military radar systems with air traffic management networks. Multiple architectural flaws allow unauthenticated actors with network adjacency to execute arbitrary system commands via exposed, unauthenticated administrative web interfaces and background message-handling daemons. The flaws permit arbitrary root code execution, persistence installation, and surveillance data feed interception. Attackers can alter radar track packets or exfiltrate sensitive airspace telemetry without generating alerts on standard operational console displays.",
+      "asciiFlow": "[Untrusted Network Source] ──► [Unauthenticated API / Port on Sureline] ──► [Command Injection in Radar Handler] ──► [Root OS Compromise] ──► [Radar Feed Spoofing / Data Exfiltration]",
+      "remediation": [
+        "Install the Sunhillo Sureline firmware update identified in advisory ICSA-26-344-05.",
+        "Isolate all Sureline network interfaces into dedicated, out-of-band management VLANs with no direct Internet or corporate IT routing.",
+        "Deploy hardware unidirectional data diodes for radar output telemetry to physically prevent inbound command injection vectors."
+      ],
+      "lessonsLearned": "OT protocol converters and telemetry gateways in transportation sectors frequently combine legacy architectures with modern network interfaces, making defense-in-depth and physical network unidirectionality essential."
+    }
+  ],
+  "dailyQuestions": [
+    {
+      "id": "q-secplus-01",
+      "examBadge": "CompTIA Security+ (SY0-701)",
+      "domain": "Domain 4.0: Security Operations",
+      "scenario": "A security analyst detects that multiple development workstations are sending anomalous outbound C2 beacons to an external IP address. Investigation reveals that the issue began after developers started their local Vite front-end development servers while reviewing pull requests containing data files. Which of the following is the MOST effective immediate mitigation to prevent the development servers from accepting cross-origin malicious requests from external sites?",
+      "options": [
+        "A) Implement an egress firewall rule blocking DNS traffic on port 53",
+        "B) Configure the Vite development server to bind exclusively to 127.0.0.1 and enforce strict origin headers",
+        "C) Install self-signed TLS certificates on developer localhosts",
+        "D) Disable Windows Defender SmartScreen on all developer systems"
+      ],
+      "correctIndex": 1,
+      "rationale": "Binding the development server strictly to 127.0.0.1 (loopback) and enforcing strict origin and Host header verification prevents cross-origin web requests and external network entities from sending malicious requests to the local dev server. Option A disrupts normal name resolution, Option C does not prevent cross-origin escaping vulnerabilities, and Option D weakens the security posture."
+    },
+    {
+      "id": "q-secx-01",
+      "examBadge": "CompTIA SecurityX (CAS-005)",
+      "domain": "Domain 2.0: Security Architecture",
+      "scenario": "An enterprise IIS web farm was subjected to an HTTP.sys out-of-bounds kernel memory disclosure vulnerability (IIS2Bleed) over a span of 72 hours before an emergency patch was applied. Threat intelligence indicates attackers actively harvested ASP.NET session tokens and machineKey cryptographic materials during the window. As the Principal Security Architect, what complete remediation strategy must be executed beyond applying the OS patch to eliminate the persistent threat of remote code execution?",
+      "options": [
+        "A) Reboot the underlying hypervisor nodes and increase the HTTP.sys connection queue limit",
+        "B) Rebind IIS bindings to port 8443 and switch web traffic inspection from TLS 1.3 to TLS 1.2",
+        "C) Rotate all ASP.NET machineKeys, revoke active session states, reissue authentication cookies, and validate ViewState cryptographic MAC signatures",
+        "D) Clear the HTTP.sys kernel cache and increase IIS connection timeout thresholds"
+      ],
+      "correctIndex": 2,
+      "rationale": "Applying the HTTP.sys kernel patch resolves the out-of-bounds memory read, but adversaries who extracted ASP.NET machineKey values during the exposure window can forge encrypted ViewState objects to execute arbitrary code via deserialization attacks at any time. The architect must rotate all machineKey values across web.config files, invalidate current sessions and auth cookies, and enforce ViewState MAC validation to fully eliminate the threat. Options A, B, and D fail to address the compromised cryptographic keys."
+    }
+  ],
+  "detectionRules": [
+    {
+      "id": "rule-suricata-01",
+      "type": "SURICATA IDS / IPS RULE",
+      "title": "Microsoft HTTP.sys IIS2Bleed Out-of-Bounds Range Request Probe",
+      "targetEngine": "Suricata 7.x+",
+      "mitreTechnique": "T1190 - Exploit Public-Facing Application",
+      "code": "alert http $EXTERNAL_NET any -> $HTTP_SERVERS $HTTP_PORTS (msg:\"ET EXPLOIT Possible Microsoft HTTP.sys Memory Leak Attempt (IIS2Bleed)\"; flow:to_server,established; http.header; content:\"Range|3a|\"; nocase; content:\"bytes=\"; within:20; pcre:\"/bytes\\s*=\\s*(?:[0-9]+-\\s*,\\s*){5,}/i\"; reference:cve,2026-145705; classtype:attempted-recon; sid:202612111; rev:1;)"
+    },
+    {
+      "id": "rule-sigma-01",
+      "type": "SIGMA SIEM / EDR RULE",
+      "title": "Node.js Spawning Interactive Command Shells via Dev Tool Exploitation",
+      "targetEngine": "Wazuh / Splunk / Sentinel",
+      "mitreTechnique": "T1059 - Command and Scripting Interpreter",
+      "code": "title: Node.js Suspicious Child Process Spawn\nid: b49c5e32-2612-4a09-9184-e35f0011c206\nstatus: production\ndescription: Detects Node.js (commonly used by Vite, Webpack, etc.) spawning native command interpreters, which may indicate dev-server RCE.\nauthor: Global Intel Hub\ndate: 2026/12/11\nreferences:\n  - https://www.cve.org/CVERecord?id=CVE-2026-140097\nlogsource:\n  category: process_creation\n  product: windows\ndetection:\n  selection_parent:\n    ParentImage|endswith:\n      - '\\node.exe'\n  selection_child:\n    Image|endswith:\n      - '\\cmd.exe'\n      - '\\powershell.exe'\n      - '\\pwsh.exe'\n      - '\\wscript.exe'\n      - '\\cscript.exe'\n  condition: selection_parent and selection_child\nfalsepositives:\n  - Legitimate build scripts invoking shell wrappers (baseline per project repository required)\nlevel: high\ntags:\n  - attack.execution\n  - attack.t1059"
+    }
+  ]
+}
