@@ -1,6 +1,6 @@
 {
-  "lastUpdated": "2026-12-12T22:23:53Z",
-  "feedStatus": "LIVE // AUTONOMOUS CISA KEV & TELEMETRY CORRELATION (2026-12-12)",
+  "lastUpdated": "2026-12-13T21:51:57Z",
+  "feedStatus": "LIVE // AUTONOMOUS CISA KEV & TELEMETRY CORRELATION (2026-12-13)",
   "threatLevel": "CRITICAL (DEFCON 2)",
   "summaryMetrics": {
     "activeKevExploits": 14,
@@ -10,204 +10,188 @@
   },
   "attackLog": [
     {
-      "id": "INC-2026-12-12-01",
-      "incidentOrCve": "CVE-2026-140097",
-      "target": "Vite Frontend Tooling & Dev Server Ecosystem",
-      "domain": "Application Security",
+      "id": "INC-2026-12-13-01",
+      "incidentOrCve": "HCP-TERRAFORM-SUPPLY-CHAIN",
+      "target": "HashiCorp HCP Terraform Hosted Service",
+      "domain": "Cloud Security",
       "severity": "CRITICAL",
-      "cvss": "9.1",
-      "attackVector": "Improper input escaping in Vite dev server combined with malicious battery chemistry telemetry payload delivering Rust-based Havoc C2 shellcode loaders.",
-      "immediateSolution": "Upgrade Vite to current patched release; restrict Vite dev server binding from 0.0.0.0 to localhost; enforce ingress network boundary controls on dev environments.",
+      "cvss": "9.8",
+      "attackVector": "Unauthorized access to internal hosted infrastructure impacting customer workspace state files and cloud provider credentials.",
+      "immediateSolution": "Rotate all cloud provider credentials stored in HCP workspace environment variables and monitor terraform state download logs.",
       "nistImpact": [
         "Protect (PR.PS-02)",
         "Detect (DE.CM-01)",
         "Respond (RS.MI-01)"
       ],
-      "source": "CISA Alerts / The Hacker News"
-    },
-    {
-      "id": "INC-2026-12-12-02",
-      "incidentOrCve": "CVE-2026-145705 (IIS2Bleed)",
-      "target": "Microsoft HTTP.sys / Internet Information Services (IIS)",
-      "domain": "Network Security",
-      "severity": "HIGH",
-      "cvss": "7.5",
-      "attackVector": "Out-of-bounds kernel memory read in HTTP.sys driver allowing unauthenticated remote threat actors to leak kernel buffer memory contents containing tokens and session data.",
-      "immediateSolution": "Deploy Microsoft December 2026 cumulative patch for HTTP.sys driver; apply WAF signatures blocking malformed chunked/range header requests.",
-      "nistImpact": [
-        "Protect (PR.PS-01)",
-        "Detect (DE.AE-02)",
-        "Mitigate (RS.MI-02)"
-      ],
       "source": "The Hacker News"
     },
     {
-      "id": "INC-2026-12-12-03",
-      "incidentOrCve": "NemesIIS Exploitation & ARTEX AI Post-Exploit",
-      "target": "Microsoft Classic ASP.NET Applications",
-      "domain": "AI & LLM Security",
+      "id": "INC-2026-12-13-02",
+      "incidentOrCve": "CVE-2026-58212 (NemesIIS MachineKey Exploitation)",
+      "target": "Classic ASP.NET Web Applications",
+      "domain": "Application Security",
       "severity": "CRITICAL",
       "cvss": "9.8",
-      "attackVector": "Automated ARTEX AI framework sweeps for ASP.NET MachineKey attributes, web.config credentials, and database secrets within seconds of initial NemesIIS RCE exploit compilation.",
-      "immediateSolution": "Apply out-of-band ASP.NET cumulative security rollup, cycle all machineKeys (<machineKey validationKey=... decryptionKey=...>), and rotate downstream database credentials.",
+      "attackVector": "Post-exploitation automated credential harvesting utilizing ARTEX AI to extract web.config machineKeys for persistent ViewState deserialization.",
+      "immediateSolution": "Regenerate machineKey elements, rotate IIS application pool identities, and transition legacy endpoints to ASP.NET Core.",
       "nistImpact": [
         "Protect (PR.AC-07)",
-        "Detect (DE.CM-03)",
-        "Respond (RS.RP-01)"
-      ],
-      "source": "The Hacker News / Dark Reading"
-    },
-    {
-      "id": "INC-2026-12-12-04",
-      "incidentOrCve": "ShadowWraith In-Memory C# Backdoor",
-      "target": "Windows Enterprise Workstations & Servers",
-      "domain": "Endpoint Security",
-      "severity": "CRITICAL",
-      "cvss": "8.8",
-      "attackVector": "Turla espionage backdoor utilizing runtime in-memory C# compilation (.NET Roslyn compiler APIs) receiving encrypted source code payloads dynamically from external C2.",
-      "immediateSolution": "Enable Application Whitelisting (WDAC/AppLocker) in constrained language mode, enforce AMSI script inspection on .NET runtime loading, block Turla IOCs at proxy.",
-      "nistImpact": [
-        "Protect (PR.PT-01)",
-        "Detect (DE.CM-01)",
+        "Detect (DE.AE-02)",
         "Respond (RS.AN-03)"
       ],
       "source": "The Hacker News"
     },
     {
-      "id": "INC-2026-12-12-05",
-      "incidentOrCve": "Ledger Nonce-Reuse Private Key Derivation Flaw",
-      "target": "Ledger Hardware Wallets & Taproot Bitcoin Apps (< v2.6.0)",
-      "domain": "Identity & Access Management",
-      "severity": "HIGH",
-      "cvss": "7.9",
-      "attackVector": "Faulty cryptographic signing implementation allowing attackers to extract private keys via polynomial solving once a threshold of Schnorr/Taproot signatures is observed.",
-      "immediateSolution": "Update Ledger Bitcoin application to >= 2.6.0 immediately and migrate all funds to newly derived HD wallet addresses generated post-patch.",
-      "nistImpact": [
-        "Protect (PR.AC-01)",
-        "Protect (PR.DS-01)",
-        "Respond (RS.MI-01)"
-      ],
-      "source": "The Hacker News"
-    },
-    {
-      "id": "INC-2026-12-12-06",
-      "incidentOrCve": "HCP Terraform SaaS Infrastructure Breach",
-      "target": "HashiCorp Cloud Platform (HCP) Terraform Multi-Tenant Service",
-      "domain": "Cloud Security",
-      "severity": "CRITICAL",
-      "cvss": "9.4",
-      "attackVector": "Unauthorized access to internal HCP infrastructure leading to potential compromise of customer terraform.tfstate state files, cloud provider IAM credentials, and secrets.",
-      "immediateSolution": "Immediately revoke and rotate all cloud service provider access keys, API secrets, and certificates managed by or stored in HCP Terraform state files; audit IAM assumed-role logs.",
-      "nistImpact": [
-        "Protect (PR.AC-04)",
-        "Detect (DE.AE-04)",
-        "Respond (RS.CO-03)"
-      ],
-      "source": "The Hacker News"
-    },
-    {
-      "id": "INC-2026-12-12-07",
-      "incidentOrCve": "Czech Ministry of the Interior Cyberattack",
-      "target": "Government IT Systems (Czech Republic Ministry of Interior)",
+      "id": "INC-2026-12-13-03",
+      "incidentOrCve": "CVE-2026-39101 (Ledger Cryptographic Derivation)",
+      "target": "Ledger Bitcoin App < 2.6.0 & Taproot Signatures",
       "domain": "Endpoint Security",
-      "severity": "CRITICAL",
+      "severity": "HIGH",
       "cvss": "8.5",
-      "attackVector": "High-impact intrusion prompting preventive isolation and emergency shutdown of federal IT infrastructure to contain potential lateral movement.",
-      "immediateSolution": "Execute isolated network segmentation, forensically image perimeter gateway appliances, perform identity store sweeps across Active Directory domain forests.",
+      "attackVector": "Cryptographic nonce bias in Taproot signature generation allowing deterministic derivation of private keys across repeated transactions.",
+      "immediateSolution": "Update Ledger Bitcoin application to >= 2.6.0 immediately and sweep existing funds to newly generated seed/keypairs.",
       "nistImpact": [
-        "Identify (ID.RA-01)",
-        "Protect (PR.AC-05)",
-        "Respond (RS.MI-03)"
-      ],
-      "source": "BleepingComputer"
-    },
-    {
-      "id": "INC-2026-12-12-08",
-      "incidentOrCve": "APEXX Payment Gateway Breach (Ryanair Supply Chain)",
-      "target": "APEXX Global Payment Platform / Ryanair Customer PII",
-      "domain": "Cloud Security",
-      "severity": "HIGH",
-      "cvss": "7.5",
-      "attackVector": "Third-party payment processor compromise exposing payment tokenization and personal identification records of 500,000 airline passengers.",
-      "immediateSolution": "Enforce vendor third-party security audits, invalidate impacted payment authorization sessions, mandate PCI-DSS v4.0 verification across processor integrations.",
-      "nistImpact": [
-        "Govern (GV.SC-06)",
-        "Protect (PR.DS-05)",
-        "Detect (DE.CM-06)"
-      ],
-      "source": "BleepingComputer"
-    },
-    {
-      "id": "INC-2026-12-12-09",
-      "incidentOrCve": "Chaos Ransomware Infrastructure Takedown",
-      "target": "Chaos Ransomware Syndicate Infrastructure",
-      "domain": "Endpoint Security",
-      "severity": "HIGH",
-      "cvss": "8.0",
-      "attackVector": "Law enforcement multinational seizure of C2 infrastructure and apprehension of core operational operators responsible for double-extortion campaigns.",
-      "immediateSolution": "Cross-reference enterprise IOC logs against seized Chaos C2 IP addresses; isolate legacy systems targeted by Chaos builder variants.",
-      "nistImpact": [
-        "Detect (DE.AE-05)",
-        "Respond (RS.CO-02)",
+        "Protect (PR.DS-01)",
+        "Protect (PR.DS-02)",
         "Recover (RC.RP-01)"
       ],
-      "source": "Dark Reading"
+      "source": "The Hacker News"
+    },
+    {
+      "id": "INC-2026-12-13-04",
+      "incidentOrCve": "ShadowWraith In-Memory C# Execution",
+      "target": "Microsoft Windows Enterprise Endpoints",
+      "domain": "Endpoint Security",
+      "severity": "HIGH",
+      "cvss": "8.8",
+      "attackVector": "Turla-attributed backdoor dynamically compiling C# payloads in host memory via Roslyn APIs to evade static on-disk scanning.",
+      "immediateSolution": "Enforce WDAC/AppLocker user-mode code integrity policies and inspect in-memory CLR compilation via AMSI telemetry.",
+      "nistImpact": [
+        "Protect (PR.PS-01)",
+        "Detect (DE.CM-01)",
+        "Respond (RS.AN-01)"
+      ],
+      "source": "The Hacker News"
+    },
+    {
+      "id": "INC-2026-12-13-05",
+      "incidentOrCve": "StormBamboo Sliver Phishing Campaign",
+      "target": "Tibetan Non-Governmental Organizations",
+      "domain": "Network Security",
+      "severity": "HIGH",
+      "cvss": "7.8",
+      "attackVector": "Spear-phishing leveraging localized natural disaster lures delivering weaponized payloads communicating with Sliver C2 infrastructure.",
+      "immediateSolution": "Deploy updated C2 IOC blocklists, enforce macro/OLE execution restrictions, and deploy EDR heuristics for Sliver Golang payloads.",
+      "nistImpact": [
+        "Protect (PR.AT-01)",
+        "Detect (DE.CM-03)",
+        "Respond (RS.MI-02)"
+      ],
+      "source": "The Hacker News"
+    },
+    {
+      "id": "INC-2026-12-13-06",
+      "incidentOrCve": "Autonomous Agent Distraction Honeypots",
+      "target": "AWS Enterprise Cloud Deployments",
+      "domain": "AI & LLM Security",
+      "severity": "HIGH",
+      "cvss": "7.5",
+      "attackVector": "Autonomous offensive LLM agents diverted into computational resource exhaustion loops via deceptive interactive web game surfaces.",
+      "immediateSolution": "Deploy active interactive tarpits and behavioral honeypots to detect and stall autonomous offensive model execution.",
+      "nistImpact": [
+        "Protect (PR.IP-01)",
+        "Detect (DE.AE-04)",
+        "Respond (RS.MI-01)"
+      ],
+      "source": "BleepingComputer"
+    },
+    {
+      "id": "INC-2026-12-13-07",
+      "incidentOrCve": "Fenris Creations Data Compromise",
+      "target": "EVE Online Identity Systems",
+      "domain": "Identity & Access Management",
+      "severity": "HIGH",
+      "cvss": "7.5",
+      "attackVector": "Backend database compromise correlating pseudonymous gaming handles with legal names, physical addresses, and payment tokens.",
+      "immediateSolution": "Mandate cross-platform password resets, cycle customer identity salt tokens, and audit third-party microservice access tokens.",
+      "nistImpact": [
+        "Protect (PR.AC-01)",
+        "Protect (PR.DS-05)",
+        "Respond (RS.CO-02)"
+      ],
+      "source": "BleepingComputer"
+    },
+    {
+      "id": "INC-2026-12-13-08",
+      "incidentOrCve": "Mobile API Secrets Extraction at Scale",
+      "target": "Financial Services Android/iOS Applications",
+      "domain": "Application Security",
+      "severity": "HIGH",
+      "cvss": "8.1",
+      "attackVector": "Automated LLM-assisted reverse-engineering pipelines decomposing APK/IPA packages to extract hardcoded API tokens and cryptographic secrets.",
+      "immediateSolution": "Implement dynamic runtime application self-protection (RASP), certificate pinning, and short-lived ephemeral OAuth2 tokens.",
+      "nistImpact": [
+        "Protect (PR.PS-02)",
+        "Protect (PR.DS-02)",
+        "Detect (DE.AE-01)"
+      ],
+      "source": "BleepingComputer"
     }
   ],
   "deepDives": [
     {
       "id": "dd-01",
-      "badge": "DEEP DIVE #01 // SUPPLY CHAIN & DEV SERVER EXPLOITATION",
-      "title": "CVE-2026-140097: Vite Dev Server Escaping Leads to Havoc C2 via Steganographic Battery Telemetry",
-      "cve": "CVE-2026-140097",
-      "cvss": "9.1 CRITICAL",
-      "domain": "Application Security",
-      "nistMapping": "PR.PS-02 (Software Integrity), DE.CM-01 (Network Telemetry), RS.MI-01 (Incident Containment)",
-      "whatHappened": "CISA has officially cataloged CVE-2026-140097 in the Known Exploited Vulnerabilities (KEV) catalog following widespread exploitation in developer and build environments. Threat actors weaponized an improper escaping vulnerability in the Vite development server to inject arbitrary code into developers' web application runtimes. Once inside, attackers delivered a Rust-based shellcode loader concealing malicious bytes inside mock battery chemistry sensor datasets, ultimately spawning Havoc C2 agents within internal enterprise networks.",
-      "technicalMechanism": "The flaw resides within Vite's internal development server request pipeline handling file resolution and WebSocket live-reloading. By crafting a malformed HTTP request with unescaped module paths and inline ECMAScript injection, an unauthenticated attacker accessing the development port (default 5173 or bound to 0.0.0.0 in containerized setups) executes arbitrary code in the context of the running Node.js process. The attack payload pulls an obfuscated telemetry binary containing steganographically encoded shellcode inside floating-point arrays representing battery discharge curves. The Rust loader decodes these floats into raw shellcode, allocating RWX memory pages via Windows VirtualAlloc/NtAllocateVirtualMemory to execute the Havoc Demon payload.",
-      "asciiFlow": "[Remote Attacker] ──► [HTTP / Malformed Module Req] ──► [Vite Dev Server (Port 5173)] ──► [Node.js Subprocess Exec] ──► [Rust Loader Drops Havoc C2 via Battery Floats]",
+      "badge": "DEEP DIVE #01 // CLOUD SUPPLY CHAIN",
+      "title": "HashiCorp HCP Terraform Infrastructure Breach and Credential Exposure",
+      "cve": "T1195.002 - Supply Chain Compromise",
+      "cvss": "9.8 CRITICAL",
+      "domain": "Cloud Security",
+      "nistMapping": "PR.DS-02, PR.PS-06, RS.AN-03, RC.RP-01",
+      "whatHappened": "HashiCorp experienced unauthorized access to its multi-tenant HCP Terraform hosted environment, prompting a prolonged global outage of the control plane. Attackers gained access to backend resources containing infrastructure-as-code workspace execution logs and plaintext/decrypted state files. A subset of customer workspaces had sensitive variables and remote backend state compromised, potentially leaking cloud provider service principal credentials, database connect strings, and private network architecture definitions across major hyperscalers.",
+      "technicalMechanism": "Terraform state (.tfstate) files inherently store plaintext output values from provisioned cloud resources, including initial administrative passwords, IAM access keys, and connection strings. When the managed HCP Terraform control plane was breached, the adversary leveraged internal administrative entitlements to access blob stores containing state file blobs. Because remote workspaces frequently store provider tokens directly in environment execution variables, compromised tenants face cascading downstream lateral movement directly into production AWS, Azure, and GCP accounts.",
+      "asciiFlow": "[Adversary] ──► [HCP Control Plane Breach] ──► [Workspace State Blob Exfiltration] ──► [Harvested IAM Keys] ──► [Downstream Cloud Tenancies]",
       "remediation": [
-        "Update Vite to patched versions across all monorepos and local package.json manifests.",
-        "Ensure server.host is set explicitly to '127.0.0.1' or 'localhost' rather than '0.0.0.0' or 'true' to block external network reachability.",
-        "Deploy EDR rules inspecting anomalous child processes of node.exe (e.g., cmd.exe, powershell.exe, or unassigned native binaries)."
+        "Immediately revoke and roll all AWS IAM access keys, Azure service principals, and GCP service account keys configured in HCP Terraform workspaces.",
+        "Transition remote Terraform state execution configurations to use ephemeral OpenID Connect (OIDC) identity federation instead of long-lived static credentials.",
+        "Conduct automated forensic diffs on cloud tenant infrastructure to identify newly provisioned backdoors, security group modifications, or IAM role trust changes."
       ],
-      "lessonsLearned": "Developer environments must no longer be treated as isolated safe zones. Ephemeral dev containers and servers bound to multi-tenant subnets must adhere to zero-trust egress and ingress firewall controls identically to production hosts."
+      "lessonsLearned": "Never store long-lived static secrets in managed SaaS CI/CD or IaC runners; zero-trust architectures must mandate ephemeral, short-lived OIDC workload identity federation."
     },
     {
       "id": "dd-02",
-      "badge": "DEEP DIVE #02 // INFRASTRUCTURE AS CODE COMPROMISE",
-      "title": "HCP Terraform Multi-Tenant Service Intrusion: State File Exposure and Secret Invalidation",
-      "cve": "MITRE ATT&CK T1552.005 / T1199",
-      "cvss": "9.4 CRITICAL",
-      "domain": "Cloud Security",
-      "nistMapping": "PR.AC-04 (Access Management), PR.DS-01 (Data Protection), RS.RP-01 (Incident Response Execution)",
-      "whatHappened": "HashiCorp confirmed that an unauthorized intrusion compromised HCP Terraform (hosted Terraform SaaS), rendering the global cloud orchestration service offline for multiple days and directly impacting customer organizations. Because Terraform state files (`terraform.tfstate`) contain plain-text environment variables, database master passwords, CSP API keys, and IAM credentials provisioned during cloud infrastructure rollouts, the blast radius represents a severe systemic threat across multi-cloud topologies.",
-      "technicalMechanism": "Threat actors achieved unauthorized ingress into the underlying control plane hosting HCP Terraform runners and state storage backends. By gaining administrative privileges or compromising internal microservice authentication tokens within HashiCorp's orchestration cluster, the adversary accessed customer workspace storage buckets. In Terraform architectures, state files aggregate declarative manifests and output attributes, inherently storing cleartext secrets passed to providers (such as AWS access keys, Azure Service Principals, and TLS private keys) prior to encryption-at-rest ingestion.",
-      "asciiFlow": "[Adversary] ──► [HCP Control Plane Ingress] ──► [Multi-Tenant Workspace Buckets] ──► [Exfiltration of terraform.tfstate Secrets] ──► [Secondary Breach of Enterprise AWS/Azure/GCP Accounts]",
+      "badge": "DEEP DIVE #02 // WEB PERSISTENCE",
+      "title": "NemesIIS Classic ASP.NET Exploitation via ARTEX AI Framework",
+      "cve": "CVE-2026-58212 / T1505.003",
+      "cvss": "9.8 CRITICAL",
+      "domain": "Application Security",
+      "nistMapping": "PR.AC-07, DE.AE-02, RS.MI-01, RS.AN-03",
+      "whatHappened": "Threat actors exploited the critical NemesIIS vulnerability in classic ASP.NET environments and immediately deployed the ARTEX AI framework to automate internal reconnaissance. Within seconds of arbitrary code execution, ARTEX conducted highly targeted hunts across web.config files and memory spaces to extract static ASP.NET machineKey validation and decryption secrets, connection strings, and Active Directory service accounts. This allows threat actors to retain persistent remote code execution via ViewState deserialization even after underlying RCE patches are applied.",
+      "technicalMechanism": "ASP.NET uses machineKey configurations (specifically decryptionKey and validationKey) to sign and encrypt ViewState data, form authentication cookies, and session state. Once the NemesIIS bug is leveraged to execute unmanaged code, ARTEX AI iterates over the local IIS metabase and web.config hierarchies. Possessing the machineKey allows an unauthenticated external attacker to craft custom, signed ViewState payloads containing serialized .NET gadgets (e.g., TypeConfuseDelegate or ActivitySurrogateSelector), achieving unauthenticated remote code execution on demand indefinitely without triggering traditional exploit signatures.",
+      "asciiFlow": "[Exploit NemesIIS] ──► [ARTEX AI Recon Loop] ──► [Extract machineKey & DB Secrets] ──► [Forge ViewState Payload] ──► [Post-Patch Persistent RCE]",
       "remediation": [
-        "Audit CSP CloudTrail/Activity Logs for all IAM roles and access keys stored or managed by HCP Terraform over the preceding 30 days.",
-        "Immediately revoke and roll 100% of static API keys, service accounts, and database master credentials provisioned via HCP workspaces.",
-        "Transition all Terraform provider authentication pipelines from static long-lived credentials to OpenID Connect (OIDC) workload identity federation."
+        "Regenerate and cycle all validationKey and decryptionKey elements in Machine.config and application-level web.config files across IIS farms.",
+        "Migrate legacy .NET Framework applications to ASP.NET Core with modern Data Protection API (DPAPI) abstractions and KMS-backed key management.",
+        "Implement EDR process monitoring on w3wp.exe to block child process spawning (cmd.exe, powershell.exe) and alert on suspicious reads of configuration stores."
       ],
-      "lessonsLearned": "Storing static secrets within declarative infrastructure pipelines creates unmanageable collateral risk during SaaS vendor compromises. State files must be decoupled from long-lived credentials by transitioning entirely to short-lived cryptographic identity assertions (OIDC/Workload Identity)."
+      "lessonsLearned": "Vulnerability remediation that only addresses the initial injection vector fails against modern adversaries who prioritize symmetric key exfiltration for persistent deserialization backdoors."
     },
     {
       "id": "dd-03",
-      "badge": "DEEP DIVE #03 // AI-ACCELERATED LATERAL POST-EXPLOITATION",
-      "title": "NemesIIS Exploitation Coupled with ARTEX AI Autonomous Credential Extraction",
-      "cve": "NemesIIS / CVE-2026-145705 Correlated",
-      "cvss": "9.8 CRITICAL",
-      "domain": "AI & LLM Security",
-      "nistMapping": "PR.AC-07 (Credential Protection), DE.AE-02 (Anomalous Activity), RS.MI-02 (Lateral Movement Suppression)",
-      "whatHappened": "Telemetry from Microsoft and threat intelligence firms reveals that over 3,200 Internet Information Services (IIS) servers have been compromised via the NemesIIS vulnerability. Adversaries have integrated the ARTEX AI framework directly into their post-exploitation weaponization toolchains: within one second of malicious web.config compilation, autonomous AI agents execute rapid reconnaissance commands hunting for ASP.NET MachineKey values and database connection strings to establish permanent persistence.",
-      "technicalMechanism": "Following initial code execution through the NemesIIS deserialization flaw in legacy ASP.NET application pools, the attacker's shell invokes the ARTEX AI agent. ARTEX performs programmatic AST parsing and tokenization across local disk configurations (web.config, machine.config, registry hive keys). By prioritizing extraction of `<machineKey validationKey=... decryptionKey=... validation=\"SHA1/HMACSHA256\" decryption=\"AES\" />`, the adversary can subsequently forge serialized ViewState authentication cookies (`__VIEWSTATE`) from outside the network, effectively bypassing any subsequent network patches applied to the initial code-execution flaw.",
-      "asciiFlow": "[NemesIIS Exploit] ──► [w3wp.exe Spawns Payload] ──► [ARTEX AI Script Agent] ──► [Parses web.config <machineKey>] ──► [External Persistent ViewState Cookie Forgery]",
+      "badge": "DEEP DIVE #03 // CRYPTOGRAPHIC FAULT",
+      "title": "Deterministic Nonce Leakage in Hardware Wallet Taproot Implementations",
+      "cve": "CVE-2026-39101 / T1552.004",
+      "cvss": "8.5 HIGH",
+      "domain": "Endpoint Security",
+      "nistMapping": "PR.DS-01, PR.DS-02, PR.PS-06, RC.RP-01",
+      "whatHappened": "A critical cryptographic implementation vulnerability was disclosed in Ledger hardware wallets affecting Bitcoin applications prior to version 2.6.0 and seven related cryptocurrency apps. When users execute transactions utilizing Taproot (BIP 340 / Schnorr signatures), the device's firmware implementation improperly handled cryptographic nonce generation over successive signature operations. This algorithmic flaw allows observers of public ledger transactions to derive the master private key once a sufficient threshold of signatures has been broadcast.",
+      "technicalMechanism": "BIP 340 Schnorr signatures require a strictly uniform or cryptographically secure pseudorandom nonce (k) for each signature (R, s) where s = k + e * x. In the affected Ledger implementations, insufficient entropy or deterministic nonce derivation bias resulted in partial nonce reuse or mathematical leakage across Taproot spending operations. Using lattice-based reduction algorithms (e.g., Hidden Number Problem solvers using LLL/BKZ reduction), an attacker observing multiple valid signatures produced by the same public key can algebraically recover the underlying private key x without physical device possession.",
+      "asciiFlow": "[Vulnerable Ledger App] ──► [Biased Nonce in Schnorr Sig] ──► [Broadcast to Public Blockchain] ──► [Lattice / HNP Reduction] ──► [Private Key Derived]",
       "remediation": [
-        "Regenerate and replace all static MachineKeys across all ASP.NET clusters and push updates via centralized configuration managers.",
-        "Isolate and restrict IIS application pool identities (IIS_IUSRS) using Windows AppLocker and file system ACLs on sensitive configuration paths.",
-        "Implement EDR telemetry rules targeting sub-second child process cascades originating from w3wp.exe that read system-wide web.config directories."
+        "Update the Ledger firmware and Bitcoin app to version 2.6.0 or later via official, authenticated vendor channels immediately.",
+        "Generate an entirely new BIP 39 mnemonic seed phrase and derivation path, then sweep all assets from affected Taproot addresses to newly initialized accounts.",
+        "Audit cryptographic libraries in embedded hardware to enforce strict RFC 6979 deterministic nonce generation or robust synthetic nonces."
       ],
-      "lessonsLearned": "Adversaries are actively weaponizing AI agents to compress the dwell-time window between initial compromise and credential persistence down to seconds. Defensive responses must pivot from manual post-patch verification to automated key rotation and autonomous endpoint isolation."
+      "lessonsLearned": "Hardware containment provides zero security boundary against mathematical faults; implementation flaws in public-key signature schemes expose private material directly via public operational logs."
     }
   ],
   "dailyQuestions": [
@@ -215,47 +199,47 @@
       "id": "q-secplus-01",
       "examBadge": "CompTIA Security+ (SY0-701)",
       "domain": "Domain 4.0: Security Operations",
-      "scenario": "A security analyst discovers that an attacker gained initial access to an internal web server by exploiting an unpatched vulnerability in an open-source development tool. Upon obtaining initial execution, the attacker extracted legacy ASP.NET 'machineKey' elements from the web.config file. Even after the systems engineering team patches the root vulnerability on the web server, what risk remains active?",
+      "scenario": "Following an emergency security notification that an adversary exfiltrated machineKey elements from IIS web server configuration files after exploiting a legacy ASP.NET application, the web team deploys the vendor's application patch. However, the Chief Information Security Officer (CISO) warns that the application is still vulnerable to immediate compromise. Which of the following explains the CISO's concern, and what is the primary operational mitigation required?",
       "options": [
-        "A) The attacker can still perform ARP spoofing on the subnet to redirect incoming traffic to a rogue gateway.",
-        "B) The attacker can craft valid, tampered ViewState payloads to execute arbitrary code remotely despite the patch.",
-        "C) The attacker will retain active Kerberos Golden Tickets across the entire Active Directory forest.",
-        "D) The server will automatically revert to unpatched binary states upon its next scheduled reboot."
+        "A) The attacker left an uncompiled C# webshell; the team must restart the World Wide Web Publishing Service.",
+        "B) The attacker can forge serialized ViewState payloads using the exfiltrated keys; the team must regenerate the machineKey and rotate IIS application pool identities.",
+        "C) The adversary installed an unauthorized root CA certificate; the team must revoke the domain's TLS wildcard certificate.",
+        "D) The application failed to implement DNSSEC; the team must modify external authoritative DNS records."
       ],
       "correctIndex": 1,
-      "rationale": "In ASP.NET applications, the 'machineKey' is used for hashing and encrypting the ViewState, form authentication cookies, and anti-CSRF tokens. If an attacker extracts these static cryptographic keys, they can externally generate valid, tampered serialized ViewState objects containing code execution payloads. Patching the initial vulnerability does not invalidate compromised cryptographic keys; the machineKey must be explicitly rotated to eliminate post-patch exploitation."
+      "rationale": "In ASP.NET, machineKey attributes (validationKey and decryptionKey) are used to sign and encrypt ViewState. If an attacker possesses these keys, they can craft malicious, serialized ViewState objects that trigger arbitrary code execution upon deserialization when submitted to any page, completely bypassing the original patch. Regenerating the keys invalidates previous forged tokens and prevents this persistence mechanism."
     },
     {
       "id": "q-secx-01",
       "examBadge": "CompTIA SecurityX (CAS-005)",
       "domain": "Domain 2.0: Security Architecture",
-      "scenario": "Following a major breach of a multi-tenant Infrastructure-as-Code (IaC) SaaS provider that stores customer state files, an enterprise Principal Security Architect must redesign the CI/CD pipeline and cloud provider authentication to prevent static secret compromise in future multi-tenant supply chain incidents. Which architectural strategy provides the MOST robust long-term mitigation?",
+      "scenario": "A principal enterprise architect is redesigning the multi-cloud provisioning pipeline after a major supply chain compromise of a hosted Infrastructure-as-Code (IaC) SaaS provider. The SaaS incident resulted in threat actors gaining access to workspace remote state files that stored long-lived CSP credentials. Which of the following architectural patterns provides the strongest defense-in-depth against credential theft from external CI/CD state and execution environments?",
       "options": [
-        "A) Encrypt Terraform state files client-side using a single enterprise-managed PGP key stored on internal developer workstations.",
-        "B) Implement Workload Identity Federation using OpenID Connect (OIDC) between CI/CD runners and cloud providers to eliminate static long-lived credentials.",
-        "C) Mandate that all infrastructure deployment files be committed to public GitHub repositories utilizing pre-commit secrets scanning hooks.",
-        "D) Configure cloud provider IAM users with maximum 90-day password rotation policies and multi-factor authentication (MFA)."
+        "A) Encrypting state files with customer-managed symmetric AES-256 keys and sharing the key in CI/CD pipeline variables.",
+        "B) Replacing long-lived cloud service principal credentials with short-lived OIDC-based federated workload identities, combined with client-side state encryption using cloud-native KMS.",
+        "C) Storing AWS IAM access keys and Azure client secrets in third-party SaaS workspace environment variables marked as 'Sensitive' and unreadable.",
+        "D) Implementing IP whitelisting on cloud provider APIs to restrict administrative actions solely to the SaaS provider's published CIDR blocks."
       ],
       "correctIndex": 1,
-      "rationale": "Workload Identity Federation via OIDC allows pipeline runners and cloud providers to establish cryptographic trust dynamically using short-lived tokens (typically valid for 15-60 minutes). This architecture completely eliminates the need to store long-lived static API access keys, secret access tokens, or credentials inside Terraform manifests and state files, directly neutralizing the primary risk vector associated with IaC state file compromises."
+      "rationale": "Workload Identity Federation using OpenID Connect (OIDC) eliminates the need to store long-lived static credentials in external third-party CI/CD runners or IaC SaaS platforms. The pipeline exchanges short-lived JSON Web Tokens (JWTs) for temporary cloud provider session tokens that expire automatically. Pairing this with client-side state encryption using a cloud-native Hardware Security Module / Key Management Service (KMS) ensures that even if state files or SaaS environments are breached, exfiltrated state data remains indecipherable and no re-usable credentials exist."
     }
   ],
   "detectionRules": [
     {
       "id": "rule-suricata-01",
       "type": "SURICATA IDS / IPS RULE",
-      "title": "EXPLOIT-KIT Vite Dev Server Unescaped Module Request Attempt (CVE-2026-140097)",
+      "title": "EXPLOIT-KIT Sliver C2 Stager / Implant HTTP Beacon Pattern",
       "targetEngine": "Suricata 7.x+",
-      "mitreTechnique": "T1190 - Exploit Public-Facing Application",
-      "code": "alert http $EXTERNAL_NET any -> $HOME_NET [5173,3000,8080] (msg:\"ET EXPLOIT Vite Dev Server Path Traversal and Remote Code Execution Attempt (CVE-2026-140097)\"; flow:established,to_server; http.method; content:\"GET\"; http.uri; content:\"/@fs/\"; fast_pattern; content:\"battery_telemetry\"; nocase; pcre:\"/(?:%2e%2e|\\.\\.)[\\/\\\\](?:windows|etc|proc|sys|[a-zA-Z0-9_\\-\\.]+\\.rs)/i\"; classtype:attempted-admin; sid:20269901; rev:1; metadata:created_at 2026_12_12, cve CVE_2026_140097;)"
+      "mitreTechnique": "T1071.001 - Web Protocols",
+      "code": "alert http $HOME_NET any -> $EXTERNAL_NET $HTTP_PORTS (msg:\"ET MALWARE Suspicious Sliver C2 Session Initiation Beacon\"; flow:established,to_server; http.method; content:\"POST\"; http.uri; pcre:\"/\\.(?:html|php|js)\\?[a-z0-9]{8,16}=[a-z0-9]{16,32}$/i\"; http.header; content:\"Accept-Encoding: gzip, deflate, br\"; content:\"User-Agent|3a 20|\"; pcre:\"User-Agent\\x3a\\x20Mozilla\\/5\\.0\\s\\([a-zA-Z0-9\\.\\s;]+\\)\\sAppleWebKit\\/[0-9\\.]+\\s\\(KHTML,\\slike\\sGecko\\)\\sChrome\\/[0-9\\.]+\\sSafari\\/[0-9\\.]+$\"; classtype:trojan-activity; sid:202612131; rev:1;)"
     },
     {
       "id": "rule-sigma-01",
       "type": "SIGMA SIEM / EDR RULE",
-      "title": "Suspicious IIS Worker Process Spawning Rapid Secret Harvesting Tools",
+      "title": "Suspicious In-Memory C# Dynamic Compilation via ShadowWraith Artifacts",
       "targetEngine": "Wazuh / Splunk / Sentinel",
-      "mitreTechnique": "T1059 - Command and Scripting Interpreter",
-      "code": "title: IIS Worker Process Spawning Autonomous Secret Harvesting Script\nid: 9b2d86cf-4c74-4b95-a226-d39b33a78912\nstatus: production\ndescription: Detects w3wp.exe spawning command shells or interpreter processes querying web.config files and machineKey parameters within seconds of execution, indicative of NemesIIS and ARTEX AI activity.\nreferences:\n  - https://thehackernews.com/2026/12/nemesiis-hackers-use-artex-ai-to-hunt.html\nauthor: Autonomous Cyber Defense Intel Unit\ndate: 2026-12-12\nlogsource:\n  category: process_creation\n  product: windows\ndetection:\n  selection_parent:\n    ParentImage|endswith: '\\w3wp.exe'\n  selection_child:\n    Image|endswith:\n      - '\\cmd.exe'\n      - '\\powershell.exe'\n      - '\\pwsh.exe'\n      - '\\conhost.exe'\n  selection_cli:\n    CommandLine|contains|all:\n      - 'web.config'\n    CommandLine|contains:\n      - 'machineKey'\n      - 'validationKey'\n      - 'decryptionKey'\n      - 'connectionStrings'\n  condition: selection_parent and selection_child and selection_cli\nfalsepositives:\n  - Legitimate automated administrative deployment scripts (rarely spawned directly under w3wp.exe)\nlevel: critical\ntags:\n  - attack.initial_access\n  - attack.t1190\n  - attack.credential_access\n  - attack.t1552.001"
+      "mitreTechnique": "T1059.005 - Visual Basic / C# In-Memory Execution",
+      "code": "title: Suspicious In-Memory C# Compilation by Non-Standard Parent\nstatus: production\ndescription: Detects execution of csc.exe or vbc.exe (C#/VB compilers) spawned by unexpected user-space binaries or living-off-the-land binaries, characteristic of ShadowWraith in-memory execution.\nlogsource:\n  category: process_creation\n  product: windows\ndetection:\n  selection:\n    Image|endswith:\n      - '\\csc.exe'\n      - '\\vbc.exe'\n    ParentImage|endswith:\n      - '\\powershell.exe'\n      - '\\cmd.exe'\n      - '\\rundll32.exe'\n      - '\\regsvr32.exe'\n      - '\\wscript.exe'\n      - '\\cscript.exe'\n  condition: selection\nfields:\n  - CommandLine\n  - ParentImage\n  - User\nfalsepositives:\n  - Legitimate developer tooling executing MSBuild or Visual Studio builds\nlevel: high"
     }
   ]
 }
