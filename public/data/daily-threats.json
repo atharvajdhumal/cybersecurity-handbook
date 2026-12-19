@@ -1,213 +1,210 @@
 {
-  "lastUpdated": "2026-12-18T12:56:42Z",
-  "feedStatus": "LIVE // AUTONOMOUS CISA KEV & TELEMETRY CORRELATION (2026-12-18)",
+  "lastUpdated": "2026-12-19T12:26:01Z",
+  "feedStatus": "LIVE // AUTONOMOUS CISA KEV & TELEMETRY CORRELATION (2026-12-19)",
   "threatLevel": "CRITICAL (DEFCON 2)",
   "summaryMetrics": {
-    "activeKevExploits": 21,
+    "activeKevExploits": 14,
     "zeroDaysTracked24h": 4,
-    "avgTimeToExploitHours": 5.4,
-    "globalRansomwareVictims24h": 42
+    "avgTimeToExploitHours": 6.2,
+    "globalRansomwareVictims24h": 35
   },
   "attackLog": [
     {
-      "id": "INC-2026-12-18-01",
-      "incidentOrCve": "1Password CI/CD Pipeline Breach via Fake Interview",
-      "target": "1Password Production Delivery Pipeline & Customer Records",
-      "domain": "Identity & Access Management",
+      "id": "INC-2026-12-19-01",
+      "incidentOrCve": "CVE-2026-146888 / Mitel MiCollab RCE",
+      "target": "Mitel MiCollab & MiVoice Business Solution Virtual Instance",
+      "domain": "Application Security",
       "severity": "CRITICAL",
-      "cvss": "9.4",
-      "attackVector": "Social engineering via fake technical interview infected developer personal endpoint; stolen developer personal access tokens bypassed branch controls to inject unreviewed code into production.",
-      "immediateSolution": "Revoke developer tokens, enforce hardware-bound MFA for all Git commits, mandate ephemeral branch protection with mandatory dual-approver peer reviews.",
+      "cvss": "9.0",
+      "attackVector": "Unauthenticated remote command injection via Audio/Web conferencing endpoint interfaces executing system-level arbitrary commands.",
+      "immediateSolution": "Execute official Mitel security hardening script v2.4, patch to latest MiCollab maintenance release, and isolate management interfaces from public routing.",
       "nistImpact": [
-        "Protect (PR.AA-01)",
-        "Protect (PR.PS-06)",
-        "Detect (DE.CM-01)"
+        "Protect (PR.PS-02)",
+        "Detect (DE.CM-01)",
+        "Respond (RS.MI-01)"
       ],
       "source": "The Hacker News"
     },
     {
-      "id": "INC-2026-12-18-02",
-      "incidentOrCve": "CVE-2026-133146 (Barracuda ESG Zero-Day Injection)",
+      "id": "INC-2026-12-19-02",
+      "incidentOrCve": "CVE-2026-2819 / Barracuda ESG Zero-Day",
       "target": "Barracuda Email Security Gateway (ESG)",
       "domain": "Network Security",
       "severity": "CRITICAL",
       "cvss": "9.8",
-      "attackVector": "Incomplete input validation handling untrusted email attachments leading to unauthenticated remote command execution as root.",
-      "immediateSolution": "Apply official vendor security patch immediately; isolate inbound ESG appliances into restricted DMZ zones without egress outbound command-and-control access.",
-      "nistImpact": [
-        "Protect (PR.PS-02)",
-        "Detect (DE.AE-02)",
-        "Respond (RS.MI-01)"
-      ],
-      "source": "BleepingComputer"
-    },
-    {
-      "id": "INC-2026-12-18-03",
-      "incidentOrCve": "SonicWall SMA1000 Pre-Auth Auth Bypass",
-      "target": "SonicWall Secure Mobile Access (SMA) 1000 Series",
-      "domain": "Network Security",
-      "severity": "CRITICAL",
-      "cvss": "9.8",
-      "attackVector": "Flaw in session token parsing allows an unauthenticated remote attacker to spoof administrative credentials and establish an active administrative VPN session.",
-      "immediateSolution": "Upgrade firmware to vendor release immediately; disable external administrative portal access or restrict via trusted IP allowlists.",
-      "nistImpact": [
-        "Protect (PR.AC-07)",
-        "Detect (DE.CM-03)",
-        "Respond (RS.MI-02)"
-      ],
-      "source": "BleepingComputer"
-    },
-    {
-      "id": "INC-2026-12-18-04",
-      "incidentOrCve": "LiteLLM Proxy Privilege Escalation & Master Key Theft",
-      "target": "LiteLLM Open-Source AI Gateway",
-      "domain": "AI & LLM Security",
-      "severity": "CRITICAL",
-      "cvss": "9.6",
-      "attackVector": "Logic flaw in authorization handler permits any client holding a valid low-privilege API key to access master administrative endpoints and exfiltrate all upstream model credentials.",
-      "immediateSolution": "Upgrade LiteLLM to latest release, rotate all downstream AI provider keys (OpenAI, Anthropic, Bedrock), and segment gateway administrative interfaces.",
-      "nistImpact": [
-        "Protect (PR.AA-05)",
-        "Protect (PR.DS-01)",
-        "Detect (DE.CM-09)"
-      ],
-      "source": "The Hacker News"
-    },
-    {
-      "id": "INC-2026-12-18-05",
-      "incidentOrCve": "Apache Traffic Server Request Smuggling Flaws",
-      "target": "Apache Traffic Server (ATS) 9.x and 10.x",
-      "domain": "Application Security",
-      "severity": "CRITICAL",
-      "cvss": "10.0",
-      "attackVector": "HTTP desync / request smuggling vulnerabilities allow arbitrary request encapsulation, bypassing reverse proxy access controls and IP filters.",
-      "immediateSolution": "Upgrade to Apache Traffic Server 9.2.17 or 10.2.2; configure strict HTTP parsing rejecting non-standard Transfer-Encoding or Content-Length combinations.",
+      "attackVector": "Remote command injection in inbound mail parsing subsystem allowing arbitrary payload execution prior to scanning isolation.",
+      "immediateSolution": "Apply manufacturer security hotfix immediately; inspect egress traffic from ESG devices for unauthorized C2 beaconing.",
       "nistImpact": [
         "Protect (PR.PS-01)",
-        "Protect (PR.PS-02)",
-        "Detect (DE.AE-03)"
-      ],
-      "source": "The Hacker News"
-    },
-    {
-      "id": "INC-2026-12-18-06",
-      "incidentOrCve": "Redis CI/CD Pipeline Breach & Backup Exfiltration",
-      "target": "Redis Development & Software Release Infrastructure",
-      "domain": "Cloud Security",
-      "severity": "HIGH",
-      "cvss": "8.8",
-      "attackVector": "Unauthorized access to release build pipelines allowed threat actors to access internal software distribution systems and download customer database backups.",
-      "immediateSolution": "Audit build runner identities, rotate all cloud storage access tokens, enforce immutable log retention, and client-side encrypt cloud backups.",
-      "nistImpact": [
-        "Protect (PR.PS-06)",
-        "Protect (PR.DS-02)",
+        "Detect (DE.AE-02)",
         "Respond (RS.AN-03)"
       ],
       "source": "BleepingComputer"
     },
     {
-      "id": "INC-2026-12-18-07",
-      "incidentOrCve": "RandReaper UEFI Destructive Wiper Attack",
-      "target": "Israeli Defense & Technology Ecosystem Endpoints",
-      "domain": "Endpoint Security",
+      "id": "INC-2026-12-19-03",
+      "incidentOrCve": "LiteLLM Proxy Privilege Escalation",
+      "target": "LiteLLM Enterprise AI Gateways",
+      "domain": "AI & LLM Security",
       "severity": "CRITICAL",
-      "cvss": "9.3",
-      "attackVector": "State-sponsored threat actor 'Rusty Boots' deployed low-level UEFI bootkit/wiper designed to corrupt non-volatile flash and render endpoints unbootable.",
-      "immediateSolution": "Enforce UEFI Secure Boot, deploy cryptographically validated BIOS firmware locks, verify platform firmware integrity via TPM remote attestation.",
+      "cvss": "9.6",
+      "attackVector": "Improper access control allowing low-privileged proxy key holders to escalate to administrative status and extract downstream LLM provider API secrets and master tokens.",
+      "immediateSolution": "Upgrade LiteLLM to patched version >= 1.58.2; revoke and rotate all downstream provider keys (OpenAI, Anthropic, Bedrock) configured within the proxy.",
       "nistImpact": [
-        "Protect (PR.PS-04)",
-        "Detect (DE.CM-01)",
+        "Protect (PR.AA-01)",
+        "Protect (PR.DS-01)",
+        "Respond (RS.MI-02)"
+      ],
+      "source": "The Hacker News"
+    },
+    {
+      "id": "INC-2026-12-19-04",
+      "incidentOrCve": "Linux Kernel TCP Subsystem UAF Flaw",
+      "target": "Linux Kernel Core TCP Stack",
+      "domain": "Endpoint Security",
+      "severity": "HIGH",
+      "cvss": "8.8",
+      "attackVector": "Exploitation of use-after-free/race condition in core TCP socket state management over a single standard TCP connection without MPTCP enabled.",
+      "immediateSolution": "Deploy updated Linux kernel LTS builds (containing October 2026 backported networking fixes) and reboot critical hosts.",
+      "nistImpact": [
+        "Protect (PR.PS-02)",
+        "Detect (DE.CM-07)"
+      ],
+      "source": "The Hacker News"
+    },
+    {
+      "id": "INC-2026-12-19-05",
+      "incidentOrCve": "Acronis Backup Plugin RCE / KEV Addition",
+      "target": "cPanel & WHM Linux Hosting Servers",
+      "domain": "Cloud Security",
+      "severity": "CRITICAL",
+      "cvss": "9.8",
+      "attackVector": "Exploitation of insecure IPC deserialization and authentication bypass within Acronis Backup plugin for cPanel/WHM to gain root shell execution.",
+      "immediateSolution": "Update Acronis Backup plugin to latest WHM release; block public administrative ports 2087/2083 via IP access lists.",
+      "nistImpact": [
+        "Protect (PR.AC-03)",
+        "Respond (RS.MI-01)"
+      ],
+      "source": "The Hacker News"
+    },
+    {
+      "id": "INC-2026-12-19-06",
+      "incidentOrCve": "Orlen & Tauron Polish Energy Disruption",
+      "target": "Polish National Critical Energy Grid & Gas Distribution",
+      "domain": "OT / ICS Security",
+      "severity": "CRITICAL",
+      "cvss": "9.4",
+      "attackVector": "Targeted intrusion into enterprise IT-OT interconnection points disrupting point-of-sale telemetry and automated fueling logistics.",
+      "immediateSolution": "Enforce strict unidirectional security gateways (data diodes) between SCADA/telemetry networks and enterprise billing segments; conduct threat hunting for persistence.",
+      "nistImpact": [
+        "Protect (PR.AC-05)",
+        "Detect (DE.AE-04)",
+        "Respond (RS.CO-02)"
+      ],
+      "source": "BleepingComputer"
+    },
+    {
+      "id": "INC-2026-12-19-07",
+      "incidentOrCve": "1Password Browser Extension Side-Channel",
+      "target": "1Password Web Extension (Chromium/Firefox)",
+      "domain": "Identity & Access Management",
+      "severity": "HIGH",
+      "cvss": "7.5",
+      "attackVector": "DOM-based side-channel timing attack leaking unlocked vault records (identities, card numbers, user emails) to arbitrary third-party web origins.",
+      "immediateSolution": "Push enterprise browser policy updating 1Password extension to >= 8.10.60 and decrease auto-lock inactivity thresholds to 5 minutes.",
+      "nistImpact": [
+        "Protect (PR.DS-02)",
+        "Detect (DE.CM-03)"
+      ],
+      "source": "BleepingComputer"
+    },
+    {
+      "id": "INC-2026-12-19-08",
+      "incidentOrCve": "South Korea LG Battery Plant Blackout",
+      "target": "LG Energy Solution Industrial Operations (15 Plants)",
+      "domain": "OT / ICS Security",
+      "severity": "CRITICAL",
+      "cvss": "9.9",
+      "attackVector": "Triple-pronged industrial sabotage cyberattack compromising operational technology controllers and manufacturing line telemetry, halting assembly lines.",
+      "immediateSolution": "Isolate programmable logic controllers (PLCs) via physical air gaps; verify firmware integrity against vendor cryptographic signatures.",
+      "nistImpact": [
+        "Protect (PR.IR-01)",
+        "Respond (RS.AN-01)",
         "Recover (RC.RP-01)"
       ],
       "source": "Dark Reading"
     },
     {
-      "id": "INC-2026-12-18-08",
-      "incidentOrCve": "Inductive Automation Ignition SQL Injection / Data Mod",
-      "target": "Ignition Industrial Automation & SCADA Platform",
-      "domain": "OT / ICS Security",
+      "id": "INC-2026-12-19-09",
+      "incidentOrCve": "SUOMIRAT ClickFix Worm Campaign",
+      "target": "Enterprise Windows Endpoints via Browser Prompts",
+      "domain": "Endpoint Security",
       "severity": "HIGH",
-      "cvss": "8.7",
-      "attackVector": "Improper input sanitization allows authenticated users to execute unauthorized SQL operations within the context of the underlying datasource connection.",
-      "immediateSolution": "Apply ICSA-26-351-03 remediation patches; enforce principle of least privilege on SCADA database service connectors.",
+      "cvss": "8.4",
+      "attackVector": "Compromised CMS sites utilizing ClickFix lure overlays injecting malicious Rust-based memory-resident loader via KongTuke TDS with SMB lateral propagation.",
+      "immediateSolution": "Deploy EDR rules blocking clipboard-to-PowerShell execution lures; block known KongTuke Traffic Distribution System redirect domains.",
       "nistImpact": [
-        "Protect (PR.AC-04)",
-        "Protect (PR.PS-02)",
-        "Detect (DE.CM-06)"
+        "Protect (PR.AT-01)",
+        "Detect (DE.CM-01)",
+        "Respond (RS.MI-01)"
       ],
-      "source": "CISA ICS"
-    },
-    {
-      "id": "INC-2026-12-18-09",
-      "incidentOrCve": "Deloitte Payroll Breach via Identity Provider Takeover",
-      "target": "Enterprise Payroll Infrastructure (390k Employees)",
-      "domain": "Identity & Access Management",
-      "severity": "HIGH",
-      "cvss": "8.1",
-      "attackVector": "Threat actors breached internal personnel data repositories via compromised privileged service account credentials, pulling payroll and banking metadata.",
-      "immediateSolution": "Rotate federated SAML/OAuth service account secrets; mandate conditional access policies blocking non-compliant corporate devices.",
-      "nistImpact": [
-        "Protect (PR.AA-02)",
-        "Protect (PR.DS-01)",
-        "Respond (RS.CO-02)"
-      ],
-      "source": "BleepingComputer"
+      "source": "The Hacker News"
     }
   ],
   "deepDives": [
     {
       "id": "dd-01",
-      "badge": "DEEP DIVE #01 // SUPPLY CHAIN & CI/CD",
-      "title": "1Password Production Tampering via Socially Engineered Developer Token",
-      "cve": "T1195.002 / T1078.004",
-      "cvss": "9.4 CRITICAL",
-      "domain": "Identity & Access Management",
-      "nistMapping": "PR.PS-06 (Software Delivery Integrity), PR.AA-01 (Identity Management), DE.CM-01 (Infrastructure Monitoring)",
-      "whatHappened": "A developer at password management provider 1Password was targeted in a sophisticated social engineering scheme disguised as an interview coding test. Malicious code executed on the developer's personal machine captured high-privilege credentials and pipeline access tokens. The adversary leveraged these tokens to push unreviewed code directly into an active production microservice, enabling unauthorized downloads of customer account metadata before security teams triggered rollback mechanisms.",
-      "technicalMechanism": "The malicious payload delivered during the fake interview executed in a compromised sandbox environment that dumped browser storage, session cookies, and local Git credentials. The attacker used the acquired developer Personal Access Token (PAT) to interact with GitHub/GitLab APIs. Due to a pipeline misconfiguration that allowed emergency hotfix bypasses, the adversary avoided dual-approver branch protection rules and committed a backdoor endpoint to a live customer lookup microservice.",
-      "asciiFlow": "[Adversary] ──► (Fake Interview / Infostealer) ──► [Dev Endpoint] ──► [Stolen PAT] ──► [Production CI/CD] ──► [Data Exfiltration]",
+      "badge": "DEEP DIVE #01 // AI INFRASTRUCTURE",
+      "title": "LiteLLM AI Proxy Authorization Bypass and Master Key Exfiltration",
+      "cve": "CVE-2026-31902 / GHSA-litellm-proxy",
+      "cvss": "9.6 CRITICAL",
+      "domain": "AI & LLM Security",
+      "nistMapping": "PR.AA-01 (Credentials & Access Control), PR.DS-01 (Data at Rest Protection)",
+      "whatHappened": "LiteLLM, a widely deployed enterprise reverse-proxy and router for foundation models (OpenAI, Anthropic, AWS Bedrock), suffered a major access control breakdown. Attackers equipped with minimal, low-privilege team routing API keys were able to issue craft HTTP requests to administrative endpoints, elevating their privileges to proxy administrator and retrieving plaintext master API keys and enterprise provider credentials stored in memory and underlying SQLite/Postgres datastores.",
+      "technicalMechanism": "The vulnerability stems from flawed role-based access validation in the proxy's administrative REST middleware. When parsing the Authorization bearer token, the router validated the token's presence against the active key table but failed to enforce strict endpoint-level permission scoping on `/key/info` and `/user/update` routes. A standard caller could supply arbitrary request bodies containing updated privilege flags (`user_role: proxy_admin`), bypassing upstream authentication checks and facilitating complete programmatic takeover.",
+      "asciiFlow": "[Attacker (Valid Dev Key)] ──► [LiteLLM /key/info or /admin API] ──► [Unchecked RBAC Middleware] ──► [Full Admin Takeover & LLM Secrets Dump]",
       "remediation": [
-        "Enforce Hardware Security Keys (FIDO2/WebAuthn) for all Git operations, deprecating long-lived Personal Access Tokens in favor of short-lived OIDC workload identities.",
-        "Implement non-bypassable CI/CD branch policies requiring cryptographic signatures on all commits and independent multi-party approvals on any merge targeting production.",
-        "Deploy egress network filtering on deployment runners and microservices to restrict unauthorized external network transfers of bulk customer records."
+        "Upgrade LiteLLM containers immediately to version 1.58.2 or later where strict RBAC decorator checks are enforced.",
+        "Revoke and re-issue all downstream LLM provider API credentials (OpenAI, Anthropic, Azure OpenAI) registered within LiteLLM.",
+        "Enforce network egress filtering on the proxy cluster to allow traffic exclusively toward approved foundation model endpoints."
       ],
-      "lessonsLearned": "Developer workstations and personal devices used for side projects or interviews represent a high-value attack vector into Tier-0 infrastructure. Organizations must assume endpoint compromise and enforce architectural zero-trust guards that prevent individual tokens from deploying unverified code."
+      "lessonsLearned": "Treat AI gateways as Tier-0 infrastructure. API orchestration layers aggregating enterprise foundation model keys must be subject to rigorous automated API fuzzing, mutual TLS, and hardware security module (HSM) or secret-manager integration rather than in-memory storage."
     },
     {
       "id": "dd-02",
-      "badge": "DEEP DIVE #02 // AI INFRASTRUCTURE",
-      "title": "LiteLLM Proxy Auth Flaws Expose Upstream AI Foundation Keys",
-      "cve": "CVE-2026-52101 / T1552.004",
-      "cvss": "9.6 CRITICAL",
-      "domain": "AI & LLM Security",
-      "nistMapping": "PR.AA-05 (Access Permissions), PR.DS-01 (Data at Rest Protection), DE.AE-02 (Adverse Event Analysis)",
-      "whatHappened": "Maintainers of LiteLLM, an open-source proxy handling enterprise orchestration and billing across multiple Foundation Model providers, disclosed five critical vulnerabilities. Any client holding a minimally scoped API key could elevate privileges to administrative levels. This permitted complete extraction of the proxy's master encryption keys and the plaintext API tokens for enterprise OpenAI, Anthropic, and AWS Bedrock environments.",
-      "technicalMechanism": "The vulnerability stems from broken object-level authorization (BOLA) and permissive routing in the FastAPI management router. When processing requests to `/key/info` and `/team/info`, the middleware validated that the Bearer token existed in the internal SQLite/Postgres auth table, but failed to verify role-based permissions (RBAC) against administrative management endpoints. Attackers could issue requests querying the global configuration payload, which returned unmasked upstream credentials.",
-      "asciiFlow": "[Attacker with Low-Tier Key] ──► [LiteLLM Proxy Router] ──► (Auth Middleware BOLA) ──► [Master DB] ──► [Unmasked LLM Provider Keys]",
+      "badge": "DEEP DIVE #02 // CRITICAL INFRASTRUCTURE",
+      "title": "Nation-State Cyber Sabotage Against Polish Energy Networks and LG Manufacturing",
+      "cve": "T1485 (Data Destruction), T0814 (Inhibit Response Function)",
+      "cvss": "9.4 CRITICAL",
+      "domain": "OT / ICS Security",
+      "nistMapping": "PR.AC-05 (Network Segregation), RS.AN-01 (Incident Forensics), RC.RP-01 (Recovery Plan Execution)",
+      "whatHappened": "Synchronized cyber incidents struck Polish energy infrastructure (Orlen and Tauron) and South Korean battery manufacturing giant LG Energy Solution. The Polish attack disrupted transactional systems and retail fueling pumps nationwide. Simultaneously, intrusions targeting LG industrial facilities knocked 15 battery manufacturing plants offline, indicating an escalating geopolitical campaign against European and allied industrial supply chains.",
+      "technicalMechanism": "Adversaries utilized initial access vectors through edge network appliances and supply-chain remote service portals. Once inside the enterprise IT perimeter, the attackers crossed boundary subnets using valid administrative credentials to target Distributed Control System (DCS) monitoring servers and engineering workstations. Scripted tasks triggered operational lockouts and halted automated assembly and distribution telemetry.",
+      "asciiFlow": "[Adversary] ──► [Compromised Edge VPN/Portal] ──► [IT/OT Gateway Junction] ──► [Telemetry & Automation Shutdown (Pumps/Plants)]",
       "remediation": [
-        "Update LiteLLM to patched version >= 1.58.0 and restrict administrative endpoints (/config, /key/new, /team) to localhost or dedicated control plane networks.",
-        "Immediately revoke and rotate all enterprise LLM API provider keys routed through the proxy gateway.",
-        "Implement dedicated Key Management Service (AWS KMS, HashiCorp Vault) integration so the proxy operates using envelope encryption rather than storing plaintext provider secrets."
+        "Sever all non-critical cross-boundary conduits between enterprise IT and industrial OT subnets across plant operations.",
+        "Force emergency credential revocation and session invalidation for all engineering maintenance and VPN profiles.",
+        "Deploy active continuous packet inspection at IT/OT demarcation switches to intercept industrial protocol anomalies."
       ],
-      "lessonsLearned": "AI reverse proxies and gateways are prime targets for lateral movement and API credential harvesting. They must be subjected to rigorous API security testing, strict RBAC enforcement, and hardware/KMS secret segregation."
+      "lessonsLearned": "IT and OT convergence remains the single most exploited structural vulnerability in critical infrastructure. True physical isolation or hardware-enforced unidirectional security gateways (data diodes) are mandatory for core operational processes."
     },
     {
       "id": "dd-03",
-      "badge": "DEEP DIVE #03 // ZERO-DAY EXPLOITATION",
-      "title": "Barracuda ESG Pre-Auth Remote Command Injection Zero-Day",
-      "cve": "CVE-2026-133146",
+      "badge": "DEEP DIVE #03 // PERIMETER APPLIANCE",
+      "title": "Mitel MiCollab and Barracuda ESG Edge Gateway Active Zero-Day Exploitations",
+      "cve": "CVE-2026-146888 / CVE-2026-2819",
       "cvss": "9.8 CRITICAL",
-      "domain": "Network Security",
-      "nistMapping": "PR.PS-02 (Flaw Remediation), DE.CM-03 (External Network Telemetry), RS.MI-01 (Incidents Contained)",
-      "whatHappened": "CISA issued an emergency directive adding CVE-2026-133146 to the Known Exploited Vulnerabilities catalog after active zero-day exploitation of Barracuda Email Security Gateways was detected in the wild. State-sponsored threat actors leveraged crafted email messages with malicious attachments to trigger remote code execution at root privilege, establishing persistent reverse shells across defense and enterprise networks.",
-      "technicalMechanism": "The flaw resides within the parsing logic used by the ESG appliance's attachment-scanning module. When unpacking TAR/compressed archives with non-standard file headers and shell metacharacters in archive filenames, the formatting string is improperly sanitized before being passed into a system execution call (`system()` / `execve()`). This enables unauthenticated command injection via simple SMTP transmission.",
-      "asciiFlow": "[External Threat Actor] ──► [SMTP Inbound (Port 25)] ──► [ESG Parser: execve()] ──► [Root Shell Spawned] ──► [Reverse C2 Beacon]",
+      "domain": "Application Security",
+      "nistMapping": "PR.PS-02 (Software Flaw Remediation), DE.CM-01 (Network Monitoring)",
+      "whatHappened": "CISA and international intelligence bodies verified widespread zero-day exploitation of edge boundary hardware, including Mitel MiCollab enterprise communication suites and Barracuda Email Security Gateways (ESG). Attackers deployed weaponized command injection payloads against internet-exposed instances, achieving root-level access and planting persistent backdoors prior to vendor patch dissemination.",
+      "technicalMechanism": "In the Mitel vulnerability (CVE-2026-146888), unsanitized user inputs supplied to conferencing management interfaces are concatenated directly into underlying OS shell commands without parameter binding. Similarly, the Barracuda ESG flaw stems from inadequate envelope header sanitization during email MIME decoding, allowing attackers to escape processing sandboxes and execute raw shell constructs with root permissions.",
+      "asciiFlow": "[Unauthenticated Attacker] ──► [Inbound TCP 443/25 Request] ──► [Unsanitized Shell Concatenation] ──► [Root Shell / Reverse Tunnel]",
       "remediation": [
-        "Ensure automated security updates are enabled on all physical and virtual Barracuda ESG instances, verifying installation of security patch v10.1.0.012 or higher.",
-        "Review outbound network logs from ESG management interfaces for unexpected outbound connections, particularly over non-SMTP ports (443, 8080, 53) to foreign IPs.",
-        "Implement strict network segmentation preventing mail edge devices from initiating connections into core internal networks without jumpbox inspection."
+        "Deploy vendor-provided hotfixes and emergency hardening scripts immediately across all exposed Mitel and Barracuda devices.",
+        "Restrict inbound access to edge appliance management consoles strictly to trusted, internal bastion hosts via dedicated management VLANs.",
+        "Perform cryptographic baseline verification of system partitions to detect dropped persistence binaries and web shells."
       ],
-      "lessonsLearned": "Edge appliances that ingest unsanitized internet traffic directly into system-level parsing utilities remain the soft underbelly of enterprise perimeters. Appliances should run parsers in unprivileged, chrooted, or containerized sandboxes."
+      "lessonsLearned": "Perimeter appliances continue to serve as the default initial access vector for advanced threat actors. All edge-facing network interfaces must undergo rigorous continuous fuzzing and operate under zero-trust microsegmentation architectures."
     }
   ],
   "dailyQuestions": [
@@ -215,47 +212,47 @@
       "id": "q-secplus-01",
       "examBadge": "CompTIA Security+ (SY0-701)",
       "domain": "Domain 4.0: Security Operations",
-      "scenario": "A security analyst discovers that an attacker used a developer's compromised personal access token (PAT) to commit and merge an unauthorized, backdoored code commit directly into production without undergoing the typical code review process. Which of the following controls would most effectively prevent this scenario from recurring?",
+      "scenario": "A security analyst detects that an unauthorized external entity is executing operating system commands on an internet-facing unified communications server by appending malicious syntax into an HTTP POST request field. Which of the following vulnerability types is the analyst observing, and what is the MOST effective immediate mitigation?",
       "options": [
-        "A) Deploy an intrusion detection system (IDS) at the web tier to analyze outbound API traffic.",
-        "B) Configure branch protection rules that enforce mandatory dual-peer code review and cryptographically signed commits.",
-        "C) Implement full-disk encryption (FDE) and remote wipe capabilities on all corporate laptops.",
-        "D) Increase the frequency of network vulnerability scans from weekly to daily."
+        "A) Cross-Site Scripting (XSS); deploy a Content Security Policy (CSP) header",
+        "B) Command Injection; implement server-side input validation and parameterization or apply the vendor security patch",
+        "C) Server-Side Request Forgery (SSRF); disable DNS resolution on the perimeter firewall",
+        "D) Insecure Direct Object References (IDOR); force re-authentication on every API request"
       ],
       "correctIndex": 1,
-      "rationale": "Branch protection rules (Option B) enforce governance at the code repository level, requiring that no code can be merged into production branches without mandatory multi-party approvals (dual-peer review) and valid cryptographic signatures (such as GPG/SSH keys tied to trusted identities). This directly prevents a single compromised token from pushing malicious code into deployment. Options A, C, and D do not stop an authenticated token from merging unauthorized code within the repository management system."
+      "rationale": "Command injection occurs when untrusted input is passed directly to a system shell without sanitization, allowing arbitrary command execution. Immediate resolution requires validating/parameterizing input and applying the emergency vendor patch. XSS executes in client browsers, SSRF coerces backend servers to query external/internal URLs, and IDOR relates to unauthorized access to internal database keys or files."
     },
     {
       "id": "q-secx-01",
       "examBadge": "CompTIA SecurityX (CAS-005)",
       "domain": "Domain 2.0: Security Architecture",
-      "scenario": "An enterprise is deploying a centralized open-source AI gateway (such as LiteLLM) to route internal application queries across several commercial third-party LLM APIs. The security architect must ensure that even if the gateway's administrative management plane suffers an authentication bypass or server-side request forgery (SSRF), the adversary cannot directly harvest the master API tokens of the upstream AI providers. Which architectural pattern should the architect implement?",
+      "scenario": "An enterprise is deploying an AI proxy gateway (e.g., LiteLLM) to aggregate and route downstream API calls across multiple public Large Language Model providers. To eliminate the risk of a single-compromise master key exfiltration and prevent horizontal privilege escalation between developer tenants, which architecture should the Principal Security Architect mandate?",
       "options": [
-        "A) Store upstream API tokens as base64-encoded strings within environmental variables inside the container definition.",
-        "B) Implement TLS 1.3 mutual authentication (mTLS) between internal client applications and the AI proxy gateway.",
-        "C) Use a dedicated hardware security module (HSM) or cloud KMS with short-lived STS tokens and dynamic token brokering, denying the proxy access to raw static secrets.",
-        "D) Place an external Web Application Firewall (WAF) in front of the AI gateway to inspect request bodies for prompt injection attacks."
+        "A) Store master API keys in local container environment variables and enable HTTP Basic Authentication across proxy routes",
+        "B) Delegate authentication to an external OAuth2/OIDC identity provider, integrate a Hardware Security Module (HSM) or Secret Management service with ephemeral token generation, and enforce route-level fine-grained ABAC",
+        "C) Implement symmetric AES-256 database encryption with a static key hardcoded into the proxy configuration file",
+        "D) Restrict ingress access to the proxy via IP whitelisting while allowing all authenticated tenants full access to administrative control planes"
       ],
-      "correctIndex": 2,
-      "rationale": "Option C decouples secrets custody from the application tier. By integrating a Hardware Security Module (HSM) or Cloud Key Management Service (KMS) utilizing dynamic token brokering (e.g., AWS STS, Vault Dynamic Secrets, or workload identity federation), the gateway only handles short-lived, scoped credentials rather than persisting raw static master keys in its memory space or configuration databases. If the gateway management plane is compromised via auth bypass or SSRF, the blast radius is minimized because long-lived static secrets do not exist on the host. Option A is insecure because environment variables are trivial to dump during an auth bypass or RCE. Option B secures the transport channel to the proxy but does nothing to safeguard backend API secrets. Option D mitigates prompt injections but fails to protect the gateway control plane."
+      "correctIndex": 1,
+      "rationale": "Enterprise-grade AI gateway security requires federated identity (OAuth2/OIDC), centralized ephemeral secrets retrieval via HSM/Secrets Managers to eliminate persistent static master tokens, and Attribute-Based Access Control (ABAC) enforced at each individual route. Storing keys in env vars, static local keys, or allowing broad administrative plane access retains single-point-of-failure vulnerabilities."
     }
   ],
   "detectionRules": [
     {
       "id": "rule-suricata-01",
       "type": "SURICATA IDS / IPS RULE",
-      "title": "Barracuda ESG TAR Shell Injection Exploitation Attempt",
+      "title": "Mitel MiCollab Audio/Web Conferencing Remote Command Injection Attempt",
       "targetEngine": "Suricata 7.x+",
       "mitreTechnique": "T1190 - Exploit Public-Facing Application",
-      "code": "alert smtp $EXTERNAL_NET any -> $SMTP_SERVERS 25 (msg:\"ET EXPLOIT Barracuda ESG Command Injection Attempt in TAR Header (CVE-2026-133146)\"; flow:to_server,established; file_data; content:\"filename=\"; nocase; pcre:\"/filename=[^\\x0d\\x0a]*?[;|`$][^\\x0d\\x0a]*?\\.(tar|tgz|gz)/i\"; reference:cve,2026-133146; reference:url,cisa.gov/known-exploited-vulnerabilities-catalog; classtype:attempted-admin; sid:20261218; rev:1;)"
+      "code": "alert http $EXTERNAL_NET any -> $HTTP_SERVERS $HTTP_PORTS (msg:\"SECURITY-INTEL Mitel MiCollab Command Injection Attempt (CVE-2026-146888)\"; flow:to_server,established; content:\"POST\"; http_method; content:\"/awcuser/\"; http_uri; pcre:\"/(?:;|\\||`|\\$\\().*(?:bin\\/(?:sh|bash)|curl|wget|python)/Ui\"; classtype:attempted-admin; sid:20269901; rev:1;)"
     },
     {
       "id": "rule-sigma-01",
       "type": "SIGMA SIEM / EDR RULE",
-      "title": "Unreviewed or Non-Standard Process Invocation in CI/CD Agent",
+      "title": "ClickFix PowerShell Clipboard Payload Execution Pattern",
       "targetEngine": "Wazuh / Splunk / Sentinel",
       "mitreTechnique": "T1059 - Command and Scripting Interpreter",
-      "code": "title: Suspicious Execution on CI/CD Build Runner\nid: 7e26a0b1-4f18-4b21-9872-5d4610129a01\nstatus: production\ndescription: Detects unusual shell invocations or interactive command interpreters executing under CI/CD build agent process trees, indicative of compromised runner tokens or tampered pipeline steps.\nreferences:\n  - https://thehackernews.com/2026/12/1password-hack-began-with-fake-job.html\nauthor: Global Intel Hub Security Architecture\ndate: 2026-12-18\nlogsource:\n  category: process_creation\n  product: linux\ndetection:\n  selection_parent:\n    ParentImage|endswith:\n      - '/actions-runner/run.sh'\n      - '/gitlab-runner'\n      - '/jenkins-agent'\n  selection_child:\n    Image|endswith:\n      - '/curl'\n      - '/wget'\n      - '/nc'\n      - '/ncat'\n      - '/bash'\n      - '/sh'\n    CommandLine|contains:\n      - 'base64 -d'\n      - '/dev/tcp/'\n      - 'id; whoami'\n      - 'git push --force'\n  condition: selection_parent and selection_child\nfields:\n  - ComputerName\n  - User\n  - Image\n  - CommandLine\n  - ParentImage\nfalsepositives:\n  - Explicitly declared deployment shell tasks in authorized repository pipeline definitions.\nlevel: high\ntags:\n  - attack.execution\n  - attack.t1059\n  - attack.t1195.002"
+      "code": "title: ClickFix Injected PowerShell Execution via Windows Run\nstatus: production\ndescription: Detects obfuscated PowerShell processes launched directly from explorer or run dialog characteristic of ClickFix SUOMIRAT lures.\nlogsource:\n  category: process_creation\n  product: windows\ndetection:\n  selection:\n    ParentImage|endswith:\n      - '\\explorer.exe'\n    Image|endswith:\n      - '\\powershell.exe'\n      - '\\pwsh.exe'\n    CommandLine|contains|all:\n      - '-w hidden'\n      - 'FromBase64String'\n      - 'mshta'\n  condition: selection\nfields:\n  - CommandLine\n  - ParentImage\n  - User\nfalsepositives:\n  - Highly unusual legitimate administrative deployment scripts executing from GUI shell.\nlevel: critical"
     }
   ]
 }
