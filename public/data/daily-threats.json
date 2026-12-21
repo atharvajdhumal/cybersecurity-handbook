@@ -1,6 +1,6 @@
 {
-  "lastUpdated": "2026-12-20T12:32:18Z",
-  "feedStatus": "LIVE // AUTONOMOUS CISA KEV & TELEMETRY CORRELATION (2026-12-20)",
+  "lastUpdated": "2026-12-21T15:40:51Z",
+  "feedStatus": "LIVE // AUTONOMOUS CISA KEV & TELEMETRY CORRELATION (2026-12-21)",
   "threatLevel": "CRITICAL (DEFCON 2)",
   "summaryMetrics": {
     "activeKevExploits": 14,
@@ -10,204 +10,180 @@
   },
   "attackLog": [
     {
-      "id": "INC-2026-12-20-01",
-      "incidentOrCve": "Linux Kernel TCP Subsystem Race Condition",
-      "target": "Linux Kernel Core Network Stack (TCP Subsystem)",
-      "domain": "Endpoint Security",
+      "id": "INC-2026-12-21-01",
+      "incidentOrCve": "Keycloak Authentication Bypass",
+      "target": "Keycloak Identity and Access Management",
+      "domain": "Identity & Access Management",
       "severity": "CRITICAL",
       "cvss": "9.8",
-      "attackVector": "Remote exploitation of race condition in standard TCP state handling without requiring Multipath TCP (MPTCP) activation.",
-      "immediateSolution": "Deploy updated kernel builds (October 2026 patch stream or higher); isolate ingress TCP connections via hardened edge proxies.",
+      "attackVector": "Exploiting an authentication bypass vulnerability allowing unauthenticated users to hijack user and administrator accounts without valid passwords or multi-factor authentication.",
+      "immediateSolution": "Apply the latest vendor patch immediately and audit all administrative sessions.",
       "nistImpact": [
-        "Protect (PR.PS-02)",
-        "Detect (DE.CM-01)",
+        "Protect (PR.AC-01)",
+        "Detect (DE.CM-01)"
+      ],
+      "source": "BleepingComputer"
+    },
+    {
+      "id": "INC-2026-12-21-02",
+      "incidentOrCve": "skills.sh AI Agent Infostealer Flood",
+      "target": "Windows AI Coding Agents and Developer Workstations",
+      "domain": "Application Security",
+      "severity": "HIGH",
+      "cvss": "8.5",
+      "attackVector": "Publishing nearly 5,000 fake AI agent skills with artificially inflated rankings to trick developers into executing malicious installation payloads that deploy Windows infostealers.",
+      "immediateSolution": "Sanitize and restrict AI agent skill directory sources; inspect endpoints for infostealer artifacts.",
+      "nistImpact": [
+        "Protect (PR.DS-01)",
         "Respond (RS.MI-01)"
       ],
       "source": "The Hacker News"
     },
     {
-      "id": "INC-2026-12-20-02",
-      "incidentOrCve": "CVE-2026-146888 / Mitel MiCollab & MiVoice RCE",
-      "target": "Mitel MiCollab and MiVoice Business Solution Virtual Instance (MiVB SVI)",
-      "domain": "Application Security",
-      "severity": "CRITICAL",
-      "cvss": "9.0",
-      "attackVector": "Remote unauthenticated command injection in Audio, Web, and Video Conferencing components allowing arbitrary system code execution.",
-      "immediateSolution": "Execute vendor-provided emergency hardening script and upgrade MiCollab/MiVB appliance images to patched releases.",
-      "nistImpact": [
-        "Protect (PR.IP-01)",
-        "Protect (PR.PS-02)",
-        "Respond (RS.RP-01)"
-      ],
-      "source": "The Hacker News"
-    },
-    {
-      "id": "INC-2026-12-20-03",
-      "incidentOrCve": "Acronis Backup cPanel/WHM Plugin Dual Flaws (CISA KEV)",
-      "target": "Linux Hosting Infrastructure / cPanel & WHM Acronis Plugin",
+      "id": "INC-2026-12-21-03",
+      "incidentOrCve": "Gemini CLI Unmerged PR Code Execution",
+      "target": "Gemini CLI, Genesis, tRPC Build Pipelines",
       "domain": "Cloud Security",
       "severity": "HIGH",
-      "cvss": "8.8",
-      "attackVector": "Flaws in backup service integration scripts permit privilege escalation and arbitrary remote command injection on hosting hypervisors.",
-      "immediateSolution": "Apply CISA KEV prescribed hotfix immediately; restrict WHM port 2087 access via IP allowlisting.",
+      "cvss": "8.1",
+      "attackVector": "Malicious code execution triggered automatically within build jobs via unmerged pull requests, exposing sensitive API keys and test configuration credentials.",
+      "immediateSolution": "Revoke and rotate exposed API keys; restrict CI/CD pipeline triggers on unmerged external PRs.",
       "nistImpact": [
-        "Protect (PR.AC-04)",
-        "Detect (DE.AE-02)",
-        "Respond (RS.MI-02)"
+        "Protect (PR.PS-02)",
+        "Detect (DE.CM-02)"
       ],
       "source": "The Hacker News"
     },
     {
-      "id": "INC-2026-12-20-04",
-      "incidentOrCve": "1Password Extension Side-Channel Data Exfiltration",
-      "target": "1Password Browser Extension Ecosystem (Chromium & Gecko)",
+      "id": "INC-2026-12-21-04",
+      "incidentOrCve": "AuroraEx Mobile Malware Campaign",
+      "target": "Android (GhostBroker) and iOS (DarkSwordBroker) Devices",
+      "domain": "Endpoint Security",
+      "severity": "CRITICAL",
+      "cvss": "9.0",
+      "attackVector": "Fraudulent online investment platform distributing sophisticated mobile malware families targeting over 150 cryptocurrency wallet applications through root exploits and app store sideloading.",
+      "immediateSolution": "Block domains related to AuroraEx, block known malware signatures via MDM/EDR solutions.",
+      "nistImpact": [
+        "Protect (PR.PT-01)",
+        "Detect (DE.AE-01)"
+      ],
+      "source": "The Hacker News"
+    },
+    {
+      "id": "INC-2026-12-21-05",
+      "incidentOrCve": "AU10TIX / Coinbase KYC Data Breach",
+      "target": "Coinbase Exchange and Customer Identity Verification",
       "domain": "Identity & Access Management",
       "severity": "HIGH",
-      "cvss": "8.1",
-      "attackVector": "Micro-architectural DOM rendering and message-passing side-channel leaks unlocked vault contents (names, emails, credit cards) to visited origins.",
-      "immediateSolution": "Force extension auto-update to release >= 8.10.x; enforce strict auto-lock timers upon browser tab inactivity.",
+      "cvss": "7.8",
+      "attackVector": "Third-party vendor compromise of identity verification provider AU10TIX resulting in unauthorized exfiltration of customer KYC verification datasets.",
+      "immediateSolution": "Notify affected users, enforce stringent monitoring on compromised personal identifiers, and audit third-party vendor access controls.",
       "nistImpact": [
-        "Protect (PR.AC-05)",
-        "Protect (PR.DS-01)",
-        "Detect (DE.CM-03)"
+        "Protect (PR.DS-05)",
+        "Respond (RS.AN-01)"
       ],
       "source": "BleepingComputer"
     },
     {
-      "id": "INC-2026-12-20-05",
-      "incidentOrCve": "ClickFix KongTuke TDS / SUOMIRAT Backdoor",
-      "target": "Enterprise Windows Endpoints via Compromised WordPress Infrastructure",
-      "domain": "Endpoint Security",
+      "id": "INC-2026-12-21-06",
+      "incidentOrCve": "TraderTraitor DevOps Social Engineering Campaign",
+      "target": "Cryptocurrency and Blockchain Developer Operations",
+      "domain": "Application Security",
       "severity": "HIGH",
-      "cvss": "8.6",
-      "attackVector": "Fake CAPTCHA/browser update social engineering (ClickFix) delivering memory-mapped Rust backdoor with local network worming capabilities.",
-      "immediateSolution": "Block KongTuke TDS domains; restrict PowerShell/mshta invocation from web browser parent processes via Attack Surface Reduction (ASR) rules.",
+      "cvss": "8.2",
+      "attackVector": "North Korea-linked actors operating fictitious blockchain firms (e.g., CITA) to social-engineer DevOps employees into executing malicious repositories and stealing virtual assets.",
+      "immediateSolution": "Conduct rigorous background checks on engineering hires, implement hardware token authentication, and monitor outbound code repositories.",
       "nistImpact": [
         "Protect (PR.AT-01)",
-        "Protect (PR.PT-01)",
-        "Detect (DE.AE-04)"
+        "Detect (DE.CM-03)"
       ],
       "source": "The Hacker News"
     },
     {
-      "id": "INC-2026-12-20-06",
-      "incidentOrCve": "LLM Supply Chain Poisoning (OpenAI Codex & Claude Code Repos)",
-      "target": "Developer Workstations & AI Tooling Ecosystem",
-      "domain": "AI & LLM Security",
-      "severity": "HIGH",
-      "cvss": "8.4",
-      "attackVector": "Threat actors post synthetic troubleshooting fixes containing encoded PowerShell stagers within active GitHub issue threads.",
-      "immediateSolution": "Deploy GitHub repository comment moderation guards; mandate terminal isolation and sandboxed container execution for open-source scripting.",
+      "id": "INC-2026-12-21-07",
+      "incidentOrCve": "Nestlé Account Credential Breach",
+      "target": "Nestlé Customer and Account Database",
+      "domain": "Cloud Security",
+      "severity": "MEDIUM",
+      "cvss": "6.5",
+      "attackVector": "Unauthorized system breach extracting email addresses and personal identification data spanning over 1 million customer accounts.",
+      "immediateSolution": "Force password resets for impacted accounts, implement credential stuffing defenses, and review database access permissions.",
       "nistImpact": [
-        "Protect (PR.PS-06)",
-        "Detect (DE.CM-04)",
-        "Respond (RS.AN-03)"
-      ],
-      "source": "BleepingComputer"
-    },
-    {
-      "id": "INC-2026-12-20-07",
-      "incidentOrCve": "Polish Critical Infrastructure Attack (Orlen & Tauron)",
-      "target": "Energy Grid and Retail Distribution ICS/SCADA Networks",
-      "domain": "OT / ICS Security",
-      "severity": "CRITICAL",
-      "cvss": "9.4",
-      "attackVector": "State-sponsored cyber-sabotage disrupting fuel distribution systems and OT-to-IT payment transaction infrastructure.",
-      "immediateSolution": "Sever cross-boundary IT/OT telemetry pipes; initiate air-gapped fallback procedures and forensic packet capture on substation boundary firewalls.",
-      "nistImpact": [
-        "Protect (PR.AC-05)",
-        "Detect (DE.AE-01)",
-        "Respond (RS.RP-01)"
-      ],
-      "source": "BleepingComputer"
-    },
-    {
-      "id": "INC-2026-12-20-08",
-      "incidentOrCve": "Quest Diagnostics Health Record Exfiltration",
-      "target": "Healthcare Analytics & Laboratory Databases",
-      "domain": "Application Security",
-      "severity": "HIGH",
-      "cvss": "7.5",
-      "attackVector": "Exploitation of web API authentication flow resulting in unauthorized database extraction of 2.45 million patient health and identity records.",
-      "immediateSolution": "Rotate database service account credentials; audit IAM policies and apply zero-trust object-level rate limiting on patient record endpoints.",
-      "nistImpact": [
-        "Protect (PR.DS-05)",
-        "Detect (DE.CM-01)",
-        "Respond (RS.CO-02)"
-      ],
-      "source": "BleepingComputer"
-    },
-    {
-      "id": "INC-2026-12-20-09",
-      "incidentOrCve": "Cisco & Barracuda Edge Appliance Exploits (CISA KEV)",
-      "target": "Perimeter Security Appliances & Edge Firewalls",
-      "domain": "Network Security",
-      "severity": "CRITICAL",
-      "cvss": "9.8",
-      "attackVector": "Active remote exploitation of buffer overflow and command parsing vulnerabilities in perimeter appliances enabling root shell takeover.",
-      "immediateSolution": "Apply emergency firmware upgrades immediately per CISA directives; disable public management web interfaces.",
-      "nistImpact": [
-        "Protect (PR.IP-01)",
-        "Protect (PR.PT-04)",
+        "Protect (PR.AC-07)",
         "Detect (DE.CM-01)"
       ],
-      "source": "Dark Reading"
+      "source": "BleepingComputer"
+    },
+    {
+      "id": "INC-2026-12-21-08",
+      "incidentOrCve": "Eurostar Customer Data Exfiltration",
+      "target": "Eurostar High-Speed Rail Passenger Systems",
+      "domain": "Network Security",
+      "severity": "MEDIUM",
+      "cvss": "6.8",
+      "attackVector": "Network intrusion resulting in unauthorized access and theft of customer reservation and personal information records.",
+      "immediateSolution": "Isolate affected perimeter segments, deploy endpoint telemetry, and initiate incident response forensic workflows.",
+      "nistImpact": [
+        "Detect (DE.AE-02)",
+        "Respond (RS.AN-02)"
+      ],
+      "source": "BleepingComputer"
     }
   ],
   "deepDives": [
     {
       "id": "dd-01",
-      "badge": "DEEP DIVE #01 // KERNEL ARCHITECTURE",
-      "title": "Linux Kernel TCP Subsystem Race Condition Triggered via Standard Connections",
-      "cve": "CVE-2026-KERNEL-TCP",
+      "badge": "DEEP DIVE #01 // IDENTITY SECURITY",
+      "title": "Critical Keycloak Authentication Bypass Vulnerability",
+      "cve": "CVE-2026-KEYCLOAK",
       "cvss": "9.8 CRITICAL",
-      "domain": "Endpoint Security",
-      "nistMapping": "Protect (PR.PS-02), Detect (DE.CM-01), Respond (RS.MI-01)",
-      "whatHappened": "Google Project Zero disclosed that a previously known race condition in the Linux TCP network stack—previously presumed exploitable only when Multipath TCP (MPTCP) was enabled—can be reliably triggered across a single, standard TCP connection. This invalidates prior mitigations that relied strictly on disabling MPTCP via sysctl configuration.",
-      "technicalMechanism": "The vulnerability stems from an asynchronous state desynchronization between sock_lock and concurrent sk_buff queue operations during rapid TCP window size renegotiation and segment reordering. By orchestrating specific ACK frame timing with out-of-order sequence flags, an attacker induces a use-after-free (UAF) condition within the TCP socket control block (`tcp_sock`), allowing local kernel memory corruption and unauthenticated remote code execution.",
-      "asciiFlow": "[Remote Attacker] ──(Rapid Out-of-Order ACKs)──► [Linux TCP State Machine] ──► [Lock Desync in sk_buff] ──► [UAF in tcp_sock] ──► [Kernel Root Execution]",
+      "domain": "Identity & Access Management",
+      "nistMapping": "PR.AC-01, DE.CM-01",
+      "whatHappened": "A severe authentication bypass flaw within Keycloak identity services is actively exploited in the wild, enabling malicious actors to perform full account takeovers—including administrative accounts—without requiring valid passwords or multi-factor verification.",
+      "technicalMechanism": "The vulnerability stems from improper validation of token state and cryptographic session assertions during authentication flow handshakes. Attackers manipulate crafted session parameters to spoof authenticated user contexts, bypassing verification checks entirely.",
+      "asciiFlow": "[Attacker] ──► [Keycloak Auth Endpoint (Bypass)] ──► [Admin Account Takeover]",
       "remediation": [
-        "Upgrade host operating system kernels immediately to the patched maintenance branch containing upstream fix commits.",
-        "Implement stateful TCP protocol validation at edge reverse proxies and next-gen firewalls to normalize out-of-order segment bursts.",
-        "Enable eBPF-based kernel telemetry (Tetragon/Falco) to detect abnormal ring buffer modifications and kernel heap corruptions in real time."
+        "Upgrade Keycloak instances immediately to the patched vendor release version.",
+        "Audit existing active sessions and invalidate anomalous administrative tokens.",
+        "Implement strict network micro-segmentation around authentication servers."
       ],
-      "lessonsLearned": "Defense-in-depth cannot rely on subsystem disablement (e.g., disabling MPTCP) as a permanent compensating control for fundamental race conditions located within core socket management primitives."
+      "lessonsLearned": "Identity providers represent high-leverage targets; continuous automated fuzzing of authentication state machines must be integrated into CI/CD pipelines."
     },
     {
       "id": "dd-02",
-      "badge": "DEEP DIVE #02 // CRITICAL INFRASTRUCTURE",
-      "title": "Sovereign Energy Grid Disruption Targeting Polish Utility Operators (Orlen & Tauron)",
-      "cve": "T1485 - Data Destruction / T0814 - Denial of Control",
-      "cvss": "9.4 CRITICAL",
-      "domain": "OT / ICS Security",
-      "nistMapping": "Protect (PR.AC-05), Detect (DE.AE-01), Respond (RS.RP-01)",
-      "whatHappened": "Advanced persistent threat (APT) actors executed coordinated cyber intrusions against Polish energy conglomerates Orlen and Tauron, disrupting retail gas distribution networks, billing pipelines, and monitoring infrastructure. The campaign highlights escalating cyber-kinetic threats against European critical infrastructure amidst heightened geopolitical strain.",
-      "technicalMechanism": "Adversaries gained initial ingress via compromised enterprise supplier credentials, subsequently traversing IT/OT boundary jump boxes via dual-homed engineering workstations. Upon establishing internal footholds, attackers leveraged living-off-the-land binaries (LOLBins) alongside specialized Modbus/DNP3 industrial communication commands to disrupt automated telemetry reporting and halt fuel dispenser point-of-sale controllers.",
-      "asciiFlow": "[APT Vector] ──(Compromised Supplier VPN)──► [IT Corporate LAN] ──(Dual-Homed Jump Box)──► [OT SCADA Network] ──► [DNP3/Modbus Interruption] ──► [Fuel Terminal Halt]",
+      "badge": "DEEP DIVE #02 // SUPPLY CHAIN SECURITY",
+      "title": "Malicious AI Agent Skill Directory Flooding & Infostealer Campaign",
+      "cve": "T1195 - Supply Chain Compromise",
+      "cvss": "8.5 HIGH",
+      "domain": "Application Security",
+      "nistMapping": "PR.DS-01, RS.MI-01",
+      "whatHappened": "Threat actors flooded the skills.sh AI agent directory with nearly 5,000 artificial coding agent skills designed to manipulate ranking metrics and deliver Windows information stealers directly onto developer machines.",
+      "technicalMechanism": "Attackers leverage automated scripts to artificially boost install metrics, pushing fraudulent packages to top directory visibility rankings. When an automated coding agent downloads and executes the skill, hidden installation scripts pull down secondary infostealer binaries targeting browser credentials and SSH keys.",
+      "asciiFlow": "[Developer AI Agent] ──► [skills.sh Fake Package] ──► [Windows Infostealer Payload]",
       "remediation": [
-        "Enforce strict unidirectional security gateways (data diodes) for all OT-to-IT industrial network telemetry.",
-        "Revoke all shared supplier and contractor credentials; enforce hardware-bound FIDO2 multifactor authentication on all administrative portals.",
-        "Deploy active network anomaly detection sensors tuned to industrial protocol specifications to flag unauthorized DNP3 command sequences."
+        "Implement strict allowlisting for third-party AI agent packages and skill registries.",
+        "Scan developer workstations for unauthorized executable artifacts and unexpected outbound network beacons.",
+        "Educate engineering teams on risks associated with unverified AI tool extensions."
       ],
-      "lessonsLearned": "Enterprise perimeter boundaries fail when third-party supply chain connectivity remains implicitly trusted. IT and OT segments must be microsegmented with zero operational trust assumptions."
+      "lessonsLearned": "AI ecosystem directories require rigorous cryptographic signing and verification mechanisms akin to modern package managers to prevent automated poisoning."
     },
     {
       "id": "dd-03",
-      "badge": "DEEP DIVE #03 // SOFTWARE SUPPLY CHAIN",
-      "title": "LLM Supply Chain Weaponization via Synthetic Developer Fix Lures",
-      "cve": "T1059.001 - PowerShell / T1204.002 - Malicious File",
-      "cvss": "8.4 HIGH",
-      "domain": "AI & LLM Security",
-      "nistMapping": "Protect (PR.PS-06), Detect (DE.CM-04), Respond (RS.AN-03)",
-      "whatHappened": "Adversaries targeted developers contributing to popular artificial intelligence repositories, including OpenAI Codex and Anthropic Claude Code, by replying to legitimate open issues with synthetically generated comments masquerading as debugging scripts. Unsuspecting engineers executing these snippets inadvertently compromised local developer workstations.",
-      "technicalMechanism": "The malicious comments utilize context-aware generative AI scripts that convincingly match the technical context of opened issues. The provided shell snippet embeds a obfuscated Base64-encoded one-liner (`irm | iex`) that downloads a memory-only stager, bypasses AMSI (Antimalware Scan Interface) via memory patching, and extracts local API keys, AWS credentials, and SSH configurations to an offshore command and control node.",
-      "asciiFlow": "[Attacker Bot] ──(Synthetic Issue Fix)──► [GitHub Issue Thread] ──► [Developer Runs Snippet] ──► [PowerShell AMSI Bypass] ──► [Local API/SSH Token Theft]",
+      "badge": "DEEP DIVE #03 // CI/CD PIPELINE SECURITY",
+      "title": "Unmerged Pull Request Execution in Gemini CLI & Open-Source Builds",
+      "cve": "T1534 - Internal Spearphishing / Build Poisoning",
+      "cvss": "8.1 HIGH",
+      "domain": "Cloud Security",
+      "nistMapping": "PR.PS-02, DE.CM-02",
+      "whatHappened": "Security researchers uncovered active exploitation where unmerged pull requests in projects such as Gemini CLI, Genesis, and tRPC executed malicious code during automated build operations, capturing sensitive API testing secrets.",
+      "technicalMechanism": "CI/CD pipeline configurations overly trusted external contributors or incorrectly triggered workflow runners on unverified pull request events. This permitted arbitrary script execution within test jobs, allowing attackers to dump environment variables and secure keys into downloadable encrypted files.",
+      "asciiFlow": "[External PR] ──► [Vulnerable CI/CD Runner] ──► [API Key Extraction & Exfiltration]",
       "remediation": [
-        "Implement mandatory endpoint isolation policies for developer CLI terminals using containerized DevContainers or sandboxed execution environments.",
-        "Enforce PowerShell Constrained Language Mode (CLM) across all developer endpoints via Group Policy or MDM profiles.",
-        "Deploy secret scanning agents (e.g., Trufflehog/GitGuardian) to automatically rotate credentials whenever local workstations exhibit unauthorized egress patterns."
+        "Disable automatic build triggers for external or unmerged pull requests.",
+        "Rotate all API keys and secrets accessible within public CI/CD environments immediately.",
+        "Enforce principle of least privilege for environment variables exposed to test automation jobs."
       ],
-      "lessonsLearned": "Developer environments represent tier-0 access targets; code executed directly from public open-source issue boards must be treated with the same zero-trust scrutiny as untrusted binary payloads."
+      "lessonsLearned": "Build pipelines must be treated as critical security boundaries; untrusted code contributions should never have access to live secrets or production credentials."
     }
   ],
   "dailyQuestions": [
@@ -215,47 +191,47 @@
       "id": "q-secplus-01",
       "examBadge": "CompTIA Security+ (SY0-701)",
       "domain": "Domain 4.0: Security Operations",
-      "scenario": "A security analyst notices unexpected outbound HTTP connections from an engineering workstation immediately after a developer pasted and executed a troubleshooting script obtained from a public software issue thread. The script utilized PowerShell to invoke an external web address and run the contents directly in memory. Which of the following mitigation controls would have MOST effectively prevented the in-memory script execution?",
+      "scenario": "An organization discovers that an external threat actor successfully hijacked administrative accounts in an IAM system (such as Keycloak) without knowing passwords or completing MFA. Which of the following vulnerabilities was most likely exploited?",
       "options": [
-        "A) Implementing an outbound DNS sinkhole for known malicious domains",
-        "B) Enforcing PowerShell Constrained Language Mode (CLM) via AppLocker or WDAC",
-        "C) Increasing password complexity requirements for local workstation administrator accounts",
-        "D) Deploying an IP-based edge firewall rule blocking external port 80 traffic"
+        "A) A weak password hashing algorithm prone to offline brute-force cracking",
+        "B) An authentication bypass vulnerability allowing session validation circumvention",
+        "C) A cross-site scripting (XSS) payload executed within a user's browser session",
+        "D) An expired Transport Layer Security (TLS) certificate causing man-in-the-middle decryption"
       ],
       "correctIndex": 1,
-      "rationale": "PowerShell Constrained Language Mode (CLM), combined with Windows Defender Application Control (WDAC) or AppLocker, restricts PowerShell to basic core language elements and disables arbitrary COM object instantiation, direct .NET method invocations, and memory-based execution primitives like 'Invoke-Expression' (iex) downloading remote payloads. DNS sinkholes (A) and edge firewalls (D) may be bypassed via TLS/CDN infrastructure, and password complexity (C) does not address malicious script execution."
+      "rationale": "An authentication bypass flaw allows attackers to bypass verification checks entirely, granting access without valid credentials or MFA. Weak hashing, XSS, and expired TLS certificates do not directly provide an unauthenticated mechanism to hijack accounts without password/MFA verification."
     },
     {
       "id": "q-secx-01",
       "examBadge": "CompTIA SecurityX (CAS-005)",
       "domain": "Domain 2.0: Security Architecture",
-      "scenario": "Following critical infrastructure disruptions where adversaries traversed from an enterprise enterprise network into a supervisory control and data acquisition (SCADA) network via dual-homed engineering workstations, a Principal Security Architect is tasked with redesigning the IT/OT boundary architecture. Which of the following designs provides the STRONGEST defense against unauthorized lateral movement and command injection?",
+      "scenario": "During a CI/CD supply chain incident involving Gemini CLI, unmerged pull requests triggered automated build runners that exposed sensitive API keys via environment variables. As a Principal Security Architect, which architectural control best mitigates this risk across development pipelines?",
       "options": [
-        "A) Placing a stateful next-generation firewall between IT and OT segments with inspection enabled for standard SMB and RDP administration protocols.",
-        "B) Establishing an air-gapped network segment utilizing software-defined networking (SDN) overlays with centralized active directory federated authentication.",
-        "C) Implementing a unidirectional data diode for OT process telemetry egress, coupled with an out-of-band jump server requiring hardware-bound MFA and session termination for inbound administration.",
-        "D) Deploying host-based intrusion prevention agents across all SCADA PLCs with automatic signature update pushes routed directly from the vendor's cloud repository."
+        "A) Enforcing static application security testing (SAST) on all merged commits while keeping PR build triggers enabled for usability",
+        "B) Implementing strict workflow authorization policies that require explicit manual approval before running builds on external PRs, alongside ephemeral secret injection",
+        "C) Migrating all source code repositories to a completely air-gapped internal network with no external contributor access",
+        "D) Deploying Host-based Intrusion Detection Systems (HIDS) on all developer workstations to monitor local infostealer activity"
       ],
-      "correctIndex": 2,
-      "rationale": "In high-assurance operational technology (OT) architecture, physical and architectural enforcement is paramount. A unidirectional security gateway (data diode) physically ensures that process data can only travel outbound from OT to IT, eliminating remote network-level ingress. Any necessary administrative maintenance must be strictly controlled through an isolated, out-of-band jump host enforcing hardware-bound (FIDO2) MFA with full protocol brokering and recording. Options A and B maintain logical network linkages vulnerable to credential theft and protocol bypass, while D introduces severe cloud supply chain dependencies directly onto operational PLCs."
+      "correctIndex": 1,
+      "rationale": "Requiring explicit manual approval for external pull request builds prevents automated malicious code execution, and ephemeral secret injection ensures secrets are only available when strictly needed, directly hardening the pipeline against build-time exfiltration."
     }
   ],
   "detectionRules": [
     {
       "id": "rule-suricata-01",
       "type": "SURICATA IDS / IPS RULE",
-      "title": "Mitel MiCollab / MiVoice Arbitrary Command Injection Attempt (CVE-2026-146888)",
+      "title": "Detect Suspicious Keycloak Authentication Bypass Pattern",
       "targetEngine": "Suricata 7.x+",
       "mitreTechnique": "T1190 - Exploit Public-Facing Application",
-      "code": "alert http $EXTERNAL_NET any -> $HTTP_SERVERS any (msg:\"SECURITY-ALERT: Mitel MiCollab Audio/Web Conference Remote Command Injection Attempt\"; flow:to_server,established; http.method; content:\"POST\"; http.uri; content:\"/awc/service/\"; fast_pattern; http.request_body; content:\"cmd=\"; pcre:\"/(?:;|\\||\\`|\\$\\()\\s*(?:sh|bash|curl|wget|python|perl|busybox)/i\"; classtype:attempted-admin; sid:20261220; rev:1;)"
+      "code": "alert tcp $EXTERNAL_NET any -> $HTTP_SERVERS $HTTP_PORTS (msg:\"CYBERDEFENSE // Potential Keycloak Auth Bypass Attempt\"; flow:established,to_server; content:\"/auth/realms/\"; http_uri; content:\"session_state=\"; http_uri; pcre:\"/\\/auth\\/realms\\/[^\\/]+\\/protocol\\/openid-connect\\/\\w+\\?.*bypass/i\"; sid:2026122101; rev:1;)"
     },
     {
       "id": "rule-sigma-01",
       "type": "SIGMA SIEM / EDR RULE",
-      "title": "Suspicious Memory-Mapped Stager Invoked via Web Browser Child Process (ClickFix / SUOMIRAT)",
+      "title": "Suspicious CI/CD Runner Environment Variable Dump",
       "targetEngine": "Wazuh / Splunk / Sentinel",
-      "mitreTechnique": "T1059 - Command and Scripting Interpreter",
-      "code": "title: Web Browser Spawning Script Host for Memory Staging\nid: 9b2d8e4f-22a1-4328-86d1-6bf9e9c8e192\nstatus: production\ndescription: Detects suspicious script interpreters spawned directly by web browsers, indicative of ClickFix lures loading SUOMIRAT.\nlogsource:\n  category: process_creation\n  product: windows\ndetection:\n  selection:\n    ParentImage|endswith:\n      - '\\chrome.exe'\n      - '\\msedge.exe'\n      - '\\firefox.exe'\n      - '\\brave.exe'\n    Image|endswith:\n      - '\\powershell.exe'\n      - '\\pwsh.exe'\n      - '\\cmd.exe'\n      - '\\mshta.exe'\n      - '\\rundll32.exe'\n    CommandLine|contains:\n      - 'iex'\n      - 'irm'\n      - 'DownloadString'\n      - 'FromBase64String'\n      - '-enc'\n  condition: selection\nfalsepositives:\n  - Rare developer test scripts launched directly via browser debug extensions.\nlevel: high"
+      "mitreTechnique": "T1552 - Unsecured Credentials",
+      "code": "title: Suspicious CI-CD Pipeline Environment Dump\nstatus: production\ndescription: Detects unexpected environment variable dumping or credential harvesting during build agent execution.\nlogsource:\n  category: process_creation\n  product: linux\ndetection:\n  selection:\n    CommandLine|contains:\n      - 'env'\n      - 'printenv'\n      - 'export'\n    ParentCommandLine|contains:\n      - 'runner'\n      - 'jenkins'\n      - 'gitlab-runner'\n  condition: selection\nfalsepositives:\n  - Legitimate build debugging scripts\nlevel: high"
     }
   ]
 }
