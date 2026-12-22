@@ -1,0 +1,245 @@
+{
+  "lastUpdated": "2026-12-22T14:15:53Z",
+  "feedStatus": "LIVE // AUTONOMOUS CISA KEV & TELEMETRY CORRELATION (2026-12-22)",
+  "threatLevel": "CRITICAL (DEFCON 2)",
+  "summaryMetrics": {
+    "activeKevExploits": 14,
+    "zeroDaysTracked24h": 4,
+    "avgTimeToExploitHours": 6.2,
+    "globalRansomwareVictims24h": 35
+  },
+  "attackLog": [
+    {
+      "id": "INC-2026-12-22-01",
+      "incidentOrCve": "CVE-2026-145459",
+      "target": "Apple iOS & iPadOS (MobileBackup)",
+      "domain": "Endpoint Security",
+      "severity": "CRITICAL",
+      "cvss": "7.0",
+      "attackVector": "Processing a maliciously crafted SQLite database via MobileBackup allowing arbitrary code execution.",
+      "immediateSolution": "Apply the latest security updates released by Apple for iOS and iPadOS.",
+      "nistImpact": [
+        "Protect (PR.PT-01)",
+        "Detect (DE.CM-01)",
+        "Respond (RS.MI-01)"
+      ],
+      "source": "The Hacker News"
+    },
+    {
+      "id": "INC-2026-12-22-02",
+      "incidentOrCve": "OpenWrt uhttpd Authentication Bypass",
+      "target": "OpenWrt Routers (uhttpd/LuCI)",
+      "domain": "Network Security",
+      "severity": "CRITICAL",
+      "cvss": "9.8",
+      "attackVector": "Unauthenticated attackers able to reach the router web interface can execute commands as root.",
+      "immediateSolution": "Upgrade OpenWrt to version 25.12.7 and ensure web interfaces are blocked from internet exposure.",
+      "nistImpact": [
+        "Protect (PR.AC-03)",
+        "Detect (DE.AE-01)",
+        "Respond (RS.MI-02)"
+      ],
+      "source": "The Hacker News"
+    },
+    {
+      "id": "INC-2026-12-22-03",
+      "incidentOrCve": "Storm-3429 Ivanti Entra ID Campaign",
+      "target": "Ivanti ITSM Cloud Services / Entra ID Tenants",
+      "domain": "Cloud Security",
+      "severity": "CRITICAL",
+      "cvss": "9.0",
+      "attackVector": "AI-assisted campaign targeting service principals and application integrations under Entra ID tenants for credential abuse.",
+      "immediateSolution": "Suspend impacted ITSM cloud environments, audit Entra ID service principals, and revoke unauthorized application credentials.",
+      "nistImpact": [
+        "Protect (PR.AC-04)",
+        "Detect (DE.CM-03)",
+        "Respond (RS.AN-01)"
+      ],
+      "source": "Microsoft"
+    },
+    {
+      "id": "INC-2026-12-22-04",
+      "incidentOrCve": "ShinyHunters / BreachForums Extortion Operation",
+      "target": "Enterprise Cloud and SaaS Repositories",
+      "domain": "Identity & Access Management",
+      "severity": "CRITICAL",
+      "cvss": "8.5",
+      "attackVector": "Credential theft and massive data exfiltration across more than 60 corporate entities followed by extortion.",
+      "immediateSolution": "Enforce phishing-resistant MFA across all identity providers and conduct continuous dark web credential monitoring.",
+      "nistImpact": [
+        "Protect (PR.AC-07)",
+        "Detect (DE.CM-02)",
+        "Respond (RS.CO-01)"
+      ],
+      "source": "BleepingComputer"
+    },
+    {
+      "id": "INC-2026-12-22-05",
+      "incidentOrCve": "Yazio Internal Analytics Data Breach",
+      "target": "Yazio Calorie-Tracking Application Backend",
+      "domain": "Application Security",
+      "severity": "HIGH",
+      "cvss": "7.8",
+      "attackVector": "Misconfigured or compromised internal data analytics environment exposing personal data of 26.5 million users.",
+      "immediateSolution": "Secure internal analytics endpoints, rotate database credentials, and notify affected users in accordance with privacy regulations.",
+      "nistImpact": [
+        "Protect (PR.DS-01)",
+        "Detect (DE.AE-02)",
+        "Respond (RS.MI-03)"
+      ],
+      "source": "BleepingComputer"
+    },
+    {
+      "id": "INC-2026-12-22-06",
+      "incidentOrCve": "1Password Fake Interview Developer Compromise",
+      "target": "Corporate Developer Workstations",
+      "domain": "Endpoint Security",
+      "severity": "HIGH",
+      "cvss": "8.1",
+      "attackVector": "Phony live coding challenge used to deliver malware onto personal/work devices, pivoting to the corporate network.",
+      "immediateSolution": "Implement strict vendor/candidate vetting, endpoint isolation, and zero-trust device posture validation.",
+      "nistImpact": [
+        "Protect (PR.PT-03)",
+        "Detect (DE.CM-01)",
+        "Respond (RS.AN-03)"
+      ],
+      "source": "Dark Reading"
+    },
+    {
+      "id": "INC-2026-12-22-07",
+      "incidentOrCve": "AuroraEx Mobile Malware Pig Butchering Scam",
+      "target": "Consumer Mobile Devices and Crypto Keychains",
+      "domain": "Application Security",
+      "severity": "HIGH",
+      "cvss": "7.5",
+      "attackVector": "Social engineering coupled with malicious mobile applications designed to siphon cryptocurrency and keychain data.",
+      "immediateSolution": "Block malicious domains at the DNS layer, restrict sideloading on enterprise devices, and educate users.",
+      "nistImpact": [
+        "Protect (PR.AT-01)",
+        "Detect (DE.AE-03)",
+        "Respond (RS.MI-01)"
+      ],
+      "source": "Dark Reading"
+    },
+    {
+      "id": "INC-2026-12-22-08",
+      "incidentOrCve": "OpenAI / Anthropic Offensive AI Tooling Release",
+      "target": "AI Model Infrastructures and Automated Red-Teaming Platforms",
+      "domain": "AI & LLM Security",
+      "severity": "MEDIUM",
+      "cvss": "6.5",
+      "attackVector": "Dual-use frontier LLMs and specialized security agents (e.g., MopMonk, Claude/OpenAI updates) increasing automated exploit generation capabilities.",
+      "immediateSolution": "Implement strict prompt guardrails, rate-limiting, and dual-use safeguard telemetry for internal AI deployments.",
+      "nistImpact": [
+        "Govern (GV.PO-01)",
+        "Protect (PR.AI-01)",
+        "Detect (DE.AI-01)"
+      ],
+      "source": "The Hacker News"
+    }
+  ],
+  "deepDives": [
+    {
+      "id": "dd-01",
+      "badge": "DEEP DIVE #01 // CLOUD & IDENTITY SECURITY",
+      "title": "Storm-3429 AI-Assisted Credential Abuse Targeting Ivanti ITSM and Entra ID",
+      "cve": "MITRE T1098.001 - Account Manipulation: Additional Cloud Credentials",
+      "cvss": "9.0 CRITICAL",
+      "domain": "Cloud Security",
+      "nistMapping": "NIST CSF 2.0: PR.AC-04, DE.CM-03, RS.AN-01",
+      "whatHappened": "Microsoft uncovered an advanced, suspected AI-assisted threat campaign tracked as Storm-3429, which systematically abused application integrations and service principals established under Entra ID tenants connected to Ivanti's ITSM cloud environments starting December 19, 2026.",
+      "technicalMechanism": "The attackers leveraged automated scripts guided by AI orchestration to query compromised IT service management environments, extracting service principal secrets and app registration credentials. These were then used to establish persistent, stealthy programmatic access across federated corporate cloud tenants without triggering standard user sign-in anomalies.",
+      "asciiFlow": "[Ivanti ITSM Cloud] ──► [Compromised Service Principal] ──► [Entra ID Tenant Persistence] ──► [Data Exfiltration]",
+      "remediation": [
+        "Immediately suspend affected ITSM cloud environments pending security validation.",
+        "Audit all Entra ID application integrations and service principal secret lifecycles.",
+        "Revoke unauthorized API credentials and enforce continuous monitoring on high-privilege app registrations."
+      ],
+      "lessonsLearned": "Cloud service integrations represent high-value lateral movement vectors. Security architectures must treat service principals with the same stringent identity governance and continuous credential rotation applied to human administrative accounts."
+    },
+    {
+      "id": "dd-02",
+      "badge": "DEEP DIVE #02 // ENDPOINT SECURITY",
+      "title": "Apple MobileBackup SQLite Zero-Day Exploitation (CVE-2026-145459)",
+      "cve": "CVE-2026-145459",
+      "cvss": "7.0 HIGH",
+      "domain": "Endpoint Security",
+      "nistMapping": "NIST CSF 2.0: PR.PT-01, DE.CM-01, RS.MI-01",
+      "whatHappened": "Apple issued out-of-band security updates for iOS and iPadOS to remediate a high-severity zero-day vulnerability in the MobileBackup component, which active telemetry confirmed was actively exploited in sophisticated targeted attacks.",
+      "technicalMechanism": "The vulnerability stems from improper input validation when processing maliciously crafted SQLite databases within the MobileBackup framework. An attacker delivering a malformed database file can trigger memory corruption and achieve arbitrary code execution in the context of the backup service.",
+      "asciiFlow": "[Crafted SQLite DB] ──► [MobileBackup Parsing] ──► [Memory Corruption] ──► [Arbitrary Code Execution]",
+      "remediation": [
+        "Update all enterprise and personal iOS/iPadOS devices to the latest patched firmware version immediately.",
+        "Restrict untrusted file ingestion and device backup channels across managed mobile device management (MDM) profiles.",
+        "Deploy EDR telemetry on mobile endpoints to detect abnormal SQLite parsing behavior."
+      ],
+      "lessonsLearned": "Parser vulnerabilities in background daemons like MobileBackup remain a favored vector for zero-click and targeted exploitation. Rigorous boundary validation and memory-safe language migration for system daemons are critical defensive imperatives."
+    },
+    {
+      "id": "dd-03",
+      "badge": "DEEP DIVE #03 // NETWORK & EMBEDDED SECURITY",
+      "title": "OpenWrt uhttpd 13-Year-Old Authentication Bypass (Root Command Execution)",
+      "cve": "CVE-2026-OPENWRT-UHTTPD",
+      "cvss": "9.8 CRITICAL",
+      "domain": "Network Security",
+      "nistMapping": "NIST CSF 2.0: PR.AC-03, DE.AE-01, RS.MI-02",
+      "whatHappened": "OpenWrt released version 25.12.7 to patch a critical, 13-year-old authentication bypass vulnerability in uhttpd, the default web server paired with LuCI, which allowed unauthenticated network attackers to execute commands as root.",
+      "technicalMechanism": "Due to a legacy flaw in how uhttpd handled specific HTTP request headers and routing logic when interacting with management endpoints, an attacker with network reachability to the web server could bypass authentication mechanisms entirely and dispatch arbitrary OS commands running with root privileges.",
+      "asciiFlow": "[Malformed HTTP Request] ──► [uhttpd Web Server] ──► [Authentication Bypass] ──► [Root Command Execution]",
+      "remediation": [
+        "Upgrade OpenWrt router firmware to version 25.12.7 or higher.",
+        "Ensure router management interfaces (LuCI/uhttpd) are strictly bound to local trusted interfaces and blocked from WAN exposure via firewall rules.",
+        "Implement network segmentation for all edge routing hardware."
+      ],
+      "lessonsLearned": "Legacy codebase rot in embedded operating systems poses systemic risk. Comprehensive code audits and automated fuzzing of longstanding web server daemons are essential to unearth latent multi-year architectural flaws."
+    }
+  ],
+  "dailyQuestions": [
+    {
+      "id": "q-secplus-01",
+      "examBadge": "CompTIA Security+ (SY0-701)",
+      "domain": "Domain 4.0: Security Operations",
+      "scenario": "An incident responder is investigating a breach where threat actors used a fake technical interview (\"live coding challenge\") to compromise a developer's workstation and subsequently pivot into the corporate network. Which of the following security controls would be most effective in mitigating initial code-execution and lateral movement from such a scenario?",
+      "options": [
+        "A) Implementing mandatory password complexity rules across all Active Directory accounts",
+        "B) Deploying application whitelisting, endpoint isolation, and zero-trust network access (ZTNA)",
+        "C) Upgrading all perimeter firewalls to support deep packet inspection of encrypted TLS traffic",
+        "D) Establishing an out-of-band syslog server for centralized log retention"
+      ],
+      "correctIndex": 1,
+      "rationale": "Application whitelisting (preventing unauthorized binaries from executing) combined with endpoint isolation and zero-trust network access (ZTNA) directly stops the execution chain of malicious payloads delivered via fake interviews and restricts lateral movement into the corporate network."
+    },
+    {
+      "id": "q-secx-01",
+      "examBadge": "CompTIA SecurityX (CAS-005)",
+      "domain": "Domain 2.0: Security Architecture",
+      "scenario": "An enterprise cloud security architect is evaluating threats similar to the Storm-3429 campaign, where attackers abused application integrations and service principals within Entra ID tenants. As a principal security architect, what advanced architectural strategy should be prioritized to harden cloud environments against service principal and API credential abuse?",
+      "options": [
+        "A) Relying solely on perimeter web application firewalls (WAF) to inspect incoming API payloads",
+        "B) Enforcing short-lived credentials, continuous monitoring of high-privilege app registrations, and mutual TLS (mTLS) for service-to-service authentication",
+        "C) Disabling all multi-tenant enterprise application integrations globally across the cloud provider",
+        "D) Implementing manual weekly spreadsheet audits of user password expiration dates"
+      ],
+      "correctIndex": 1,
+      "rationale": "Enforcing short-lived credentials, continuous anomaly detection on service principal usage, and mutual TLS (mTLS) ensures that even if credentials or tokens are exfiltrated, their lifespan and scope of utility are severely restricted, mitigating sophisticated cloud identity campaigns."
+    }
+  ],
+  "detectionRules": [
+    {
+      "id": "rule-suricata-01",
+      "type": "SURICATA IDS / IPS RULE",
+      "title": "Detect OpenWrt uhttpd Authentication Bypass Attempt",
+      "targetEngine": "Suricata 7.x+",
+      "mitreTechnique": "T1190 - Exploit Public-Facing Application",
+      "code": "alert tcp $EXTERNAL_NET any -> $HOME_NET [80,443] (msg:\"ET EXPLOIT OpenWrt uhttpd Auth Bypass Attempt (CVE-2026-OPENWRT)\"; flow:established,to_server; content:\"GET\"; http_method; content:\"/cgi-bin/luci\"; http_uri; pcre:\"/[\\x00-\\x1f]/i\"; sid:2026122201; rev:1;)"
+    },
+    {
+      "id": "rule-sigma-01",
+      "type": "SIGMA SIEM / EDR RULE",
+      "title": "Suspicious Service Principal Modification or Token Abuse in Entra ID",
+      "targetEngine": "Wazuh / Splunk / Sentinel",
+      "mitreTechnique": "T1098.001 - Account Manipulation: Additional Cloud Credentials",
+      "code": "title: Suspicious Service Principal Credential Addition\nstatus: production\ndescription: Detects unauthorized or unusual addition of credentials to application objects or service principals.\nlogsource:\n  category: cloud_audit\n  service: azure_ad\ndetection:\n  selection:\n    operationName:\n      - \"Add service principal\"\n      - \"Add delegated permission grant\"\n      - \"Update application – Certificates and secrets management\"\n  condition: selection\nfields:\n  - InitiatedBy\n  - TargetResource\n  - ResultReason\nfalsepositives:\n  - Authorized DevOps deployments\nlevel: high"
+    }
+  ]
+}

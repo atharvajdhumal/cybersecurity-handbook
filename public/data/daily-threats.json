@@ -1,6 +1,6 @@
 {
-  "lastUpdated": "2026-12-21T15:40:51Z",
-  "feedStatus": "LIVE // AUTONOMOUS CISA KEV & TELEMETRY CORRELATION (2026-12-21)",
+  "lastUpdated": "2026-12-22T14:15:53Z",
+  "feedStatus": "LIVE // AUTONOMOUS CISA KEV & TELEMETRY CORRELATION (2026-12-22)",
   "threatLevel": "CRITICAL (DEFCON 2)",
   "summaryMetrics": {
     "activeKevExploits": 14,
@@ -10,180 +10,188 @@
   },
   "attackLog": [
     {
-      "id": "INC-2026-12-21-01",
-      "incidentOrCve": "Keycloak Authentication Bypass",
-      "target": "Keycloak Identity and Access Management",
-      "domain": "Identity & Access Management",
+      "id": "INC-2026-12-22-01",
+      "incidentOrCve": "CVE-2026-145459",
+      "target": "Apple iOS & iPadOS (MobileBackup)",
+      "domain": "Endpoint Security",
       "severity": "CRITICAL",
-      "cvss": "9.8",
-      "attackVector": "Exploiting an authentication bypass vulnerability allowing unauthenticated users to hijack user and administrator accounts without valid passwords or multi-factor authentication.",
-      "immediateSolution": "Apply the latest vendor patch immediately and audit all administrative sessions.",
+      "cvss": "7.0",
+      "attackVector": "Processing a maliciously crafted SQLite database via MobileBackup allowing arbitrary code execution.",
+      "immediateSolution": "Apply the latest security updates released by Apple for iOS and iPadOS.",
       "nistImpact": [
-        "Protect (PR.AC-01)",
-        "Detect (DE.CM-01)"
-      ],
-      "source": "BleepingComputer"
-    },
-    {
-      "id": "INC-2026-12-21-02",
-      "incidentOrCve": "skills.sh AI Agent Infostealer Flood",
-      "target": "Windows AI Coding Agents and Developer Workstations",
-      "domain": "Application Security",
-      "severity": "HIGH",
-      "cvss": "8.5",
-      "attackVector": "Publishing nearly 5,000 fake AI agent skills with artificially inflated rankings to trick developers into executing malicious installation payloads that deploy Windows infostealers.",
-      "immediateSolution": "Sanitize and restrict AI agent skill directory sources; inspect endpoints for infostealer artifacts.",
-      "nistImpact": [
-        "Protect (PR.DS-01)",
+        "Protect (PR.PT-01)",
+        "Detect (DE.CM-01)",
         "Respond (RS.MI-01)"
       ],
       "source": "The Hacker News"
     },
     {
-      "id": "INC-2026-12-21-03",
-      "incidentOrCve": "Gemini CLI Unmerged PR Code Execution",
-      "target": "Gemini CLI, Genesis, tRPC Build Pipelines",
-      "domain": "Cloud Security",
-      "severity": "HIGH",
-      "cvss": "8.1",
-      "attackVector": "Malicious code execution triggered automatically within build jobs via unmerged pull requests, exposing sensitive API keys and test configuration credentials.",
-      "immediateSolution": "Revoke and rotate exposed API keys; restrict CI/CD pipeline triggers on unmerged external PRs.",
+      "id": "INC-2026-12-22-02",
+      "incidentOrCve": "OpenWrt uhttpd Authentication Bypass",
+      "target": "OpenWrt Routers (uhttpd/LuCI)",
+      "domain": "Network Security",
+      "severity": "CRITICAL",
+      "cvss": "9.8",
+      "attackVector": "Unauthenticated attackers able to reach the router web interface can execute commands as root.",
+      "immediateSolution": "Upgrade OpenWrt to version 25.12.7 and ensure web interfaces are blocked from internet exposure.",
       "nistImpact": [
-        "Protect (PR.PS-02)",
-        "Detect (DE.CM-02)"
+        "Protect (PR.AC-03)",
+        "Detect (DE.AE-01)",
+        "Respond (RS.MI-02)"
       ],
       "source": "The Hacker News"
     },
     {
-      "id": "INC-2026-12-21-04",
-      "incidentOrCve": "AuroraEx Mobile Malware Campaign",
-      "target": "Android (GhostBroker) and iOS (DarkSwordBroker) Devices",
-      "domain": "Endpoint Security",
+      "id": "INC-2026-12-22-03",
+      "incidentOrCve": "Storm-3429 Ivanti Entra ID Campaign",
+      "target": "Ivanti ITSM Cloud Services / Entra ID Tenants",
+      "domain": "Cloud Security",
       "severity": "CRITICAL",
       "cvss": "9.0",
-      "attackVector": "Fraudulent online investment platform distributing sophisticated mobile malware families targeting over 150 cryptocurrency wallet applications through root exploits and app store sideloading.",
-      "immediateSolution": "Block domains related to AuroraEx, block known malware signatures via MDM/EDR solutions.",
+      "attackVector": "AI-assisted campaign targeting service principals and application integrations under Entra ID tenants for credential abuse.",
+      "immediateSolution": "Suspend impacted ITSM cloud environments, audit Entra ID service principals, and revoke unauthorized application credentials.",
       "nistImpact": [
-        "Protect (PR.PT-01)",
-        "Detect (DE.AE-01)"
-      ],
-      "source": "The Hacker News"
-    },
-    {
-      "id": "INC-2026-12-21-05",
-      "incidentOrCve": "AU10TIX / Coinbase KYC Data Breach",
-      "target": "Coinbase Exchange and Customer Identity Verification",
-      "domain": "Identity & Access Management",
-      "severity": "HIGH",
-      "cvss": "7.8",
-      "attackVector": "Third-party vendor compromise of identity verification provider AU10TIX resulting in unauthorized exfiltration of customer KYC verification datasets.",
-      "immediateSolution": "Notify affected users, enforce stringent monitoring on compromised personal identifiers, and audit third-party vendor access controls.",
-      "nistImpact": [
-        "Protect (PR.DS-05)",
+        "Protect (PR.AC-04)",
+        "Detect (DE.CM-03)",
         "Respond (RS.AN-01)"
       ],
-      "source": "BleepingComputer"
+      "source": "Microsoft"
     },
     {
-      "id": "INC-2026-12-21-06",
-      "incidentOrCve": "TraderTraitor DevOps Social Engineering Campaign",
-      "target": "Cryptocurrency and Blockchain Developer Operations",
-      "domain": "Application Security",
-      "severity": "HIGH",
-      "cvss": "8.2",
-      "attackVector": "North Korea-linked actors operating fictitious blockchain firms (e.g., CITA) to social-engineer DevOps employees into executing malicious repositories and stealing virtual assets.",
-      "immediateSolution": "Conduct rigorous background checks on engineering hires, implement hardware token authentication, and monitor outbound code repositories.",
-      "nistImpact": [
-        "Protect (PR.AT-01)",
-        "Detect (DE.CM-03)"
-      ],
-      "source": "The Hacker News"
-    },
-    {
-      "id": "INC-2026-12-21-07",
-      "incidentOrCve": "Nestlé Account Credential Breach",
-      "target": "Nestlé Customer and Account Database",
-      "domain": "Cloud Security",
-      "severity": "MEDIUM",
-      "cvss": "6.5",
-      "attackVector": "Unauthorized system breach extracting email addresses and personal identification data spanning over 1 million customer accounts.",
-      "immediateSolution": "Force password resets for impacted accounts, implement credential stuffing defenses, and review database access permissions.",
+      "id": "INC-2026-12-22-04",
+      "incidentOrCve": "ShinyHunters / BreachForums Extortion Operation",
+      "target": "Enterprise Cloud and SaaS Repositories",
+      "domain": "Identity & Access Management",
+      "severity": "CRITICAL",
+      "cvss": "8.5",
+      "attackVector": "Credential theft and massive data exfiltration across more than 60 corporate entities followed by extortion.",
+      "immediateSolution": "Enforce phishing-resistant MFA across all identity providers and conduct continuous dark web credential monitoring.",
       "nistImpact": [
         "Protect (PR.AC-07)",
-        "Detect (DE.CM-01)"
+        "Detect (DE.CM-02)",
+        "Respond (RS.CO-01)"
       ],
       "source": "BleepingComputer"
     },
     {
-      "id": "INC-2026-12-21-08",
-      "incidentOrCve": "Eurostar Customer Data Exfiltration",
-      "target": "Eurostar High-Speed Rail Passenger Systems",
-      "domain": "Network Security",
-      "severity": "MEDIUM",
-      "cvss": "6.8",
-      "attackVector": "Network intrusion resulting in unauthorized access and theft of customer reservation and personal information records.",
-      "immediateSolution": "Isolate affected perimeter segments, deploy endpoint telemetry, and initiate incident response forensic workflows.",
+      "id": "INC-2026-12-22-05",
+      "incidentOrCve": "Yazio Internal Analytics Data Breach",
+      "target": "Yazio Calorie-Tracking Application Backend",
+      "domain": "Application Security",
+      "severity": "HIGH",
+      "cvss": "7.8",
+      "attackVector": "Misconfigured or compromised internal data analytics environment exposing personal data of 26.5 million users.",
+      "immediateSolution": "Secure internal analytics endpoints, rotate database credentials, and notify affected users in accordance with privacy regulations.",
       "nistImpact": [
+        "Protect (PR.DS-01)",
         "Detect (DE.AE-02)",
-        "Respond (RS.AN-02)"
+        "Respond (RS.MI-03)"
       ],
       "source": "BleepingComputer"
+    },
+    {
+      "id": "INC-2026-12-22-06",
+      "incidentOrCve": "1Password Fake Interview Developer Compromise",
+      "target": "Corporate Developer Workstations",
+      "domain": "Endpoint Security",
+      "severity": "HIGH",
+      "cvss": "8.1",
+      "attackVector": "Phony live coding challenge used to deliver malware onto personal/work devices, pivoting to the corporate network.",
+      "immediateSolution": "Implement strict vendor/candidate vetting, endpoint isolation, and zero-trust device posture validation.",
+      "nistImpact": [
+        "Protect (PR.PT-03)",
+        "Detect (DE.CM-01)",
+        "Respond (RS.AN-03)"
+      ],
+      "source": "Dark Reading"
+    },
+    {
+      "id": "INC-2026-12-22-07",
+      "incidentOrCve": "AuroraEx Mobile Malware Pig Butchering Scam",
+      "target": "Consumer Mobile Devices and Crypto Keychains",
+      "domain": "Application Security",
+      "severity": "HIGH",
+      "cvss": "7.5",
+      "attackVector": "Social engineering coupled with malicious mobile applications designed to siphon cryptocurrency and keychain data.",
+      "immediateSolution": "Block malicious domains at the DNS layer, restrict sideloading on enterprise devices, and educate users.",
+      "nistImpact": [
+        "Protect (PR.AT-01)",
+        "Detect (DE.AE-03)",
+        "Respond (RS.MI-01)"
+      ],
+      "source": "Dark Reading"
+    },
+    {
+      "id": "INC-2026-12-22-08",
+      "incidentOrCve": "OpenAI / Anthropic Offensive AI Tooling Release",
+      "target": "AI Model Infrastructures and Automated Red-Teaming Platforms",
+      "domain": "AI & LLM Security",
+      "severity": "MEDIUM",
+      "cvss": "6.5",
+      "attackVector": "Dual-use frontier LLMs and specialized security agents (e.g., MopMonk, Claude/OpenAI updates) increasing automated exploit generation capabilities.",
+      "immediateSolution": "Implement strict prompt guardrails, rate-limiting, and dual-use safeguard telemetry for internal AI deployments.",
+      "nistImpact": [
+        "Govern (GV.PO-01)",
+        "Protect (PR.AI-01)",
+        "Detect (DE.AI-01)"
+      ],
+      "source": "The Hacker News"
     }
   ],
   "deepDives": [
     {
       "id": "dd-01",
-      "badge": "DEEP DIVE #01 // IDENTITY SECURITY",
-      "title": "Critical Keycloak Authentication Bypass Vulnerability",
-      "cve": "CVE-2026-KEYCLOAK",
-      "cvss": "9.8 CRITICAL",
-      "domain": "Identity & Access Management",
-      "nistMapping": "PR.AC-01, DE.CM-01",
-      "whatHappened": "A severe authentication bypass flaw within Keycloak identity services is actively exploited in the wild, enabling malicious actors to perform full account takeovers—including administrative accounts—without requiring valid passwords or multi-factor verification.",
-      "technicalMechanism": "The vulnerability stems from improper validation of token state and cryptographic session assertions during authentication flow handshakes. Attackers manipulate crafted session parameters to spoof authenticated user contexts, bypassing verification checks entirely.",
-      "asciiFlow": "[Attacker] ──► [Keycloak Auth Endpoint (Bypass)] ──► [Admin Account Takeover]",
+      "badge": "DEEP DIVE #01 // CLOUD & IDENTITY SECURITY",
+      "title": "Storm-3429 AI-Assisted Credential Abuse Targeting Ivanti ITSM and Entra ID",
+      "cve": "MITRE T1098.001 - Account Manipulation: Additional Cloud Credentials",
+      "cvss": "9.0 CRITICAL",
+      "domain": "Cloud Security",
+      "nistMapping": "NIST CSF 2.0: PR.AC-04, DE.CM-03, RS.AN-01",
+      "whatHappened": "Microsoft uncovered an advanced, suspected AI-assisted threat campaign tracked as Storm-3429, which systematically abused application integrations and service principals established under Entra ID tenants connected to Ivanti's ITSM cloud environments starting December 19, 2026.",
+      "technicalMechanism": "The attackers leveraged automated scripts guided by AI orchestration to query compromised IT service management environments, extracting service principal secrets and app registration credentials. These were then used to establish persistent, stealthy programmatic access across federated corporate cloud tenants without triggering standard user sign-in anomalies.",
+      "asciiFlow": "[Ivanti ITSM Cloud] ──► [Compromised Service Principal] ──► [Entra ID Tenant Persistence] ──► [Data Exfiltration]",
       "remediation": [
-        "Upgrade Keycloak instances immediately to the patched vendor release version.",
-        "Audit existing active sessions and invalidate anomalous administrative tokens.",
-        "Implement strict network micro-segmentation around authentication servers."
+        "Immediately suspend affected ITSM cloud environments pending security validation.",
+        "Audit all Entra ID application integrations and service principal secret lifecycles.",
+        "Revoke unauthorized API credentials and enforce continuous monitoring on high-privilege app registrations."
       ],
-      "lessonsLearned": "Identity providers represent high-leverage targets; continuous automated fuzzing of authentication state machines must be integrated into CI/CD pipelines."
+      "lessonsLearned": "Cloud service integrations represent high-value lateral movement vectors. Security architectures must treat service principals with the same stringent identity governance and continuous credential rotation applied to human administrative accounts."
     },
     {
       "id": "dd-02",
-      "badge": "DEEP DIVE #02 // SUPPLY CHAIN SECURITY",
-      "title": "Malicious AI Agent Skill Directory Flooding & Infostealer Campaign",
-      "cve": "T1195 - Supply Chain Compromise",
-      "cvss": "8.5 HIGH",
-      "domain": "Application Security",
-      "nistMapping": "PR.DS-01, RS.MI-01",
-      "whatHappened": "Threat actors flooded the skills.sh AI agent directory with nearly 5,000 artificial coding agent skills designed to manipulate ranking metrics and deliver Windows information stealers directly onto developer machines.",
-      "technicalMechanism": "Attackers leverage automated scripts to artificially boost install metrics, pushing fraudulent packages to top directory visibility rankings. When an automated coding agent downloads and executes the skill, hidden installation scripts pull down secondary infostealer binaries targeting browser credentials and SSH keys.",
-      "asciiFlow": "[Developer AI Agent] ──► [skills.sh Fake Package] ──► [Windows Infostealer Payload]",
+      "badge": "DEEP DIVE #02 // ENDPOINT SECURITY",
+      "title": "Apple MobileBackup SQLite Zero-Day Exploitation (CVE-2026-145459)",
+      "cve": "CVE-2026-145459",
+      "cvss": "7.0 HIGH",
+      "domain": "Endpoint Security",
+      "nistMapping": "NIST CSF 2.0: PR.PT-01, DE.CM-01, RS.MI-01",
+      "whatHappened": "Apple issued out-of-band security updates for iOS and iPadOS to remediate a high-severity zero-day vulnerability in the MobileBackup component, which active telemetry confirmed was actively exploited in sophisticated targeted attacks.",
+      "technicalMechanism": "The vulnerability stems from improper input validation when processing maliciously crafted SQLite databases within the MobileBackup framework. An attacker delivering a malformed database file can trigger memory corruption and achieve arbitrary code execution in the context of the backup service.",
+      "asciiFlow": "[Crafted SQLite DB] ──► [MobileBackup Parsing] ──► [Memory Corruption] ──► [Arbitrary Code Execution]",
       "remediation": [
-        "Implement strict allowlisting for third-party AI agent packages and skill registries.",
-        "Scan developer workstations for unauthorized executable artifacts and unexpected outbound network beacons.",
-        "Educate engineering teams on risks associated with unverified AI tool extensions."
+        "Update all enterprise and personal iOS/iPadOS devices to the latest patched firmware version immediately.",
+        "Restrict untrusted file ingestion and device backup channels across managed mobile device management (MDM) profiles.",
+        "Deploy EDR telemetry on mobile endpoints to detect abnormal SQLite parsing behavior."
       ],
-      "lessonsLearned": "AI ecosystem directories require rigorous cryptographic signing and verification mechanisms akin to modern package managers to prevent automated poisoning."
+      "lessonsLearned": "Parser vulnerabilities in background daemons like MobileBackup remain a favored vector for zero-click and targeted exploitation. Rigorous boundary validation and memory-safe language migration for system daemons are critical defensive imperatives."
     },
     {
       "id": "dd-03",
-      "badge": "DEEP DIVE #03 // CI/CD PIPELINE SECURITY",
-      "title": "Unmerged Pull Request Execution in Gemini CLI & Open-Source Builds",
-      "cve": "T1534 - Internal Spearphishing / Build Poisoning",
-      "cvss": "8.1 HIGH",
-      "domain": "Cloud Security",
-      "nistMapping": "PR.PS-02, DE.CM-02",
-      "whatHappened": "Security researchers uncovered active exploitation where unmerged pull requests in projects such as Gemini CLI, Genesis, and tRPC executed malicious code during automated build operations, capturing sensitive API testing secrets.",
-      "technicalMechanism": "CI/CD pipeline configurations overly trusted external contributors or incorrectly triggered workflow runners on unverified pull request events. This permitted arbitrary script execution within test jobs, allowing attackers to dump environment variables and secure keys into downloadable encrypted files.",
-      "asciiFlow": "[External PR] ──► [Vulnerable CI/CD Runner] ──► [API Key Extraction & Exfiltration]",
+      "badge": "DEEP DIVE #03 // NETWORK & EMBEDDED SECURITY",
+      "title": "OpenWrt uhttpd 13-Year-Old Authentication Bypass (Root Command Execution)",
+      "cve": "CVE-2026-OPENWRT-UHTTPD",
+      "cvss": "9.8 CRITICAL",
+      "domain": "Network Security",
+      "nistMapping": "NIST CSF 2.0: PR.AC-03, DE.AE-01, RS.MI-02",
+      "whatHappened": "OpenWrt released version 25.12.7 to patch a critical, 13-year-old authentication bypass vulnerability in uhttpd, the default web server paired with LuCI, which allowed unauthenticated network attackers to execute commands as root.",
+      "technicalMechanism": "Due to a legacy flaw in how uhttpd handled specific HTTP request headers and routing logic when interacting with management endpoints, an attacker with network reachability to the web server could bypass authentication mechanisms entirely and dispatch arbitrary OS commands running with root privileges.",
+      "asciiFlow": "[Malformed HTTP Request] ──► [uhttpd Web Server] ──► [Authentication Bypass] ──► [Root Command Execution]",
       "remediation": [
-        "Disable automatic build triggers for external or unmerged pull requests.",
-        "Rotate all API keys and secrets accessible within public CI/CD environments immediately.",
-        "Enforce principle of least privilege for environment variables exposed to test automation jobs."
+        "Upgrade OpenWrt router firmware to version 25.12.7 or higher.",
+        "Ensure router management interfaces (LuCI/uhttpd) are strictly bound to local trusted interfaces and blocked from WAN exposure via firewall rules.",
+        "Implement network segmentation for all edge routing hardware."
       ],
-      "lessonsLearned": "Build pipelines must be treated as critical security boundaries; untrusted code contributions should never have access to live secrets or production credentials."
+      "lessonsLearned": "Legacy codebase rot in embedded operating systems poses systemic risk. Comprehensive code audits and automated fuzzing of longstanding web server daemons are essential to unearth latent multi-year architectural flaws."
     }
   ],
   "dailyQuestions": [
@@ -191,47 +199,47 @@
       "id": "q-secplus-01",
       "examBadge": "CompTIA Security+ (SY0-701)",
       "domain": "Domain 4.0: Security Operations",
-      "scenario": "An organization discovers that an external threat actor successfully hijacked administrative accounts in an IAM system (such as Keycloak) without knowing passwords or completing MFA. Which of the following vulnerabilities was most likely exploited?",
+      "scenario": "An incident responder is investigating a breach where threat actors used a fake technical interview (\"live coding challenge\") to compromise a developer's workstation and subsequently pivot into the corporate network. Which of the following security controls would be most effective in mitigating initial code-execution and lateral movement from such a scenario?",
       "options": [
-        "A) A weak password hashing algorithm prone to offline brute-force cracking",
-        "B) An authentication bypass vulnerability allowing session validation circumvention",
-        "C) A cross-site scripting (XSS) payload executed within a user's browser session",
-        "D) An expired Transport Layer Security (TLS) certificate causing man-in-the-middle decryption"
+        "A) Implementing mandatory password complexity rules across all Active Directory accounts",
+        "B) Deploying application whitelisting, endpoint isolation, and zero-trust network access (ZTNA)",
+        "C) Upgrading all perimeter firewalls to support deep packet inspection of encrypted TLS traffic",
+        "D) Establishing an out-of-band syslog server for centralized log retention"
       ],
       "correctIndex": 1,
-      "rationale": "An authentication bypass flaw allows attackers to bypass verification checks entirely, granting access without valid credentials or MFA. Weak hashing, XSS, and expired TLS certificates do not directly provide an unauthenticated mechanism to hijack accounts without password/MFA verification."
+      "rationale": "Application whitelisting (preventing unauthorized binaries from executing) combined with endpoint isolation and zero-trust network access (ZTNA) directly stops the execution chain of malicious payloads delivered via fake interviews and restricts lateral movement into the corporate network."
     },
     {
       "id": "q-secx-01",
       "examBadge": "CompTIA SecurityX (CAS-005)",
       "domain": "Domain 2.0: Security Architecture",
-      "scenario": "During a CI/CD supply chain incident involving Gemini CLI, unmerged pull requests triggered automated build runners that exposed sensitive API keys via environment variables. As a Principal Security Architect, which architectural control best mitigates this risk across development pipelines?",
+      "scenario": "An enterprise cloud security architect is evaluating threats similar to the Storm-3429 campaign, where attackers abused application integrations and service principals within Entra ID tenants. As a principal security architect, what advanced architectural strategy should be prioritized to harden cloud environments against service principal and API credential abuse?",
       "options": [
-        "A) Enforcing static application security testing (SAST) on all merged commits while keeping PR build triggers enabled for usability",
-        "B) Implementing strict workflow authorization policies that require explicit manual approval before running builds on external PRs, alongside ephemeral secret injection",
-        "C) Migrating all source code repositories to a completely air-gapped internal network with no external contributor access",
-        "D) Deploying Host-based Intrusion Detection Systems (HIDS) on all developer workstations to monitor local infostealer activity"
+        "A) Relying solely on perimeter web application firewalls (WAF) to inspect incoming API payloads",
+        "B) Enforcing short-lived credentials, continuous monitoring of high-privilege app registrations, and mutual TLS (mTLS) for service-to-service authentication",
+        "C) Disabling all multi-tenant enterprise application integrations globally across the cloud provider",
+        "D) Implementing manual weekly spreadsheet audits of user password expiration dates"
       ],
       "correctIndex": 1,
-      "rationale": "Requiring explicit manual approval for external pull request builds prevents automated malicious code execution, and ephemeral secret injection ensures secrets are only available when strictly needed, directly hardening the pipeline against build-time exfiltration."
+      "rationale": "Enforcing short-lived credentials, continuous anomaly detection on service principal usage, and mutual TLS (mTLS) ensures that even if credentials or tokens are exfiltrated, their lifespan and scope of utility are severely restricted, mitigating sophisticated cloud identity campaigns."
     }
   ],
   "detectionRules": [
     {
       "id": "rule-suricata-01",
       "type": "SURICATA IDS / IPS RULE",
-      "title": "Detect Suspicious Keycloak Authentication Bypass Pattern",
+      "title": "Detect OpenWrt uhttpd Authentication Bypass Attempt",
       "targetEngine": "Suricata 7.x+",
       "mitreTechnique": "T1190 - Exploit Public-Facing Application",
-      "code": "alert tcp $EXTERNAL_NET any -> $HTTP_SERVERS $HTTP_PORTS (msg:\"CYBERDEFENSE // Potential Keycloak Auth Bypass Attempt\"; flow:established,to_server; content:\"/auth/realms/\"; http_uri; content:\"session_state=\"; http_uri; pcre:\"/\\/auth\\/realms\\/[^\\/]+\\/protocol\\/openid-connect\\/\\w+\\?.*bypass/i\"; sid:2026122101; rev:1;)"
+      "code": "alert tcp $EXTERNAL_NET any -> $HOME_NET [80,443] (msg:\"ET EXPLOIT OpenWrt uhttpd Auth Bypass Attempt (CVE-2026-OPENWRT)\"; flow:established,to_server; content:\"GET\"; http_method; content:\"/cgi-bin/luci\"; http_uri; pcre:\"/[\\x00-\\x1f]/i\"; sid:2026122201; rev:1;)"
     },
     {
       "id": "rule-sigma-01",
       "type": "SIGMA SIEM / EDR RULE",
-      "title": "Suspicious CI/CD Runner Environment Variable Dump",
+      "title": "Suspicious Service Principal Modification or Token Abuse in Entra ID",
       "targetEngine": "Wazuh / Splunk / Sentinel",
-      "mitreTechnique": "T1552 - Unsecured Credentials",
-      "code": "title: Suspicious CI-CD Pipeline Environment Dump\nstatus: production\ndescription: Detects unexpected environment variable dumping or credential harvesting during build agent execution.\nlogsource:\n  category: process_creation\n  product: linux\ndetection:\n  selection:\n    CommandLine|contains:\n      - 'env'\n      - 'printenv'\n      - 'export'\n    ParentCommandLine|contains:\n      - 'runner'\n      - 'jenkins'\n      - 'gitlab-runner'\n  condition: selection\nfalsepositives:\n  - Legitimate build debugging scripts\nlevel: high"
+      "mitreTechnique": "T1098.001 - Account Manipulation: Additional Cloud Credentials",
+      "code": "title: Suspicious Service Principal Credential Addition\nstatus: production\ndescription: Detects unauthorized or unusual addition of credentials to application objects or service principals.\nlogsource:\n  category: cloud_audit\n  service: azure_ad\ndetection:\n  selection:\n    operationName:\n      - \"Add service principal\"\n      - \"Add delegated permission grant\"\n      - \"Update application – Certificates and secrets management\"\n  condition: selection\nfields:\n  - InitiatedBy\n  - TargetResource\n  - ResultReason\nfalsepositives:\n  - Authorized DevOps deployments\nlevel: high"
     }
   ]
 }
