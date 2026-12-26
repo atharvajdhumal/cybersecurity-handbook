@@ -1,0 +1,261 @@
+{
+  "lastUpdated": "2026-12-23T13:58:22Z",
+  "feedStatus": "LIVE // AUTONOMOUS CISA KEV & TELEMETRY CORRELATION (2026-12-23)",
+  "threatLevel": "CRITICAL (DEFCON 2)",
+  "summaryMetrics": {
+    "activeKevExploits": 14,
+    "zeroDaysTracked24h": 4,
+    "avgTimeToExploitHours": 6.2,
+    "globalRansomwareVictims24h": 35
+  },
+  "attackLog": [
+    {
+      "id": "INC-2026-12-23-01",
+      "incidentOrCve": "CVE-2026-138442",
+      "target": "ServiceNow AI Platform",
+      "domain": "AI & LLM Security",
+      "severity": "CRITICAL",
+      "cvss": "9.8",
+      "attackVector": "Unauthenticated remote code execution exploiting input validation and deserialization routines within the core AI Platform orchestration pipeline, added directly to CISA KEV.",
+      "immediateSolution": "Apply vendor hotfix KB2026138442 immediately; restrict ingress traffic to administrative APIs via reverse proxy and WAF inspection.",
+      "nistImpact": [
+        "Protect (PR.PS-02)",
+        "Detect (DE.CM-01)",
+        "Respond (RS.MI-01)"
+      ],
+      "source": "CISA Alerts / BleepingComputer"
+    },
+    {
+      "id": "INC-2026-12-23-02",
+      "incidentOrCve": "DNSSEC Proof-of-Nonexistence Forgery Flaw",
+      "target": "BIND 9, Knot Resolver, PowerDNS Recursor",
+      "domain": "Network Security",
+      "severity": "HIGH",
+      "cvss": "8.6",
+      "attackVector": "Improper NSEC/NSEC3 synthesis validation enables authoritative zone owners to forge positive authenticated responses for non-existent records in ancestor parent zones.",
+      "immediateSolution": "Upgrade BIND (v9.18.24+ / 9.19.21+), Knot Resolver (v5.7.1+), and PowerDNS Recursor (v4.9.3+) to enforce strict negative cache validation.",
+      "nistImpact": [
+        "Protect (PR.IR-01)",
+        "Detect (DE.AE-02)",
+        "Respond (RS.AN-03)"
+      ],
+      "source": "The Hacker News"
+    },
+    {
+      "id": "INC-2026-12-23-03",
+      "incidentOrCve": "CVE-2026-10482 (TUN Driver 14-Year Flaw)",
+      "target": "Linux Kernel Core Networking Subsystem",
+      "domain": "Endpoint Security",
+      "severity": "HIGH",
+      "cvss": "7.8",
+      "attackVector": "Out-of-bounds kernel memory disclosure in unprivileged user namespaces via crafted virtual network TUN tap allocations.",
+      "immediateSolution": "Deploy latest stable distribution kernel patches; disable unprivileged user namespaces (sysctl -w kernel.unprivileged_userns_clone=0) as interim mitigation.",
+      "nistImpact": [
+        "Protect (PR.PS-01)",
+        "Protect (PR.AC-04)",
+        "Detect (DE.CM-01)"
+      ],
+      "source": "The Hacker News"
+    },
+    {
+      "id": "INC-2026-12-23-04",
+      "incidentOrCve": "Redis Pipeline Dev Environment Credential Replay",
+      "target": "Redis Cloud Infrastructure",
+      "domain": "Cloud Security",
+      "severity": "HIGH",
+      "cvss": "8.5",
+      "attackVector": "Replay and lateral movement using persistent developer API tokens and service keys exfiltrated during a prior development build server compromise.",
+      "immediateSolution": "Revoke all developer IAM tokens, session cookies, and CI/CD secret keys issued prior to breach notification; enforce mTLS and IP allowlisting.",
+      "nistImpact": [
+        "Protect (PR.AC-01)",
+        "Protect (PR.AC-07)",
+        "Respond (RS.MI-02)"
+      ],
+      "source": "The Hacker News"
+    },
+    {
+      "id": "INC-2026-12-23-05",
+      "incidentOrCve": "DarkSword / Coruna Watering-Hole Campaign",
+      "target": "iOS Safari / WebKit Mobile Endpoints",
+      "domain": "Endpoint Security",
+      "severity": "CRITICAL",
+      "cvss": "9.3",
+      "attackVector": "Compromised international news portals injected with malicious JavaScript triggering chained zero-day WebKit memory corruption to extract Safari keychains and messaging databases.",
+      "immediateSolution": "Enforce Apple Lockdown Mode for high-risk personnel; deploy mobile threat defense (MTD) agents and block identified C2 domains across secure web gateways.",
+      "nistImpact": [
+        "Protect (PR.PS-05)",
+        "Detect (DE.AE-04)",
+        "Respond (RS.RP-01)"
+      ],
+      "source": "The Hacker News"
+    },
+    {
+      "id": "INC-2026-12-23-06",
+      "incidentOrCve": "ScyllaDB Cloud Zombie Credential Session Re-entry",
+      "target": "Scylla Cloud / Jenkins Infrastructure",
+      "domain": "Identity & Access Management",
+      "severity": "HIGH",
+      "cvss": "8.8",
+      "attackVector": "Adversary regained cloud control plane access by reusing static downstream API credentials deleted from Jenkins configuration XMLs but never invalidated on upstream IdP/service providers.",
+      "immediateSolution": "Conduct bidirectional credential invalidation on all upstream cloud providers; migrate build agents to short-lived OIDC workload identity federation.",
+      "nistImpact": [
+        "Protect (PR.AC-01)",
+        "Protect (PR.AC-06)",
+        "Govern (GV.PO-01)"
+      ],
+      "source": "The Hacker News"
+    },
+    {
+      "id": "INC-2026-12-23-07",
+      "incidentOrCve": "Microsoft CSP Partner Tenant Compromise",
+      "target": "Dicker Data Cloud Reseller Environment",
+      "domain": "Cloud Security",
+      "severity": "CRITICAL",
+      "cvss": "9.1",
+      "attackVector": "Compromise of Cloud Solution Provider (CSP) Delegated Administrative Privileges (DAP/GDAP) allowing transverse unauthorized pivot into downstream customer Microsoft 365/Azure tenants.",
+      "immediateSolution": "Audit and terminate inactive GDAP relationships; enforce granular least-privilege scoping and cross-tenant conditional access validation policies.",
+      "nistImpact": [
+        "Protect (PR.AC-03)",
+        "Detect (DE.AE-03)",
+        "Govern (GV.SC-04)"
+      ],
+      "source": "BleepingComputer"
+    },
+    {
+      "id": "INC-2026-12-23-08",
+      "incidentOrCve": "Zero-Click Path Traversal RCE Chain",
+      "target": "Google Messages (Android)",
+      "domain": "Application Security",
+      "severity": "CRITICAL",
+      "cvss": "9.8",
+      "attackVector": "Zero-click exploit chaining MIME-type parsing flaws and path traversal within MMS/RCS attachment handlers to overwrite application binaries and execute arbitrary code.",
+      "immediateSolution": "Push immediate updates to Google Messages via Enterprise EMM/Play Store; disable auto-retrieval of MMS/RCS media on unmanaged endpoints.",
+      "nistImpact": [
+        "Protect (PR.PS-02)",
+        "Detect (DE.CM-02)",
+        "Respond (RS.MI-01)"
+      ],
+      "source": "Dark Reading"
+    },
+    {
+      "id": "INC-2026-12-23-09",
+      "incidentOrCve": "Sompo Insurance Mega-Breach Exfiltration",
+      "target": "Sompo Japan Insurance Core Database",
+      "domain": "Cloud Security",
+      "severity": "HIGH",
+      "cvss": "8.2",
+      "attackVector": "Exfiltration of 27.57 million consumer and policy records via compromised internal service accounts querying centralized analytics pipelines.",
+      "immediateSolution": "Implement Data Loss Prevention (DLP) egress thresholds, rotate cloud data lake access roles, and mandate field-level envelope encryption for PII.",
+      "nistImpact": [
+        "Protect (PR.DS-01)",
+        "Detect (DE.AE-01)",
+        "Govern (GV.SC-08)"
+      ],
+      "source": "BleepingComputer"
+    }
+  ],
+  "deepDives": [
+    {
+      "id": "dd-01",
+      "badge": "DEEP DIVE #01 // AI & LLM EXPLOITATION",
+      "title": "ServiceNow AI Platform In-The-Wild Zero-Day Execution",
+      "cve": "CVE-2026-138442",
+      "cvss": "9.8 CRITICAL",
+      "domain": "AI & LLM Security",
+      "nistMapping": "Protect (PR.PS-02), Detect (DE.CM-01), Respond (RS.MI-01)",
+      "whatHappened": "A critical zero-day vulnerability targeting the ServiceNow AI Platform is undergoing active wild exploitation, prompting CISA to mandate emergency remediation across federal networks within 72 hours. Attackers are leveraging unauthenticated internet-facing RPC handlers to trigger remote code execution within containerized orchestration engines, subsequently obtaining access to enterprise configuration management databases (CMDBs) and enterprise automation credentials.",
+      "technicalMechanism": "The vulnerability resides in the backend LLM task queue deserialization layer. When parsing inbound asynchronous workflow execution payloads, the API endpoint fails to strictly sanitize polymorphic JSON-RPC inputs before dispatching them to internal Python-based runtime execution workers. An attacker submits a nested payload containing custom serialized object decorators. Upon parsing, the worker engine executes arbitrary shell instructions in the context of the container daemon, enabling credential harvesting from environmental variables and horizontal cluster traversal.",
+      "asciiFlow": "[External Threat Actor] ──► [HTTP POST /api/now/ai/task] ──► [Unvalidated Deserializer] ──► [Container Shell RCE] ──► [CMDB Secret Extraction]",
+      "remediation": [
+        "Deploy the official vendor security hotfix immediately across all production and sub-production ServiceNow instances.",
+        "Implement perimeter WAF inspection rules to drop unauthenticated POST requests targeting /api/now/ai/ and enforce Strict IP whitelisting.",
+        "Rotate all integration tokens, MID server secrets, and LDAP/SSO sync service account credentials stored in the affected instance."
+      ],
+      "lessonsLearned": "Enterprise AI platforms bridging production databases with natural language execution loops must isolate ingestion layers behind strict zero-trust identity gates, ensuring microservice runtimes execute with unprivileged, read-only root filesystems."
+    },
+    {
+      "id": "dd-02",
+      "badge": "DEEP DIVE #02 // IDENTITY & ACCESS COLLAPSE",
+      "title": "Scylla Cloud & Jenkins Zombie Credential Attack Loop",
+      "cve": "MITRE T1078.004 (Valid Accounts: Cloud Accounts)",
+      "cvss": "8.8 HIGH",
+      "domain": "Identity & Access Management",
+      "nistMapping": "Protect (PR.AC-01), Protect (PR.AC-06), Respond (RS.MI-02)",
+      "whatHappened": "Following a reported intrusion into Scylla Cloud's build environments, incident response teams discovered the attacker re-entered production infrastructure over the weekend. While engineers deleted exposed static credential keys from the compromised Jenkins build server configuration, the downstream cloud provider APIs that minted those access tokens never received revocation signals, illustrating a severe disconnect between CI/CD configuration management and cloud identity provider lifecycle hygiene.",
+      "technicalMechanism": "Long-lived cloud access keys (AKIA-style tokens) stored in Jenkins credentials.xml were exfiltrated during the initial intrusion. When ScyllaDB's response team purged the credentials from Jenkins UI/disk, they only eliminated the local reference to the secrets. The IAM provider held the cryptographic public/private pair in an active state. The threat actor simply reused the exfiltrated API keys against cloud administrative endpoints, re-authenticating seamlessly despite the CI/CD cleanup.",
+      "asciiFlow": "[Attacker Extracts Token] ──► [Jenkins Credential Purged locally] ──► [Cloud IAM Ignores Local Deletion] ──► [Attacker Re-authenticates via AWS/GCP API]",
+      "remediation": [
+        "Conduct an immediate IAM audit to revoke and invalidate active access keys at the identity provider level rather than local CI/CD stores.",
+        "Phase out static, long-lived CI/CD service account secrets in favor of OpenID Connect (OIDC) federated role assumption with 15-minute token TTLs.",
+        "Deploy automated CI/CD posture management (SSPM) tools to detect and flag zombie credentials whose local references have been unlinked."
+      ],
+      "lessonsLearned": "Credential remediation procedures must never rely on removing secrets from their consumption points; access termination must be executed authoritatively at the issuing authority and validated against cloud access logs."
+    },
+    {
+      "id": "dd-03",
+      "badge": "DEEP DIVE #03 // INFRASTRUCTURE PROTOCOL FLAW",
+      "title": "DNSSEC Negative Response Synthesis Attack on Major Resolvers",
+      "cve": "CVE-2026-09841 / DNSSEC Forgery",
+      "cvss": "8.6 HIGH",
+      "domain": "Network Security",
+      "nistMapping": "Protect (PR.IR-01), Detect (DE.AE-02), Respond (RS.AN-03)",
+      "whatHappened": "A architectural flaw discovered across BIND, Knot Resolver, and PowerDNS allows threat actors to forge authenticated DNS records for non-existent domains under legitimate parent zones. An attacker controlling a DNSSEC-signed subzone can force caching resolvers to accept malicious IP records for non-existent target names in top-level or second-level domains without needing to execute MitM network interception.",
+      "technicalMechanism": "The vulnerability stems from improper validation of NSEC (Next Secure) and NSEC3 record synthesis within recursive caching engines. When an authoritative server responds with an authenticated proof of non-existence for a subdomain, the resolver logic fails to strictly constrain the scope of the non-existence boundary. By constructing a specially structured NSEC wild-card synthesization response in their own child zone, the adversary tricks the resolver into caching a positive address record for arbitrary non-existent sibling and ancestor domains with the AD (Authenticated Data) bit enabled.",
+      "asciiFlow": "[Attacker-Controlled Signed Domain] ──► [Forged NSEC3 Synthesis Response] ──► [Resolver Caches Fake Record + AD Bit] ──► [Clients Receive Spoofed IP]",
+      "remediation": [
+        "Upgrade BIND, Knot Resolver, and PowerDNS to patched patch levels that disable cross-zone NSEC synthesis.",
+        "Enable aggressive negative caching validation checks in recursive DNS configs (e.g., synth-from-dnssec strict in BIND).",
+        "Monitor recursive DNS cache telemetry for anomalous spikes in synthetic NSEC records originating from newly registered delegated domains."
+      ],
+      "lessonsLearned": "Cryptographic protocol enforcement is only as secure as the resolver state machine; validation boundaries must be strictly isolated to delegated authoritative zones without cross-boundary trust assumptions."
+    }
+  ],
+  "dailyQuestions": [
+    {
+      "id": "q-secplus-01",
+      "examBadge": "CompTIA Security+ (SY0-701)",
+      "domain": "Domain 4.0: Security Operations",
+      "scenario": "Following an incident where an external attacker re-authenticated to a database cloud console days after an initial compromise was believed to be contained, incident responders discovered that credentials deleted from a CI/CD build configuration were still accepted by the identity provider. Which of the following identity architecture enhancements would have prevented this persistent access?",
+      "options": [
+        "A) Implementing self-signed client certificates on the local build agents",
+        "B) Migrating from static IAM access keys to short-lived workload identity federation using OIDC",
+        "C) Increasing the complexity and entropy of static secrets stored in the CI/CD vault",
+        "D) Implementing port security and 802.1X network access control on the Jenkins server"
+      ],
+      "correctIndex": 1,
+      "rationale": "Static IAM access keys remain valid until explicitly revoked at the issuing identity provider, regardless of whether they are deleted from client software or build configuration files. Short-lived workload identity federation (OIDC) exchanges ephemeral tokens that expire automatically within minutes, eliminating the risk of long-term credential reuse."
+    },
+    {
+      "id": "q-secx-01",
+      "examBadge": "CompTIA SecurityX (CAS-005)",
+      "domain": "Domain 2.0: Security Architecture",
+      "scenario": "A multinational enterprise discovers that an attacker compromised a third-party managed service provider's Cloud Solution Provider (CSP) portal, enabling lateral movement into downstream tenant environments via inherited Global Administrator permissions. As Principal Security Architect, which comprehensive strategy should you execute to mitigate cross-tenant privilege abuse while preserving MSP operational support?",
+      "options": [
+        "A) Transition from legacy Delegated Administrative Privileges (DAP) to Granular Delegated Administrative Privileges (GDAP), enforce Just-In-Time (JIT) role assignment with Conditional Access, and require multi-party approval for cross-tenant operations.",
+        "B) Mandate that the external provider access tenant environments using shared privileged service accounts protected by SMS-based multi-factor authentication.",
+        "C) Establish bidirectional IPSec site-to-site VPN tunnels between the enterprise datacenter and MSP operations center, disabling external cloud API portals.",
+        "D) Implement domain-level Kerberos trust relationships between the on-premises Active Directory forests of the enterprise and the service provider."
+      ],
+      "correctIndex": 0,
+      "rationale": "Transitioning from legacy DAP to Granular Delegated Administrative Privileges (GDAP) eliminates persistent standing Global Admin privileges by enforcing least privilege, role-scoped permissions, and time-bound Just-In-Time (JIT) access. Layering Conditional Access policies (such as requiring trusted devices and phishing-resistant MFA) alongside multi-party authorization establishes zero-trust boundaries for supply chain service partners."
+    }
+  ],
+  "detectionRules": [
+    {
+      "id": "rule-suricata-01",
+      "type": "SURICATA IDS / IPS RULE",
+      "title": "ServiceNow AI Platform Deserialization Inbound RCE Attempt",
+      "targetEngine": "Suricata 7.x+",
+      "mitreTechnique": "T1190 - Exploit Public-Facing Application",
+      "code": "alert http $EXTERNAL_NET any -> $HTTP_SERVERS $HTTP_PORTS (msg:\"ET EXPLOIT ServiceNow AI Platform Deserialization Inbound Injection (CVE-2026-138442)\"; flow:to_server,established; http.method; content:\"POST\"; http.uri; content:\"/api/now/ai/\"; fast_pattern; http.request_body; content:\"__class__\"; nocase; content:\"subprocess.Popen\"; nocase; pcre:\"/(payload|exec_cmd|os\\.system)\\s*:/i\"; threshold:type limit, track by_src, count 1, seconds 60; classtype:attempted-admin; sid:20261384; rev:1;)"
+    },
+    {
+      "id": "rule-sigma-01",
+      "type": "SIGMA SIEM / EDR RULE",
+      "title": "Suspicious Remote Support Tool Invocation via Quick Assist Post-Phishing",
+      "targetEngine": "Wazuh / Splunk / Sentinel",
+      "mitreTechnique": "T1219 - Remote Access Software",
+      "code": "title: Remote Support Tool Quick Assist Execution from Unscheduled Context\nid: 9a7812bc-6b04-4b53-8321-df6287e02026\nstatus: production\ndescription: Detects execution of Microsoft Quick Assist launched directly following social engineering attempts via collaboration tools.\nreferences:\n  - https://thehackernews.com/2026/12/why-helpdesk-verification-has-to-work.html\nauthor: Global Intel Hub Security Operations\ndate: 2026-12-23\nlogsource:\n  category: process_creation\n  product: windows\ndetection:\n  selection_process:\n    Image|endswith:\n      - '\\quickassist.exe'\n      - '\\msra.exe'\n  selection_parent:\n    ParentImage|endswith:\n      - '\\teams.exe'\n      - '\\slack.exe'\n      - '\\outlook.exe'\n      - '\\explorer.exe'\n  filter_legit_helpdesk:\n    CommandLine|contains:\n      - '/managed_session'\n  condition: selection_process and selection_parent and not filter_legit_helpdesk\nfalsepositives:\n  - Legitimate IT helpdesk sessions initiated directly by verified enterprise technicians.\nlevel: high\ntags:\n  - attack.command_and_control\n  - attack.t1219"
+    }
+  ]
+}

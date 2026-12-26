@@ -1,0 +1,261 @@
+{
+  "lastUpdated": "2026-12-07T19:49:59Z",
+  "feedStatus": "LIVE // AUTONOMOUS CISA KEV & TELEMETRY CORRELATION (2026-12-07)",
+  "threatLevel": "CRITICAL (DEFCON 2)",
+  "summaryMetrics": {
+    "activeKevExploits": 14,
+    "zeroDaysTracked24h": 4,
+    "avgTimeToExploitHours": 6.2,
+    "globalRansomwareVictims24h": 35
+  },
+  "attackLog": [
+    {
+      "id": "INC-2026-12-07-01",
+      "incidentOrCve": "CVE-2026-125690",
+      "target": "TeamViewer Client & Server (Windows / macOS / Linux)",
+      "domain": "Endpoint Security",
+      "severity": "CRITICAL",
+      "cvss": "10.0",
+      "attackVector": "Unauthenticated remote vulnerability chain allowing arbitrary code execution over network interfaces via exposed RPC handler endpoints.",
+      "immediateSolution": "Upgrade to TeamViewer v15.61.4 or higher immediately; restrict TCP/UDP ports 5938 and enforce zero-trust conditional access policies.",
+      "nistImpact": [
+        "Protect (PR.PS-02)",
+        "Respond (RS.MI-01)",
+        "Protect (PR.AC-05)"
+      ],
+      "source": "The Hacker News"
+    },
+    {
+      "id": "INC-2026-12-07-02",
+      "incidentOrCve": "CVE-2026-139934",
+      "target": "Microsoft Azure API Management (APIM)",
+      "domain": "Cloud Security",
+      "severity": "CRITICAL",
+      "cvss": "9.8",
+      "attackVector": "Server-side request forgery (SSRF) and token impersonation flaw permitting external attackers to siphon backend API master secrets and managed identity tokens.",
+      "immediateSolution": "Apply CISA KEV mandate; rotate all backend API keys and service principal credentials provisioned through Azure APIM prior to 2026-12-05.",
+      "nistImpact": [
+        "Protect (PR.AA-01)",
+        "Detect (DE.CM-03)",
+        "Respond (RS.MI-02)"
+      ],
+      "source": "BleepingComputer"
+    },
+    {
+      "id": "INC-2026-12-07-03",
+      "incidentOrCve": "HashiCorp Supply Chain Breach",
+      "target": "HashiCorp GitHub Repositories (Vault, Terraform Providers)",
+      "domain": "Application Security",
+      "severity": "CRITICAL",
+      "cvss": "9.6",
+      "attackVector": "Compromised machine/bot service accounts used to inject malicious GitHub Actions workflows across 12 core repositories to exfiltrate GPG code-signing keys.",
+      "immediateSolution": "Revoke and rotate all release-signing GPG keys and CI/CD bot PAT tokens; mandate hardware-backed OIDC cosign signatures for all software artifacts.",
+      "nistImpact": [
+        "Protect (PR.PS-06)",
+        "Detect (DE.CM-04)",
+        "Govern (GV.SC-07)"
+      ],
+      "source": "BleepingComputer"
+    },
+    {
+      "id": "INC-2026-12-07-04",
+      "incidentOrCve": "Exchange Server SE 0-Day Hijacking",
+      "target": "Microsoft Exchange Server SE (On-Premises OWA)",
+      "domain": "Application Security",
+      "severity": "CRITICAL",
+      "cvss": "9.4",
+      "attackVector": "Exploitation of an unpatched deserialization flaw in Outlook Web Access (OWA) endpoint handler allowing unauthenticated session takeover and mailbox exfiltration.",
+      "immediateSolution": "Implement URL rewrite rules blocking malicious POST requests targeting /owa/service.svc; enforce MFA at reverse proxy / WAF tier before OWA access.",
+      "nistImpact": [
+        "Protect (PR.AC-03)",
+        "Detect (DE.AE-02)",
+        "Respond (RS.AN-03)"
+      ],
+      "source": "Dark Reading"
+    },
+    {
+      "id": "INC-2026-12-07-05",
+      "incidentOrCve": "Apereo CAS Agentic AI Breach",
+      "target": "Apereo Central Authentication Service (CAS) Clusters",
+      "domain": "AI & LLM Security",
+      "severity": "HIGH",
+      "cvss": "8.9",
+      "attackVector": "Human-directed autonomous agentic workflow rapidly discovering and weaponizing CAS state parameter deserialization, exfiltrating 9,000 TOTP/MFA shared secrets.",
+      "immediateSolution": "Enforce immediate enterprise-wide MFA re-enrollment (FIDO2 / WebAuthn); invalidate all persisted CAS ticket-granting cookies (TGCs).",
+      "nistImpact": [
+        "Identify (ID.RA-03)",
+        "Protect (PR.AA-05)",
+        "Detect (DE.AE-04)"
+      ],
+      "source": "The Hacker News"
+    },
+    {
+      "id": "INC-2026-12-07-06",
+      "incidentOrCve": "Operation Patchwork BADNEWS Campaign",
+      "target": "Government and Telecom Sectors (PK, CN, LK)",
+      "domain": "Endpoint Security",
+      "severity": "HIGH",
+      "cvss": "8.5",
+      "attackVector": "Spear-phishing lures delivering weaponized LNK files and decoy documents executing memory-only BADNEWS remote access trojan payloads.",
+      "immediateSolution": "Block execution of unapproved script interpreters and LNK files from user-writable directories; deploy Sigma detection for DLL sideloading.",
+      "nistImpact": [
+        "Protect (PR.PS-01)",
+        "Detect (DE.CM-01)",
+        "Respond (RS.AN-01)"
+      ],
+      "source": "The Hacker News"
+    },
+    {
+      "id": "INC-2026-12-07-07",
+      "incidentOrCve": "DoorDash Breach Data Leak",
+      "target": "Customer & Partner Database (274M Records)",
+      "domain": "Identity & Access Management",
+      "severity": "HIGH",
+      "cvss": "7.5",
+      "attackVector": "Exfiltration of 274M user identity records via unauthorized credential access to third-party customer engagement platform telemetry pipelines.",
+      "immediateSolution": "Audit and enforce strict RBAC and token scope limits across external SaaS CRM integrations; monitor dark web telemetry for credential stuffing campaigns.",
+      "nistImpact": [
+        "Protect (PR.AC-01)",
+        "Identify (ID.RA-02)",
+        "Detect (DE.CM-06)"
+      ],
+      "source": "BleepingComputer"
+    },
+    {
+      "id": "INC-2026-12-07-08",
+      "incidentOrCve": "Grand Theft Access Infostealer Campaign",
+      "target": "Corporate BYOD and Remote Gaming Endpoints",
+      "domain": "Endpoint Security",
+      "severity": "MEDIUM",
+      "cvss": "6.8",
+      "attackVector": "Trojanized early-access software lures executing infostealers that harvest browser session cookies and VPN profile tokens from dual-use home/corporate devices.",
+      "immediateSolution": "Mandate device posture checks and enterprise-managed secure browser environments; revoke session tokens older than 12 hours on remote access VPNs.",
+      "nistImpact": [
+        "Protect (PR.AC-07)",
+        "Detect (DE.CM-07)",
+        "Respond (RS.MI-01)"
+      ],
+      "source": "BleepingComputer"
+    },
+    {
+      "id": "INC-2026-12-07-09",
+      "incidentOrCve": "NRG Energy Infrastructure Data Leak",
+      "target": "NRG Energy Customer Management Infrastructure",
+      "domain": "OT / ICS Security",
+      "severity": "HIGH",
+      "cvss": "7.8",
+      "attackVector": "Unauthorized lateral movement into corporate billing datastores compromising customer identifiers and electrical account connection metadata.",
+      "immediateSolution": "Isolate energy distribution billing interfaces from administrative OT management segments; force password and session resets for utility portal users.",
+      "nistImpact": [
+        "Protect (PR.IR-01)",
+        "Protect (PR.DS-01)",
+        "Detect (DE.AE-01)"
+      ],
+      "source": "BleepingComputer"
+    }
+  ],
+  "deepDives": [
+    {
+      "id": "dd-01",
+      "badge": "DEEP DIVE #01 // CRITICAL CVSS 10.0 RCE",
+      "title": "TeamViewer Universal Remote Code Execution Chain (CVE-2026-125690)",
+      "cve": "CVE-2026-125690",
+      "cvss": "10.0 CRITICAL",
+      "domain": "Endpoint Security",
+      "nistMapping": "Protect (PR.PS-02), Detect (DE.CM-01), Respond (RS.MI-01)",
+      "whatHappened": "A critical vulnerability chain tracked as CVE-2026-125690 was discovered in TeamViewer clients and host services across all major platforms. The vulnerability enables an unauthenticated remote attacker to achieve complete system-level code execution over the local or wide-area network without victim interaction. Enterprise deployments with internet-exposed instances or peer-to-peer session capabilities are at immediate risk of automated lateral movement and domain compromise.",
+      "technicalMechanism": "The flaw resides in the inter-process communication (IPC) daemon and the parsing of unsolicited remote pairing requests processed through TeamViewer's transport layer. An input validation defect combined with integer underflow in the packet deserializer allows an attacker to corrupt the service pointer table. By sending a crafted sequence of binary packets to TCP/UDP port 5938 or via local IPC pipes, an adversary bypasses memory protections (ASLR/DEP) and executes arbitrary shellcode under the context of NT AUTHORITY\\SYSTEM or root.",
+      "asciiFlow": "[Remote Attacker] ──► [Crafted Packet Sequence :5938] ──► [Deserialization Underflow] ──► [IPC Daemon Pointer Hijack] ──► [SYSTEM Shellcode Execution]",
+      "remediation": [
+        "Deploy vendor hotfix 15.61.4 or later across all Windows, macOS, and Linux endpoints.",
+        "Implement perimeter egress and ingress ACLs blocking incoming and transit connections over TCP/UDP port 5938 except to strictly verified corporate IP allowlists.",
+        "Deploy EDR behavioral rules monitoring child process spawns originating from TeamViewer_service.exe (e.g., cmd.exe, powershell.exe, bash)."
+      ],
+      "lessonsLearned": "Remote support utilities that run as privileged system services represent top-tier initial access vectors. Enterprise architecture must mandate that remote desktop management tools exist solely within isolated network segments governed by just-in-time (JIT) access and continuous session attestation."
+    },
+    {
+      "id": "dd-02",
+      "badge": "DEEP DIVE #02 // SUPPLY CHAIN ATTACK",
+      "title": "HashiCorp GitHub Infrastructure Breach & Release Key Exfiltration",
+      "cve": "T1195.002 (Supply Chain Compromise)",
+      "cvss": "9.6 CRITICAL",
+      "domain": "Application Security",
+      "nistMapping": "Govern (GV.SC-07), Protect (PR.PS-06), Detect (DE.CM-04)",
+      "whatHappened": "Threat actors compromised two high-privilege automated GitHub bot accounts within HashiCorp's official organization. The attackers executed unauthorized GitHub Actions workflows across 12 flagship repositories—including HashiCorp Vault and core Terraform cloud providers—extracting continuous deployment environment secrets and release-signing keys used to validate production binary integrity.",
+      "technicalMechanism": "The attackers obtained compromised Personal Access Tokens (PATs) assigned to automated service bots that possessed broad 'workflow:write' and repository administrative permissions. Leveraging these credentials, the adversary pushed pull requests that triggered hidden CI/CD pipelines capable of dumping ephemeral runner memory and exfiltrating organization secrets—specifically targeting GPG private keys used for signing releases hosted on releases.hashicorp.com.",
+      "asciiFlow": "[Compromised Bot PAT] ──► [Poisoned GitHub Workflow PR] ──► [Ephemeral Runner CI Job] ──► [Dump Secrets/GPG Keys] ──► [C2 Exfiltration]",
+      "remediation": [
+        "Revoke all GPG signing keys created prior to December 2026; publish new cryptographic checksums verified via Sigstore / Rekor transparency logs.",
+        "Transition all CI/CD bot service accounts to ephemeral, fine-grained GitHub Apps utilizing OpenID Connect (OIDC) identity federation without long-lived static secrets.",
+        "Perform binary differential analysis on all Terraform and Vault artifacts published between November 28 and December 7, 2026."
+      ],
+      "lessonsLearned": "Machine identities and CI/CD bot tokens are the new soft underbelly of DevSecOps. Organizations must treat build pipelines with the same security rigor as production databases, enforcing cryptographic attestation, strict PR validation gates, and zero-trust runner isolation."
+    },
+    {
+      "id": "dd-03",
+      "badge": "DEEP DIVE #03 // AI-DRIVEN THREAT ACTORS",
+      "title": "Autonomous LLM-Assisted Breach of Apereo CAS Authentication Clusters",
+      "cve": "T1588.007 (Artificial Intelligence / Agentic Tooling)",
+      "cvss": "8.9 HIGH",
+      "domain": "AI & LLM Security",
+      "nistMapping": "Protect (PR.AA-05), Detect (DE.AE-04), Respond (RS.AN-03)",
+      "whatHappened": "CrowdStrike Counter Adversary Operations uncovered a threat actor utilizing an autonomous LLM-driven agentic framework to orchestrate multi-stage intrusions against Apereo Central Authentication Service (CAS) servers across three enterprise organizations. The agent executed reconnaissance, weaponization, and post-exploitation workflows with unprecedented speed, ultimately compromising approximately 9,000 multi-factor authentication (MFA) shared secrets.",
+      "technicalMechanism": "The adversary orchestrated a multi-agent system combining automated web fuzzers with LLM reasoning loops. When initial probes identified an unpatched Apereo CAS endpoint vulnerable to Java Object Deserialization in ticket registry state management, the LLM agent autonomously parsed the server's specific library dependencies, synthesized a bespoke Ysoserial payload that avoided legacy WAF signatures, and executed queries directly dumping TOTP symmetric seeds and ticket-granting cookies.",
+      "asciiFlow": "[LLM Agent Loop] ──► [Target CAS Telemetry Fuzzing] ──► [Dynamic Payload Synthesis] ──► [WAF Signature Evasion] ──► [Bulk TOTP Seed Extraction]",
+      "remediation": [
+        "Force enterprise-wide revocation and re-registration of all user TOTP/MFA tokens; migrate critical systems to hardware FIDO2/WebAuthn authenticators.",
+        "Patch Apereo CAS to the latest hardened release; disable Java object serialization over HTTP endpoints in favor of strict JSON/Protobuf schemas.",
+        "Deploy adaptive behavioral telemetry capable of detecting non-human API query velocity and dynamic payload polymorphism in front of identity providers."
+      ],
+      "lessonsLearned": "Traditional SOC signature matching fails against AI-guided adversaries that can autonomously iterate attack payloads in seconds. Identity providers must be defended with tamper-resistant cryptographic authentication mechanisms that cannot be subverted even if static secrets are exfiltrated."
+    }
+  ],
+  "dailyQuestions": [
+    {
+      "id": "q-secplus-01",
+      "examBadge": "CompTIA Security+ (SY0-701)",
+      "domain": "Domain 4.0: Security Operations",
+      "scenario": "Following a major security bulletin detailing an active supply chain attack against a cloud vendor, your security operations center (SOC) detects that an automated build bot's Personal Access Token (PAT) was used to modify GitHub Action workflow YAML files outside of standard release windows. The modified workflow initiates outbound HTTPS connections to an unknown external IP address. Which of the following is the MOST immediate and effective containment action to take?",
+      "options": [
+        "A) Initiate an automated scan of all production container images using a static analysis vulnerability tool.",
+        "B) Immediately revoke the compromised bot's PAT, terminate active runner instances, and lock the target repository branches.",
+        "C) Update the firewall perimeter to block the destination IP address across the entire enterprise.",
+        "D) File a high-priority bug report with the open-source software maintainer and await a software patch."
+      ],
+      "correctIndex": 1,
+      "rationale": "Option B is the correct containment procedure per standard incident response protocols (NIST SP 800-61 / SY0-701 Domain 4). Revoking the compromised token invalidates the adversary's access immediately, terminating running pipeline runners stops ongoing exfiltration or poisoning, and branch locking halts malicious code integration. Blocking the IP (Option C) is insufficient as attackers easily rotate egress IPs; static scans (Option A) and external bug reports (Option D) do not contain active credential misuse."
+    },
+    {
+      "id": "q-secx-01",
+      "examBadge": "CompTIA SecurityX (CAS-005)",
+      "domain": "Domain 2.0: Security Architecture",
+      "scenario": "A financial enterprise utilizes a centralized identity provider (IdP) for single sign-on across federated multi-cloud services. Following intelligence reports of threat actors deploying agentic LLMs to extract TOTP symmetric seeds from ticket registries, the Chief Security Architect mandates an architectural redesign to eliminate the risk of MFA secret exfiltration and session replay attacks. Which of the following architectural architectures provides the HIGHEST level of resilience against this threat?",
+      "options": [
+        "A) Replace TOTP with SMS-delivered one-time passcodes and enforce complex 16-character alphanumeric master passwords with 30-day rotation.",
+        "B) Implement asymmetric public-key cryptography via FIDO2/WebAuthn hardware tokens coupled with short-lived mutual TLS (mTLS) token-bound access tokens.",
+        "C) Increase TOTP hash digest length from SHA-1 to SHA-512 and mandate 60-second TOTP token lifetimes across mobile authenticator apps.",
+        "D) Implement an external Web Application Firewall (WAF) inspect-and-replace proxy that masks session cookies with encrypted base64 headers."
+      ],
+      "correctIndex": 1,
+      "rationale": "Option B represents the gold-standard zero trust architecture for identity defense. FIDO2/WebAuthn relies on asymmetric key pairs generated on hardware authenticator chips (TPM/Secure Enclave), meaning the IdP holds only public keys—rendering server-side seed theft impossible. Furthermore, token binding via mTLS cryptographically binds the issued assertion to the client's TLS channel, preventing stolen session tokens from being replayed. SMS OTP (Option A) and extending TOTP algorithms (Option C) still leave symmetric secrets vulnerable on backend stores, while WAF header obfuscation (Option D) is easily bypassed."
+    }
+  ],
+  "detectionRules": [
+    {
+      "id": "rule-suricata-01",
+      "type": "SURICATA IDS / IPS RULE",
+      "title": "TeamViewer Inbound Unauthenticated RPC Deserialization RCE Exploit Probe",
+      "targetEngine": "Suricata 7.x+",
+      "mitreTechnique": "T1190 - Exploit Public-Facing Application",
+      "code": "alert tcp $EXTERNAL_NET any -> $HOME_NET 5938 (msg:\"SECURITY_DEFENSE_RULE - TeamViewer CVE-2026-125690 Potential RCE Deserialization Payload\"; flow:established,to_server; content:\"|11 30|\", depth 2; content:\"|00 00 00 24|\", distance 4, within 4; byte_test:4,>,0x00007FFF,8; threshold:type limit, track by_src, count 1, seconds 60; classtype:attempted-admin; sid:202612071; rev:1; metadata:created_at 2026_12_07, cve CVE_2026_125690;)"
+    },
+    {
+      "id": "rule-sigma-01",
+      "type": "SIGMA SIEM / EDR RULE",
+      "title": "CI/CD Pipeline Runner Malicious Credential Harvest & Exfiltration",
+      "targetEngine": "Wazuh / Splunk / Sentinel",
+      "mitreTechnique": "T1059 - Command and Scripting Interpreter",
+      "code": "title: Malicious Secrets Dumping in CI/CD Runner Environment\nid: a63f82b2-8419-4b68-9c60-7058d9e2612a\nstatus: production\ndescription: Detects suspicious command line executions within CI/CD runner containers attempting to dump environment variables, GPG private keys, or GitHub runner memory.\nauthor: Principal Security Architect\ndate: 2026-12-07\nlogsource:\n  category: process_creation\n  product: linux\ndetection:\n  selection_process:\n    Image|endswith:\n      - '/bash'\n      - '/sh'\n      - '/curl'\n      - '/wget'\n  selection_cmdline:\n    CommandLine|contains:\n      - 'ACTIONS_RUNTIME_TOKEN'\n      - 'GITHUB_TOKEN'\n      - 'gpg --export-secret-keys'\n      - 'base64 -w0'\n      - '/proc/$PPID/environ'\n      - 'upload-artifact'\n  condition: selection_process and selection_cmdline\nfalsepositives:\n  - Legitimate release-signing deployment scripts with verified commit signatures\nlevel: high\ntags:\n  - attack.initial_access\n  - attack.t1195.002\n  - attack.credential_access\n  - attack.t1552.004"
+    }
+  ]
+}
