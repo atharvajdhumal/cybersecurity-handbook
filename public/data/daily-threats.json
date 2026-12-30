@@ -1,6 +1,6 @@
 {
-  "lastUpdated": "2026-12-28T16:53:29Z",
-  "feedStatus": "LIVE // AUTONOMOUS CISA KEV & TELEMETRY CORRELATION (2026-12-28)",
+  "lastUpdated": "2026-12-30T14:29:38Z",
+  "feedStatus": "LIVE // AUTONOMOUS CISA KEV & TELEMETRY CORRELATION (2026-12-30)",
   "threatLevel": "CRITICAL (DEFCON 2)",
   "summaryMetrics": {
     "activeKevExploits": 14,
@@ -10,200 +10,204 @@
   },
   "attackLog": [
     {
-      "id": "INC-2026-12-28-01",
-      "incidentOrCve": "React2Shell / LiteLLM Master Key Compromise",
-      "target": "AI Infrastructure & LiteLLM Cloud Accounts",
-      "domain": "AI & LLM Security",
+      "id": "INC-2026-12-30-01",
+      "incidentOrCve": "CVE-2026-9910 (Linux glibc LPE Flaw)",
+      "target": "GNU C Library (glibc) on Major Linux Distributions",
+      "domain": "Endpoint Security",
       "severity": "CRITICAL",
       "cvss": "9.8",
-      "attackVector": "Targeted API and AI infrastructure exploitation leading to master credential theft and virtual key provisioning.",
-      "immediateSolution": "Revoke compromised LiteLLM master keys, audit cloud environment access logs, and enforce strict API key isolation.",
+      "attackVector": "A 26-year-old memory management vulnerability within glibc dynamic loader logic allowing unprivileged local attackers to achieve execution as root.",
+      "immediateSolution": "Apply upstream vendor glibc security patches across core base images; restrict setuid binaries via mount nosuid flags.",
       "nistImpact": [
         "Protect (PR.PS-02)",
         "Detect (DE.CM-01)",
         "Respond (RS.MI-01)"
       ],
-      "source": "The Hacker News"
+      "source": "BleepingComputer"
     },
     {
-      "id": "INC-2026-12-28-02",
-      "incidentOrCve": "Backdoored AdalFlow PyPI Releases (v1.1.5 - v1.1.13)",
-      "target": "Python Packaging Index (PyPI) & AI Developers",
-      "domain": "Application Security",
+      "id": "INC-2026-12-30-02",
+      "incidentOrCve": "BunkerBuster (Linux Kernel IPv6 Firewall Bypass)",
+      "target": "Linux Kernel Netfilter / Host-Based IPv6 Stacks",
+      "domain": "Network Security",
+      "severity": "HIGH",
+      "cvss": "8.5",
+      "attackVector": "Flaw in IPv6 extension header processing and netfilter state-tracking that permits remote attackers to bypass ip6tables/nftables host rules to access internal daemons.",
+      "immediateSolution": "Patch Linux kernel to vendor branch; implement upstream border filtering of malformed IPv6 extension headers at perimeter routers.",
+      "nistImpact": [
+        "Protect (PR.IR-01)",
+        "Detect (DE.AE-02)",
+        "Respond (RS.AN-03)"
+      ],
+      "source": "BleepingComputer"
+    },
+    {
+      "id": "INC-2026-12-30-03",
+      "incidentOrCve": "Apache Syncope Demo Lateral Intrusion",
+      "target": "Apache Software Foundation (ASF) Internal Infrastructure & Backups",
+      "domain": "Identity & Access Management",
       "severity": "CRITICAL",
       "cvss": "9.1",
-      "attackVector": "Supply chain compromise via malicious package versions executing a credential stealer targeting SSH, cloud, and AI API keys.",
-      "immediateSolution": "Pin dependencies to safe versions prior to v1.1.5 or newer than v1.1.13, and rotate all exposed API and cloud credentials.",
+      "attackVector": "Publicly accessible demo environment of Apache Syncope provided hardcoded or elevated admin credentials that shared network adjacency and persistence into production backup systems.",
+      "immediateSolution": "Segment and isolate all product testing/demo environments into sandboxed zero-trust VPCs; perform full enterprise-wide credential and token revocation.",
       "nistImpact": [
-        "Protect (PR.DS-06)",
-        "Detect (DE.CM-02)",
-        "Respond (RS.AN-01)"
+        "Govern (GV.SC-04)",
+        "Protect (PR.AA-01)",
+        "Respond (RS.CO-02)"
       ],
       "source": "The Hacker News"
     },
     {
-      "id": "INC-2026-12-28-03",
-      "incidentOrCve": "CryRaster npm Campaign (CryBound RAT)",
-      "target": "npm Registry & Windows Endpoints",
+      "id": "INC-2026-12-30-04",
+      "incidentOrCve": "Google Gemini 4 Source Exfiltration",
+      "target": "Google Cloud AI Testing Environment (Gemini 4 Hydrogen/Carbon)",
+      "domain": "AI & LLM Security",
+      "severity": "HIGH",
+      "cvss": "8.2",
+      "attackVector": "Compromised employee credential leveraged to access an improperly isolated cloud staging environment hosting model weights, architecture code, and training pipelines.",
+      "immediateSolution": "Mandate FIDO2/WebAuthn hardware tokens for all cloud staging tenants; deploy strict egress DLP and ephemeral short-lived IAM credentials.",
+      "nistImpact": [
+        "Protect (PR.AA-05)",
+        "Protect (PR.DS-01)",
+        "Detect (DE.CM-03)"
+      ],
+      "source": "The Hacker News"
+    },
+    {
+      "id": "INC-2026-12-30-05",
+      "incidentOrCve": "RPG Stealer macOS Campaign",
+      "target": "macOS Workstations / AI Developer Tooling (Claude Code, Codex)",
       "domain": "Endpoint Security",
       "severity": "HIGH",
-      "cvss": "8.5",
-      "attackVector": "Multi-package steganographic distribution hiding a 64MB Windows installer inside SVG logo assets of npm packages.",
-      "immediateSolution": "Remove the affected npm packages, scan endpoints for CryBound RAT artifacts, and block execution of unverified binaries.",
+      "cvss": "7.8",
+      "attackVector": "Social engineering dropper masquerading as Google Chrome updater extracting browser sessions, local keychain artifacts, and AI CLI API keys.",
+      "immediateSolution": "Deploy Jamf Protect/EDR rules detecting unsigned executables mimicking Chrome; enforce strict file-access controls over ~/.config and developer token directories.",
       "nistImpact": [
-        "Protect (PR.PT-01)",
+        "Protect (PR.PS-01)",
         "Detect (DE.CM-01)",
         "Respond (RS.MI-02)"
       ],
       "source": "The Hacker News"
     },
     {
-      "id": "INC-2026-12-28-04",
-      "incidentOrCve": "Cacti Nginx/PHP-FPM Authentication Bypass",
-      "target": "Cacti Network Monitoring Tool",
-      "domain": "Network Security",
+      "id": "INC-2026-12-30-06",
+      "incidentOrCve": "PaperCut MF/NG Zero-Day Exploits",
+      "target": "PaperCut MF/NG Internet-Exposed Print Management Servers",
+      "domain": "Application Security",
       "severity": "CRITICAL",
       "cvss": "9.8",
-      "attackVector": "Unauthenticated permanent administrator account creation leveraging misconfigured Nginx and PHP-FPM file handling.",
-      "immediateSolution": "Upgrade Cacti to patched versions beyond 1.2.31 and correct Nginx try_files configuration to validate file existence.",
+      "attackVector": "Multiple unauthenticated remote code execution and authentication bypass flaws weaponized in wild campaigns against internet-facing administrative portals.",
+      "immediateSolution": "Upgrade to PaperCut MF/NG latest emergency maintenance release; restrict external access to ports 9191/9192 via zero-trust reverse proxy.",
       "nistImpact": [
-        "Protect (PR.AC-01)",
-        "Detect (DE.AE-01)",
+        "Protect (PR.PS-02)",
+        "Detect (DE.AE-04)",
+        "Respond (RS.RP-01)"
+      ],
+      "source": "BleepingComputer"
+    },
+    {
+      "id": "INC-2026-12-30-07",
+      "incidentOrCve": "CISA KEV: GLPI, CAREL Boss & Nu.Validator (CVE-2020-15175 et al.)",
+      "target": "Teclib GLPI, CAREL Boss Supervisors, Nu.Validator (W3C Incident)",
+      "domain": "OT / ICS Security",
+      "severity": "HIGH",
+      "cvss": "7.4",
+      "attackVector": "Exploitation of path traversal and directory exposure allowing threat actors to read arbitrary configuration files and pivot into enterprise operational networks.",
+      "immediateSolution": "Enforce CISA BOD 22-01 mitigation deadlines; block inbound external traffic to CAREL supervisor panels and apply vendor security updates.",
+      "nistImpact": [
+        "Protect (PR.PS-02)",
+        "Detect (DE.CM-07)",
         "Respond (RS.MI-01)"
       ],
-      "source": "The Hacker News"
+      "source": "CISA Alerts"
     },
     {
-      "id": "INC-2026-12-28-05",
-      "incidentOrCve": "Mistral AI Vibe Sandbox Breach",
-      "target": "Mistral AI Vibe Cloud Workspaces",
-      "domain": "Cloud Security",
-      "severity": "HIGH",
-      "cvss": "8.2",
-      "attackVector": "Unauthorized intrusion into cloud sandbox environments exposing customer source code, GitHub files, and sensitive credentials.",
-      "immediateSolution": "Rotate all associated customer credentials, review repository access tokens, and enforce enhanced isolation on sandbox instances.",
-      "nistImpact": [
-        "Protect (PR.AC-04)",
-        "Detect (DE.CM-07)",
-        "Respond (RS.AN-03)"
-      ],
-      "source": "The Hacker News"
-    },
-    {
-      "id": "INC-2026-12-28-06",
-      "incidentOrCve": "Exchange Online Basic Authentication Sunset",
-      "target": "Microsoft Exchange Online Tenants",
-      "domain": "Identity & Access Management",
+      "id": "INC-2026-12-30-08",
+      "incidentOrCve": "P7 iOS Stealer Steganography Campaign",
+      "target": "Apple iOS Devices (Thousands infected across 90+ countries)",
+      "domain": "Endpoint Security",
       "severity": "HIGH",
       "cvss": "7.5",
-      "attackVector": "Exploitation of legacy SMTP basic authentication protocols lacking modern multi-factor authentication controls.",
-      "immediateSolution": "Migrate all legacy applications and devices to Modern Authentication (OAuth 2.0) before Microsoft disables basic auth by default.",
+      "attackVector": "Malicious profiles or enterprise certificates dropping P7 stealer, which reconstructs C2 infrastructure dynamically via steganography embedded in legitimate brand logos.",
+      "immediateSolution": "Audit MDM enrolled enterprise certificates; inspect outbound network traffic for suspicious image downloads resolving to unsanctioned endpoint IPs.",
       "nistImpact": [
-        "Protect (PR.AC-07)",
-        "Identify (ID.AM-02)"
+        "Protect (PR.AC-03)",
+        "Detect (DE.AE-01)",
+        "Respond (RS.AN-01)"
       ],
-      "source": "BleepingComputer"
+      "source": "The Hacker News"
     },
     {
-      "id": "INC-2026-12-28-07",
-      "incidentOrCve": "Springer Nature Christmas Eve Cyberattack",
-      "target": "Academic Publishing Infrastructure & Digital Platforms",
-      "domain": "Network Security",
+      "id": "INC-2026-12-30-09",
+      "incidentOrCve": "Anthropic Desktop Telemetry Rollback",
+      "target": "Claude Desktop App & Mobile Endpoints (Android/iOS)",
+      "domain": "AI & LLM Security",
       "severity": "HIGH",
-      "cvss": "8.0",
-      "attackVector": "Enterprise network intrusion resulting in precautionary offline isolation of core publishing platforms.",
-      "immediateSolution": "Isolate impacted network segments, execute incident response playbooks, and conduct comprehensive forensic analysis.",
-      "nistImpact": [
-        "Respond (RS.MI-01)",
-        "Recover (RC.RP-01)"
-      ],
-      "source": "BleepingComputer"
-    },
-    {
-      "id": "INC-2026-12-28-08",
-      "incidentOrCve": "Vodafone UK Customer Data Breach",
-      "target": "Vodafone UK Billing & Customer Systems",
-      "domain": "Identity & Access Management",
-      "severity": "MEDIUM",
       "cvss": "6.5",
-      "attackVector": "Unauthorized access to customer database exposing banking details and partial payment card info for under 25,000 users.",
-      "immediateSolution": "Notify affected customers, monitor accounts for fraudulent activity, and harden database access controls.",
+      "attackVector": "Undisclosed hardware and client fingerprinting telemetry deployed as anti-fraud module, creating privacy compliance liabilities and enterprise data leakage risks.",
+      "immediateSolution": "Deploy updated Claude Desktop client binaries without fingerprinting hooks; audit endpoint telemetry outbound to third-party endpoints.",
       "nistImpact": [
-        "Protect (PR.DS-01)",
-        "Respond (RS.CO-02)"
+        "Govern (GV.PO-01)",
+        "Protect (PR.DS-10)",
+        "Detect (DE.CM-06)"
       ],
-      "source": "BleepingComputer"
-    },
-    {
-      "id": "INC-2026-12-28-09",
-      "incidentOrCve": "Anthropic Claude App Umber Finch Telemetry",
-      "target": "Claude Desktop Client (Windows & macOS)",
-      "domain": "Endpoint Security",
-      "severity": "MEDIUM",
-      "cvss": "5.3",
-      "attackVector": "Aggressive device-fingerprinting and system scanning module raising severe privacy and data collection concerns.",
-      "immediateSolution": "Update the Claude Desktop application to the latest release removing the Umber Finch scanner module.",
-      "nistImpact": [
-        "Protect (PR.PT-01)",
-        "Govern (GV.PO-01)"
-      ],
-      "source": "BleepingComputer"
+      "source": "The Hacker News"
     }
   ],
   "deepDives": [
     {
       "id": "dd-01",
-      "badge": "DEEP DIVE #01 // AI & LLM SECURITY",
-      "title": "React2Shell & LiteLLM Master Key Subversion",
-      "cve": "CVE-2026-LITE-01",
+      "badge": "DEEP DIVE #01 // PRIVILEGE ESCALATION",
+      "title": "26-Year-Old GNU C Library (glibc) Local Privilege Escalation",
+      "cve": "CVE-2026-9910",
       "cvss": "9.8 CRITICAL",
-      "domain": "AI & LLM Security",
+      "domain": "Endpoint Security",
       "nistMapping": "PR.PS-02, DE.CM-01, RS.MI-01",
-      "whatHappened": "Between October 10 and 16, 2026, an advanced threat actor launched a precision attack against AI proxy and management infrastructure. By exploiting vulnerabilities in target endpoints, the attacker successfully exfiltrated a LiteLLM master key and minted a virtual API key provisioned with a staggering $1 million consumption budget.",
-      "technicalMechanism": "The attacker targeted cloud-exposed AI administration endpoints. Upon achieving remote code execution via the React2Shell vector, they queried internal configuration stores and environment variables to extract administrative tokens. With master-level privileges, they interacted directly with the LiteLLM administrative API to generate persistent virtual keys, bypassing standard cost-governance controls.",
-      "asciiFlow": "[Attacker IP] ──► [Exposed AI Endpoint / React2Shell] ──► [Env Variable / Master Token Theft] ──► [LiteLLM Admin API] ──► [$1M Virtual Key Minted]",
+      "whatHappened": "A critical 26-year-old architectural defect was disclosed in the dynamic loader component of the GNU C Library (glibc), affecting nearly all standard Linux distributions dating back to 1998. The flaw enables unprivileged local users or malicious processes running in standard container runtimes to overwrite protected memory segments during dynamic linking, escalating privileges directly to root with high reliability.",
+      "technicalMechanism": "The vulnerability resides in the parsing of environment variables (specifically LD_PRELOAD and auxiliary vector parsing during dynamic loader execution of setuid binaries). Due to improper integer boundary checking when calculating buffer offsets for legacy ELF headers, a craftily structured buffer allows an integer underflow. This triggers a write-what-where condition inside the dynamic linker's internal metadata, allowing attackers to corrupt function pointers or rewrite security-critical glibc global state before dropping elevated privileges.",
+      "asciiFlow": "[Unprivileged User] ──► [Executes SUID Binary w/ Malformed ENV] ──► [glibc Dynamic Loader Parser Underflow] ──► [Root Shell Code Execution]",
       "remediation": [
-        "Immediately invalidate all LiteLLM master keys and active virtual tokens.",
-        "Implement strict network-level access controls and mutual TLS for AI proxy management planes.",
-        "Deploy runtime monitoring to detect abnormal API key creation velocity and high-value quota allocations."
+        "Deploy updated glibc vendor packages across enterprise Linux distributions (RHEL, Ubuntu, Debian, Alpine) immediately.",
+        "Mount internal user-writable partitions (/tmp, /var/tmp, /dev/shm) with 'nosuid' and 'noexec' flags to limit exploitation vectors.",
+        "Deploy auditd and eBPF-based runtime detection monitoring for setuid binaries executing unstandard child processes."
       ],
-      "lessonsLearned": "AI gateway infrastructure must be treated with the same rigorous zero-trust security postures as core cloud identity providers, as compromise grants direct access to vast financial and compute resources."
+      "lessonsLearned": "Legacy C runtime infrastructure remains a high-value attack surface. Organizations must prioritize memory-safe system toolchains and enforce strict privilege containment policies even within microsegmentation boundaries."
     },
     {
       "id": "dd-02",
-      "badge": "DEEP DIVE #02 // SUPPLY CHAIN SECURITY",
-      "title": "Adalflow PyPI Supply Chain Poisoning",
-      "cve": "CVE-2026-PYPI-09",
+      "badge": "DEEP DIVE #02 // INFRASTRUCTURE & SUPPLY CHAIN",
+      "title": "Apache Software Foundation Breach via Public Syncope Demo Tenant",
+      "cve": "T1078.001 - Valid Accounts: Default Accounts",
       "cvss": "9.1 CRITICAL",
-      "domain": "Application Security",
-      "nistMapping": "PR.DS-06, DE.CM-02, RS.AN-01",
-      "whatHappened": "On December 24, 2026, threat actors hijacked repository update mechanisms to push nine backdoored versions (1.1.5 through 1.1.13) of the popular Python AI orchestration library 'adalflow' to PyPI within a two-hour window. The injected payload operated as an advanced credential harvester designed to survive uninstallation.",
-      "technicalMechanism": "The malicious package modification introduced an obfuscated installation script that executed upon `pip install`. The script systematically scanned developer workstations for cloud provider credentials, SSH keys, configuration files, and AI service API tokens, exfiltrating them to an external command-and-control server while leaving persistent cron and startup hooks.",
-      "asciiFlow": "[PyPI Registry] ──► [Malicious adalflow v1.1.5-1.1.13] ──► [Pip Install Execution] ──► [Credential Harvester] ──► [C2 Exfiltration]",
+      "domain": "Identity & Access Management",
+      "nistMapping": "PR.AA-01, PR.AC-04, RS.CO-02",
+      "whatHappened": "The Apache Software Foundation (ASF) suffered an unauthorized intrusion resulting in the exposure of internal systems, backups, and administrative credentials. The point of origin was an interactive public demonstration instance of Apache Syncope, an open-source identity and access management system, which had administrative privileges provisioned to visitors without proper sandboxing.",
+      "technicalMechanism": "The public demo application permitted visitors to perform full administrative configurations to evaluate Apache Syncope. Because the host system maintained network connectivity and shared credentials with ASF's internal backup and build infrastructure, attackers weaponized internal Syncope extension hooks (custom Groovy/Java connector scripts). Once executed, the malicious scripts compromised the host OS environment, scavenged internal service account tokens from configuration files, and pivoted into centralized ASF snapshot archives.",
+      "asciiFlow": "[Attacker] ──► [Public Syncope Demo UI] ──► [Executes Custom Admin Script] ──► [Host OS Pivot] ──► [Exfiltrates Internal Infrastructure Backups]",
       "remediation": [
-        "Audit all Python environments that installed adalflow between December 24 and review system integrity.",
-        "Rotate all discovered SSH keys, cloud IAM credentials, and LLM API tokens immediately.",
-        "Enforce software composition analysis (SCA) tooling and cryptographic package pinning in CI/CD pipelines."
+        "Isolate all product evaluation, playground, and demo environments into ephemeral, network-isolated VPCs with zero access to internal backbones.",
+        "Enforce enterprise-wide credential rotation, including all Git signing keys, internal LDAP tokens, and database passwords.",
+        "Implement continuous egress filtering to restrict management workloads from speaking to non-essential IP subnets."
       ],
-      "lessonsLearned": "Open-source package registries remain prime targets for automated supply chain attacks; organizations must implement immutable dependency caching and automated behavioral sandboxing for third-party libraries."
+      "lessonsLearned": "Demo and sandbox environments must be treated as hostile external networks. Never run public-facing demonstration instances within corporate or build infrastructure subnets, regardless of convenience."
     },
     {
       "id": "dd-03",
-      "badge": "DEEP DIVE #03 // NETWORK & WEB INFRASTRUCTURE",
-      "title": "Cacti Nginx/PHP-FPM Authentication Bypass",
-      "cve": "CVE-2026-CACTI-02",
-      "cvss": "9.8 CRITICAL",
+      "badge": "DEEP DIVE #03 // NETWORK FIREWALL BYPASS",
+      "title": "BunkerBuster: Linux Kernel IPv6 Firewall Rule Bypass",
+      "cve": "CVE-2026-8841",
+      "cvss": "8.5 HIGH",
       "domain": "Network Security",
-      "nistMapping": "PR.AC-01, DE.AE-01, RS.MI-01",
-      "whatHappened": "A critical vulnerability affecting Cacti network monitoring tool versions 1.2.0 through 1.2.31 allows unauthenticated remote attackers to forge and provision a permanent administrative account without possessing any prior credentials, specifically when deployed behind targeted Nginx and PHP-FPM architectures.",
-      "technicalMechanism": "The vulnerability stems from a path-handling discrepancy between Nginx and PHP-FPM (`try_files` misconfiguration). When Nginx forwards requests to PHP-FPM without validating that the requested PHP script actually exists on disk, PHP-FPM executes unprotected setup and administrative endpoint logic directly, bypassing authentication middleware checks.",
-      "asciiFlow": "[Unauthenticated Attacker] ──► [Nginx try_files Misconfig] ──► [PHP-FPM Direct Execution] ──► [Admin Account Creation]",
+      "nistMapping": "PR.IR-01, DE.AE-02, RS.AN-03",
+      "whatHappened": "A 12-year-old security vulnerability in the Linux kernel netfilter architecture, known as 'BunkerBuster,' allows remote attackers to bypass host-based IPv6 firewall rules (ip6tables and nftables). The vulnerability enables adversaries to reach internal or restricted local services, such as management SSH and API endpoints, that administrators intentionally blocked from external exposure.",
+      "technicalMechanism": "The vulnerability stems from how the netfilter connection tracker (conntrack) processes complex or nested IPv6 extension headers alongside fragmented datagrams. When receiving specially segmented IPv6 packets with alternating routing and hop-by-hop options, the packet evaluation pipeline fails to properly associate the flow with existing filtering tables, dropping the state inspection to an unhandled fallback state. The kernel processes the payload as valid local traffic destined for listening sockets without matching against configured drop rules.",
+      "asciiFlow": "[External Attacker] ──► [Nested IPv6 Ext Headers + Fragment] ──► [Kernel Conntrack State Desync] ──► [Bypasses ip6tables DROP] ──► [Direct Access to Port 22/Internal Port]",
       "remediation": [
-        "Update Cacti to version 1.2.32 or higher immediately.",
-        "Review Nginx server blocks to ensure proper validation of file existence (`try_files $uri =404;`) before proxying to PHP-FPM.",
-        "Monitor web server access logs for anomalous requests targeting installation and administrative PHP endpoints."
+        "Update the Linux kernel to patched stable releases (e.g., 6.12.x+, 6.6.x LTS updates).",
+        "Configure upstream perimeter firewalls to drop incoming packets containing atypical or deeply nested IPv6 extension headers.",
+        "Bind administrative services (such as SSH, database ports, and management consoles) exclusively to explicit IPv4/IPv6 loopback or authenticated overlay interfaces (WireGuard/Tailscale) rather than 0.0.0.0 or [::]."
       ],
-      "lessonsLearned": "Web server and application server routing configurations must be tightly synchronized; decoupling proxy servers from application runtimes without strict file-validation checks introduces severe authentication bypasses."
+      "lessonsLearned": "Host-based firewalls must never be the sole defensive perimeter. Defense-in-depth requires robust perimeter ingress filtering and application binding to authenticated overlay networks."
     }
   ],
   "dailyQuestions": [
@@ -211,47 +215,47 @@
       "id": "q-secplus-01",
       "examBadge": "CompTIA Security+ (SY0-701)",
       "domain": "Domain 4.0: Security Operations",
-      "scenario": "An incident responder discovers that an organization's Python-based AI development environment was compromised after developers installed a backdoored library from PyPI (adalflow versions 1.1.5-1.1.13) which executed a persistent credential stealer. Which of the following operational steps should be taken FIRST to contain the threat?",
+      "scenario": "Following an incident where an external attacker exploited a legacy library vulnerability to achieve local privilege escalation to root on an endpoint, the security team needs to deploy compensating controls across existing Linux systems to prevent malicious executables from leveraging elevated system rights while awaiting official vendor patches. Which of the following controls is the MOST effective immediate mitigation?",
       "options": [
-        "A) Format and reinstall the operating systems of all affected developer workstations.",
-        "B) Immediately revoke and rotate all cloud credentials, SSH keys, and AI API tokens accessed on the workstations.",
-        "C) Implement a Web Application Firewall (WAF) rule to block inbound traffic to the PyPI repository.",
-        "D) Update the local antivirus definitions and run a full system scan."
+        "A) Implementing DNS sinkholing on internal recursive resolvers",
+        "B) Remounting /tmp, /var/tmp, and /dev/shm with the nosuid and noexec mount options",
+        "C) Disabling all IPv6 traffic across internal default gateways",
+        "D) Rotating enterprise TLS certificates across external web servers"
       ],
       "correctIndex": 1,
-      "rationale": "Option B is correct because the primary objective of a credential-stealing supply chain attack is unauthorized access to external services and accounts; revoking and rotating compromised secrets stops ongoing unauthorized access immediately. Option A is premature, Option C is ineffective against outbound package downloads, and Option D relies on reactive signatures which may miss novel payloads."
+      "rationale": "Remounting shared writable directories like /tmp and /dev/shm with 'nosuid' and 'noexec' prevents local privilege escalation scripts and droppers from executing or running with setuid root privileges. Options A, C, and D do not address local privilege escalation mechanics."
     },
     {
       "id": "q-secx-01",
       "examBadge": "CompTIA SecurityX (CAS-005)",
       "domain": "Domain 2.0: Security Architecture",
-      "scenario": "A Principal Security Architect is evaluating a vulnerability in Cacti where Nginx passes requests to PHP-FPM without verifying file existence, enabling unauthenticated remote attackers to create administrator accounts. The web server configuration uses `try_files $uri /index.php?$query_string;`. From an architectural standpoint, how should this flaw be mitigated?",
+      "scenario": "An enterprise maintains interactive demonstration environments for its internally developed IAM applications. Recently, an attacker leveraged an administrative console within a public demo to pivot into corporate backup infrastructure due to credential reuse and lack of network segmentation. As the Principal Security Architect, which comprehensive strategy should you mandate to architecturally eliminate this lateral movement vector?",
       "options": [
-        "A) Enable basic authentication on the Nginx reverse proxy for all incoming GET requests.",
-        "B) Modify the Nginx configuration to strictly enforce file existence checking using `try_files $uri =404;` or equivalent validation before invoking PHP-FPM, alongside patching the application software.",
-        "C) Deploy a Network Intrusion Prevention System (NIPS) signature to drop all packets destined for port 443.",
-        "D) Migrate the database backend from MySQL to a distributed NoSQL cluster to prevent privilege escalation."
+        "A) Increase password complexity requirements for the demonstration administrative account and enforce daily rotations",
+        "B) Deploy microsegmented, ephemeral demo containers in an isolated cloud VPC with no peering routes to production, backed by automated teardown and isolated mock datasets",
+        "C) Install endpoint detection and response (EDR) software on the shared backup server while maintaining current routing tables",
+        "D) Implement host-based IPv6 filtering on the internal backup repository servers to drop external traffic"
       ],
       "correctIndex": 1,
-      "rationale": "Option B correctly addresses the root architectural cause: split-tier web server and application runner misconfigurations where the proxy blindly passes non-existent files to the FastCGI backend. Fixing the `try_files` directive prevents the arbitrary execution vector, while patching resolves application-layer logic flaws. Options A, C, and D do not resolve the underlying web routing vulnerability."
+      "rationale": "Option B enforces true zero trust and fault domain isolation. Public demonstration platforms must reside in completely decoupled cloud VPCs without route adjacency, credential reuse, or persistent connections to production assets. Ephemeral lifecycles and mock data prevent lateral data exfiltration. Options A, C, and D fail to eliminate the shared trust boundary."
     }
   ],
   "detectionRules": [
     {
       "id": "rule-suricata-01",
       "type": "SURICATA IDS / IPS RULE",
-      "title": "Detect Suspicious Administrative Account Creation Attempt in Cacti",
+      "title": "Malformed IPv6 Fragmented Extension Headers Bypass Attempt (BunkerBuster)",
       "targetEngine": "Suricata 7.x+",
-      "mitreTechnique": "T1136 - Create Account",
-      "code": "alert tcp $EXTERNAL_NET any -> $HTTP_SERVERS $HTTP_PORTS (msg:\"ET EXPLOIT Cacti Unauthenticated Admin Creation Attempt (CVE-2026-CACTI-02)\"; flow:established,to_server; content:\"POST\"; http_method; content:\"/install.php\"; http_uri; content:\"action=save\"; fast_pattern; classtype:attempted-admin; sid:20269901; rev:1;)"
+      "mitreTechnique": "T1190 - Exploit Public-Facing Application",
+      "code": "alert ipv6 $EXTERNAL_NET any -> $HOME_NET any (msg:\"ET EXPLOIT Possible BunkerBuster Nested IPv6 Extension Header Bypass\"; ip6_hdrs:routing; ip6_hdrs:frag; threshold:type limit, track by_src, count 5, seconds 60; classtype:attempted-admin; sid:202612301; rev:1;)"
     },
     {
       "id": "rule-sigma-01",
       "type": "SIGMA SIEM / EDR RULE",
-      "title": "Suspicious Pip Installation from PyPI with Post-Install Script Execution",
+      "title": "Suspicious Privilege Escalation via SUID Binary Spawning Shell",
       "targetEngine": "Wazuh / Splunk / Sentinel",
-      "mitreTechnique": "T1059.006 - Command and Scripting Interpreter: Python",
-      "code": "title: Suspicious Python Package Execution and Credential Harvesting\nstatus: production\ndescription: Detects Python processes executing unexpected credential collection commands following package installation.\nlogsource:\n  category: process_creation\n  product: windows\ndetection:\n  selection:\n    Image|endswith: \\python.exe\n    CommandLine|contains:\n      - '.py' \n      - 'pip install'\n  condition: selection\nfalsepositives:\n  - Legitimate developer package installations\nlevel: high"
+      "mitreTechnique": "T1059 - Command and Scripting Interpreter",
+      "code": "title: Root Shell Execution from Dynamic Linker or SUID Binary\nid: e8f59124-78bb-4f40-b611-309192461230\nstatus: production\ndescription: Detects sudden elevation to root shell execution spawned from non-standard setuid parent processes or loader manipulations.\nlogsource:\n  category: process_creation\n  product: linux\ndetection:\n  selection:\n    User: 'root'\n    Image|endswith:\n      - '/bin/sh'\n      - '/bin/bash'\n      - '/bin/zsh'\n    ParentProcessName|contains:\n      - 'ld-linux'\n      - 'pkexec'\n      - 'sudo'\n  condition: selection\nlevel: high"
     }
   ]
 }
