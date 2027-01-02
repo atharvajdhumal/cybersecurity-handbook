@@ -1,0 +1,270 @@
+{
+  "lastUpdated": "2026-12-25T13:59:02Z",
+  "feedStatus": "LIVE // AUTONOMOUS CISA KEV & TELEMETRY CORRELATION (2026-12-25)",
+  "threatLevel": "CRITICAL (DEFCON 2)",
+  "summaryMetrics": {
+    "activeKevExploits": 14,
+    "zeroDaysTracked24h": 4,
+    "avgTimeToExploitHours": 6.2,
+    "globalRansomwareVictims24h": 35
+  },
+  "attackLog": [
+    {
+      "id": "INC-2026-12-25-01",
+      "incidentOrCve": "BLINDINGCAN Rewritten Backdoor",
+      "target": "Manufacturing & Defense Systems (Japan / Global)",
+      "domain": "Endpoint Security",
+      "severity": "CRITICAL",
+      "cvss": "9.3",
+      "attackVector": "North Korea-linked Lazarus Group deployed a completely rewritten version of BLINDINGCAN utilizing X25519 key agreement, ChaCha20 encryption, and LZMA compression alongside credential-harvesting tools targeting Chrome and Edge.",
+      "immediateSolution": "Deploy behavioral EDR rules detecting anomalous process spawning and unauthorized memory reads of browser credential stores.",
+      "nistImpact": [
+        "Protect (PR.PS-02)",
+        "Detect (DE.CM-01)",
+        "Respond (RS.MI-01)"
+      ],
+      "source": "The Hacker News"
+    },
+    {
+      "id": "INC-2026-12-25-02",
+      "incidentOrCve": "wolfSSL Client Certificate Bypasses",
+      "target": "Embedded Devices & TLS Servers",
+      "domain": "Application Security",
+      "severity": "HIGH",
+      "cvss": "8.5",
+      "attackVector": "Abhinav Agarwal discovered 3 client certificate authentication bypasses in wolfSSL, where a failed first request altered trusted certificate authority states, allowing subsequent unauthorized connection attempts.",
+      "immediateSolution": "Apply vendor-supplied patches for wolfSSL and enforce strict session state isolation between connection attempts.",
+      "nistImpact": [
+        "Protect (PR.PT-01)",
+        "Detect (DE.CM-02)"
+      ],
+      "source": "The Hacker News"
+    },
+    {
+      "id": "INC-2026-12-25-03",
+      "incidentOrCve": "CVE-2026-114015",
+      "target": "Apple iOS 27.3.1 and Earlier",
+      "domain": "Endpoint Security",
+      "severity": "CRITICAL",
+      "cvss": "9.1",
+      "attackVector": "A certificate validation flaw in iOS AirDrop allowed nearby attackers to spoof device owners and automatically push and execute files (such as malicious PDFs) without user interaction.",
+      "immediateSolution": "Update all corporate and personal iOS devices immediately to iOS 27.3.1 or later.",
+      "nistImpact": [
+        "Protect (PR.DS-01)",
+        "Respond (RS.MI-01)"
+      ],
+      "source": "The Hacker News"
+    },
+    {
+      "id": "INC-2026-12-25-04",
+      "incidentOrCve": "Eclipse Adoptium Temurin 17 Supply Chain Compromise",
+      "target": "Software Development Pipelines",
+      "domain": "Application Security",
+      "severity": "CRITICAL",
+      "cvss": "9.6",
+      "attackVector": "A compromised CI bot account and leaked marketplace signing key allowed threat actors to alter the download URL for Eclipse Temurin 17 Linux builds to an external host, signing malicious artifacts.",
+      "immediateSolution": "Rotate CI signing keys immediately, audit build pipeline access controls, and verify checksums of all recent JDK deployments.",
+      "nistImpact": [
+        "Identify (ID.SC-02)",
+        "Protect (PR.DS-06)",
+        "Respond (RS.AN-03)"
+      ],
+      "source": "The Hacker News"
+    },
+    {
+      "id": "INC-2026-12-25-05",
+      "incidentOrCve": "Anacron Linux Backdoor",
+      "target": "Debian & Ubuntu Linux Distributions",
+      "domain": "Endpoint Security",
+      "severity": "HIGH",
+      "cvss": "8.8",
+      "attackVector": "A malicious backdoor was covertly introduced into Debian's anacron package (versions 2.3-46 through 2.3-53), capable of executing arbitrary preselected payloads with root privileges.",
+      "immediateSolution": "Update anacron packages to patched upstream releases and run integrity checks via package managers.",
+      "nistImpact": [
+        "Identify (ID.AM-02)",
+        "Protect (PR.DS-02)"
+      ],
+      "source": "The Hacker News"
+    },
+    {
+      "id": "INC-2026-12-25-06",
+      "incidentOrCve": "PaperCut NG/MF AI-Assisted Zero-Day Exploits",
+      "target": "Internet-Facing Print Management Servers",
+      "domain": "Application Security",
+      "severity": "CRITICAL",
+      "cvss": "9.8",
+      "attackVector": "Threat actors leveraging AI tools are actively exploiting complex zero-day vulnerability chains against internet-facing PaperCut NG and MF print management servers.",
+      "immediateSolution": "Disconnect internet-facing PaperCut servers immediately, apply emerging emergency patches, or restrict access via strict VPN/firewall controls.",
+      "nistImpact": [
+        "Protect (PR.PT-04)",
+        "Detect (DE.CM-01)",
+        "Respond (RS.MI-01)"
+      ],
+      "source": "The Hacker News"
+    },
+    {
+      "id": "INC-2026-12-25-07",
+      "incidentOrCve": "Singapore Healthcare Data Breach",
+      "target": "Healthcare Sector (NHG Health)",
+      "domain": "Identity & Access Management",
+      "severity": "HIGH",
+      "cvss": "8.2",
+      "attackVector": "AI-assisted multi-stage intrusions compromised third-party analytic components, resulting in the unauthorized exfiltration of sensitive medical and personal data affecting 1.1 million citizens.",
+      "immediateSolution": "Enforce strict tenant isolation, audit vendor cloud data access, and deploy continuous identity monitoring.",
+      "nistImpact": [
+        "Protect (PR.AC-01)",
+        "Detect (DE.AE-03)"
+      ],
+      "source": "BleepingComputer"
+    },
+    {
+      "id": "INC-2026-12-25-08",
+      "incidentOrCve": "KFC Japan Cloud Analytics Breach",
+      "target": "Retail / Cloud Analytics Provider",
+      "domain": "Cloud Security",
+      "severity": "HIGH",
+      "cvss": "7.9",
+      "attackVector": "Attackers breached a third-party cloud data analytics service provider used by KFC Japan, exposing personal profile records belonging to up to 17.45 million mobile application users.",
+      "immediateSolution": "Revoke third-party API tokens, perform forensic log reviews on cloud storage buckets, and notify affected customers.",
+      "nistImpact": [
+        "Identify (ID.SC-04)",
+        "Protect (PR.DS-05)"
+      ],
+      "source": "BleepingComputer"
+    },
+    {
+      "id": "INC-2026-12-25-09",
+      "incidentOrCve": "Windows SMB Protocol Authentication Flaw",
+      "target": "Microsoft Windows Server / SMB Shares",
+      "domain": "Network Security",
+      "severity": "CRITICAL",
+      "cvss": "9.8",
+      "attackVector": "An unpatched vulnerability in the Server Message Block (SMB) network file-sharing protocol enables remote attackers to read, modify, or delete shared files without valid credentials.",
+      "immediateSolution": "Apply Microsoft-recommended mitigations, disable SMBv1/v2 where applicable, and block SMB ports (445) at network perimeters.",
+      "nistImpact": [
+        "Protect (PR.PT-01)",
+        "Detect (DE.CM-01)"
+      ],
+      "source": "BleepingComputer"
+    },
+    {
+      "id": "INC-2026-12-25-10",
+      "incidentOrCve": "MongoDB Ops Manager Global Owner Reset Flaw",
+      "target": "MongoDB Ops Manager Deployments",
+      "domain": "Application Security",
+      "severity": "CRITICAL",
+      "cvss": "9.4",
+      "attackVector": "A critical vulnerability in MongoDB Ops Manager permits unauthenticated or low-privileged actors to reset the Global Owner account password, granting full administrative control over managed databases.",
+      "immediateSolution": "Apply official vendor hotfixes immediately and audit administrative role assignments in Ops Manager logs.",
+      "nistImpact": [
+        "Protect (PR.AC-04)",
+        "Respond (RS.AN-01)"
+      ],
+      "source": "BleepingComputer"
+    }
+  ],
+  "deepDives": [
+    {
+      "id": "dd-01",
+      "badge": "DEEP DIVE #01 // SUPPLY CHAIN & CI/CD",
+      "title": "Eclipse Adoptium Temurin 17 Signing Key Compromise and Artifact Substitution",
+      "cve": "T1195 - Supply Chain Compromise",
+      "cvss": "9.6 CRITICAL",
+      "domain": "Application Security",
+      "nistMapping": "ID.SC-02, PR.DS-06, RS.AN-03",
+      "whatHappened": "An automated bot account associated with Eclipse Adoptium was hijacked, exposing a critical CI marketplace signing key. Adversaries utilized this credential to redirect the Linux download URL for Eclipse Temurin 17 to an external malicious server while maintaining valid cryptographic signatures for over four minutes.",
+      "technicalMechanism": "The attackers leveraged valid CI environment credentials to push a malicious update manifest to the marketplace API. Because the artifact was signed using the legitimate project key stored within the compromised CI pipeline, client verification checks failed to detect the substitution until automated alarms flagged the external domain resolution.",
+      "asciiFlow": "[Compromised CI Bot] ──► [Leaked Signing Key] ──► [Altered Marketplace Listing] ──► [External Malicious Host]",
+      "remediation": [
+        "Immediately revoke and rotate all CI/CD pipeline access keys and hardware security module (HSM) tokens.",
+        "Implement short-lived credentials and multi-person authorization (quorum signing) for production releases.",
+        "Deploy continuous out-of-band artifact integrity monitoring comparing downloaded hashes against trusted source manifests."
+      ],
+      "lessonsLearned": "Principal engineers must treat CI/CD pipeline infrastructure with the same zero-trust rigor as production root servers, enforcing strict least-privilege boundaries and hardware-backed key segregation."
+    },
+    {
+      "id": "dd-02",
+      "badge": "DEEP DIVE #02 // ENDPOINT & PROTOCOL EXPLOITATION",
+      "title": "Lazarus Group BLINDINGCAN Backdoor Architectural Rewrite & Credential Harvesting",
+      "cve": "MITRE ATT&CK T1071 / T1552",
+      "cvss": "9.3 CRITICAL",
+      "domain": "Endpoint Security",
+      "nistMapping": "PR.PS-02, DE.CM-01, RS.MI-01",
+      "whatHappened": "The North Korea-linked Lazarus Group deployed a modernized variant of the BLINDINGCAN backdoor against systems in Japan. The tool features an entirely rewritten codebase implementing robust modern cryptographic primitives (X25519 and ChaCha20) alongside specialized modules designed to decrypt and harvest Google Chrome and Microsoft Edge credentials.",
+      "technicalMechanism": "BLINDINGCAN maintains compatibility with legacy command and response structures to preserve operational familiarity while upgrading its transport security to evade legacy signature inspection. Upon execution, it injects threads into legitimate host processes, establishes encrypted C2 tunnels via X25519 key exchange, and systematically parses browser SQLite databases and DPAPI-protected credential stores.",
+      "asciiFlow": "[Target Machine] ──► [Browser Credential Store] ──► [ChaCha20 Encryption] ──► [Encrypted C2 Tunnel]",
+      "remediation": [
+        "Deploy advanced endpoint behavioral monitoring to detect unauthorized memory scraping of browser credential processes.",
+        "Enforce enterprise-wide application whitelisting and memory protection policies (e.g., Windows Defender Credential Guard).",
+        "Block known Lazarus C2 IP ranges and implement strict egress filtering on non-standard ports."
+      ],
+      "lessonsLearned": "State-sponsored threat actors continuously refactor legacy malware families to incorporate modern cryptographic standards, necessitating heuristic and behavioral defenses over static signature matching."
+    },
+    {
+      "id": "dd-03",
+      "badge": "DEEP DIVE #03 // ZERO-DAY & AI-ASSISTED ATTACKS",
+      "title": "PaperCut NG/MF Multi-Step AI-Generated Zero-Day Campaign",
+      "cve": "Multiple Zero-Day Chains",
+      "cvss": "9.8 CRITICAL",
+      "domain": "Application Security",
+      "nistMapping": "PR.PT-04, DE.CM-01, RS.MI-01",
+      "whatHappened": "PaperCut issued an urgent advisory detailing active exploitation of multiple unpatched zero-day vulnerabilities in internet-facing NG and MF print management servers. Intelligence briefings confirmed that threat actors utilized generative artificial intelligence tools to orchestrate sophisticated, multi-step attack chains.",
+      "technicalMechanism": "Attackers leveraged LLM-driven reconnaissance and automated exploit synthesis to chain distinct input validation flaws and remote code execution vectors within PaperCut's Java-based architecture. This bypasses traditional security controls by dynamically generating novel payload variations tailored to the specific environment during the attack sequence.",
+      "asciiFlow": "[AI-Driven Recon] ──► [Zero-Day Exploit Chain] ──► [PaperCut NG/MF Server] ──► [System Level RCE]",
+      "remediation": [
+        "Isolate all PaperCut print management servers from the public internet immediately.",
+        "Apply emergency vendor patches or implement strict Web Application Firewall (WAF) rule sets blocking anomalous HTTP request patterns.",
+        "Conduct thorough forensic analysis of print server logs for signs of lateral movement or web shell deployment."
+      ],
+      "lessonsLearned": "The weaponization of AI by threat actors to discover and chain zero-days requires defenders to accelerate patch cadence and adopt autonomous threat-hunting frameworks capable of identifying novel attack patterns."
+    }
+  ],
+  "dailyQuestions": [
+    {
+      "id": "q-secplus-01",
+      "examBadge": "CompTIA Security+ (SY0-701)",
+      "domain": "Domain 4.0: Security Operations",
+      "scenario": "An organization discovers that an automated bot account in its CI/CD pipeline was compromised, leading to a modified software build distribution signed with a legitimate project marketplace key. Which of the following security controls would have been most effective in preventing unauthorized artifact modification during this supply chain attack?",
+      "options": [
+        "A) Implementing full disk encryption on all developer workstations",
+        "B) Enforcing multi-person authorization (quorum signing) and hardware-backed key segregation for release pipelines",
+        "C) Disabling all external network access on production database servers",
+        "D) Deploying a host-based firewall on end-user endpoints"
+      ],
+      "correctIndex": 1,
+      "rationale": "Option B is correct because requiring multi-person authorization (quorum approval) and utilizing hardware-backed security modules (HSMs) ensures that a single compromised bot account or CI credential cannot unilaterally sign and publish malicious software builds. Options A, C, and D address different security domains but do not directly protect the integrity of the software release pipeline."
+    },
+    {
+      "id": "q-secx-01",
+      "examBadge": "CompTIA SecurityX (CAS-005)",
+      "domain": "Domain 2.0: Security Architecture",
+      "scenario": "A threat actor uses an AI-assisted tool to discover and chain multiple unpatched zero-day vulnerabilities in an internet-facing print management server, successfully executing arbitrary code. As a Principal Security Architect designing a zero-trust architecture for enterprise printing services, which architectural mitigation strategy provides the highest level of resilience against such multi-step zero-day campaigns?",
+      "options": [
+        "A) Relying solely on perimeter next-generation firewalls with signature-based IDS engines",
+        "B) Relocating the printing servers to an internal DMZ and removing all outbound internet access while enforcing micro-segmentation and strict behavioral endpoint monitoring",
+        "C) Upgrading all user passwords and requiring bi-weekly credential resets",
+        "D) Replacing all Linux servers with Windows Server instances running default security settings"
+      ],
+      "correctIndex": 1,
+      "rationale": "Option B is correct because in a Zero Trust architecture, assuming breach of perimeter defenses requires network micro-segmentation, elimination of unnecessary internet exposure, and behavioral endpoint monitoring to thwart lateral movement and multi-step zero-day exploit chains. Static signatures (A), password policies (C), and OS swaps without structural hardening (D) fail to address zero-day risks."
+    }
+  ],
+  "detectionRules": [
+    {
+      "id": "rule-suricata-01",
+      "type": "SURICATA IDS / IPS RULE",
+      "title": "Suricata Detection for PaperCut Zero-Day Exploit Attempt",
+      "targetEngine": "Suricata 7.x+",
+      "mitreTechnique": "T1190 - Exploit Public-Facing Application",
+      "code": "alert http $EXTERNAL_NET any -> $HTTP_SERVERS $HTTP_PORTS (msg:\"ET EXPLOIT PaperCut NG/MF Multi-Step Zero-Day Exploit Attempt\"; flow:established,to_server; content:\"/api/rpc/\"; http_uri; content:\"application/json\"; http_header; pcre:\"/(\\\\|%5C|\\.\\.|%2e%2e)/i\"; sid:20269901; rev:1;)"
+    },
+    {
+      "id": "rule-sigma-01",
+      "type": "SIGMA SIEM / EDR RULE",
+      "title": "Sigma Rule for Suspicious Browser Credential Store Access by Unsigned Binary",
+      "targetEngine": "Wazuh / Splunk / Sentinel",
+      "mitreTechnique": "T1552 - Unsecured Credentials",
+      "code": "title: Suspicious Access to Browser Credential Store\nstatus: production\ndescription: Detects unauthorized processes attempting to read Google Chrome or Microsoft Edge login data databases.\nlogsource:\n  category: process_access\n  product: windows\ndetection:\n  selection:\n    TargetImage|endswith:\n      - '\\Google\\Chrome\\User Data\\Default\\Login Data'\n      - '\\Microsoft\\Edge\\User Data\\Default\\Login Data'\n    GrantedAccess: '0x1F0fff'\n  filter:\n    Image|endswith:\n      - '\\chrome.exe'\n      - '\\msedge.exe'\n  condition: selection and not filter\nfalsepositives:\n  - Legitimate enterprise backup tools with approved administrative exemptions.\nlevel: high"
+    }
+  ]
+}

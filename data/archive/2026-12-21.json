@@ -1,0 +1,237 @@
+{
+  "lastUpdated": "2026-12-21T15:40:51Z",
+  "feedStatus": "LIVE // AUTONOMOUS CISA KEV & TELEMETRY CORRELATION (2026-12-21)",
+  "threatLevel": "CRITICAL (DEFCON 2)",
+  "summaryMetrics": {
+    "activeKevExploits": 14,
+    "zeroDaysTracked24h": 4,
+    "avgTimeToExploitHours": 6.2,
+    "globalRansomwareVictims24h": 35
+  },
+  "attackLog": [
+    {
+      "id": "INC-2026-12-21-01",
+      "incidentOrCve": "Keycloak Authentication Bypass",
+      "target": "Keycloak Identity and Access Management",
+      "domain": "Identity & Access Management",
+      "severity": "CRITICAL",
+      "cvss": "9.8",
+      "attackVector": "Exploiting an authentication bypass vulnerability allowing unauthenticated users to hijack user and administrator accounts without valid passwords or multi-factor authentication.",
+      "immediateSolution": "Apply the latest vendor patch immediately and audit all administrative sessions.",
+      "nistImpact": [
+        "Protect (PR.AC-01)",
+        "Detect (DE.CM-01)"
+      ],
+      "source": "BleepingComputer"
+    },
+    {
+      "id": "INC-2026-12-21-02",
+      "incidentOrCve": "skills.sh AI Agent Infostealer Flood",
+      "target": "Windows AI Coding Agents and Developer Workstations",
+      "domain": "Application Security",
+      "severity": "HIGH",
+      "cvss": "8.5",
+      "attackVector": "Publishing nearly 5,000 fake AI agent skills with artificially inflated rankings to trick developers into executing malicious installation payloads that deploy Windows infostealers.",
+      "immediateSolution": "Sanitize and restrict AI agent skill directory sources; inspect endpoints for infostealer artifacts.",
+      "nistImpact": [
+        "Protect (PR.DS-01)",
+        "Respond (RS.MI-01)"
+      ],
+      "source": "The Hacker News"
+    },
+    {
+      "id": "INC-2026-12-21-03",
+      "incidentOrCve": "Gemini CLI Unmerged PR Code Execution",
+      "target": "Gemini CLI, Genesis, tRPC Build Pipelines",
+      "domain": "Cloud Security",
+      "severity": "HIGH",
+      "cvss": "8.1",
+      "attackVector": "Malicious code execution triggered automatically within build jobs via unmerged pull requests, exposing sensitive API keys and test configuration credentials.",
+      "immediateSolution": "Revoke and rotate exposed API keys; restrict CI/CD pipeline triggers on unmerged external PRs.",
+      "nistImpact": [
+        "Protect (PR.PS-02)",
+        "Detect (DE.CM-02)"
+      ],
+      "source": "The Hacker News"
+    },
+    {
+      "id": "INC-2026-12-21-04",
+      "incidentOrCve": "AuroraEx Mobile Malware Campaign",
+      "target": "Android (GhostBroker) and iOS (DarkSwordBroker) Devices",
+      "domain": "Endpoint Security",
+      "severity": "CRITICAL",
+      "cvss": "9.0",
+      "attackVector": "Fraudulent online investment platform distributing sophisticated mobile malware families targeting over 150 cryptocurrency wallet applications through root exploits and app store sideloading.",
+      "immediateSolution": "Block domains related to AuroraEx, block known malware signatures via MDM/EDR solutions.",
+      "nistImpact": [
+        "Protect (PR.PT-01)",
+        "Detect (DE.AE-01)"
+      ],
+      "source": "The Hacker News"
+    },
+    {
+      "id": "INC-2026-12-21-05",
+      "incidentOrCve": "AU10TIX / Coinbase KYC Data Breach",
+      "target": "Coinbase Exchange and Customer Identity Verification",
+      "domain": "Identity & Access Management",
+      "severity": "HIGH",
+      "cvss": "7.8",
+      "attackVector": "Third-party vendor compromise of identity verification provider AU10TIX resulting in unauthorized exfiltration of customer KYC verification datasets.",
+      "immediateSolution": "Notify affected users, enforce stringent monitoring on compromised personal identifiers, and audit third-party vendor access controls.",
+      "nistImpact": [
+        "Protect (PR.DS-05)",
+        "Respond (RS.AN-01)"
+      ],
+      "source": "BleepingComputer"
+    },
+    {
+      "id": "INC-2026-12-21-06",
+      "incidentOrCve": "TraderTraitor DevOps Social Engineering Campaign",
+      "target": "Cryptocurrency and Blockchain Developer Operations",
+      "domain": "Application Security",
+      "severity": "HIGH",
+      "cvss": "8.2",
+      "attackVector": "North Korea-linked actors operating fictitious blockchain firms (e.g., CITA) to social-engineer DevOps employees into executing malicious repositories and stealing virtual assets.",
+      "immediateSolution": "Conduct rigorous background checks on engineering hires, implement hardware token authentication, and monitor outbound code repositories.",
+      "nistImpact": [
+        "Protect (PR.AT-01)",
+        "Detect (DE.CM-03)"
+      ],
+      "source": "The Hacker News"
+    },
+    {
+      "id": "INC-2026-12-21-07",
+      "incidentOrCve": "Nestlé Account Credential Breach",
+      "target": "Nestlé Customer and Account Database",
+      "domain": "Cloud Security",
+      "severity": "MEDIUM",
+      "cvss": "6.5",
+      "attackVector": "Unauthorized system breach extracting email addresses and personal identification data spanning over 1 million customer accounts.",
+      "immediateSolution": "Force password resets for impacted accounts, implement credential stuffing defenses, and review database access permissions.",
+      "nistImpact": [
+        "Protect (PR.AC-07)",
+        "Detect (DE.CM-01)"
+      ],
+      "source": "BleepingComputer"
+    },
+    {
+      "id": "INC-2026-12-21-08",
+      "incidentOrCve": "Eurostar Customer Data Exfiltration",
+      "target": "Eurostar High-Speed Rail Passenger Systems",
+      "domain": "Network Security",
+      "severity": "MEDIUM",
+      "cvss": "6.8",
+      "attackVector": "Network intrusion resulting in unauthorized access and theft of customer reservation and personal information records.",
+      "immediateSolution": "Isolate affected perimeter segments, deploy endpoint telemetry, and initiate incident response forensic workflows.",
+      "nistImpact": [
+        "Detect (DE.AE-02)",
+        "Respond (RS.AN-02)"
+      ],
+      "source": "BleepingComputer"
+    }
+  ],
+  "deepDives": [
+    {
+      "id": "dd-01",
+      "badge": "DEEP DIVE #01 // IDENTITY SECURITY",
+      "title": "Critical Keycloak Authentication Bypass Vulnerability",
+      "cve": "CVE-2026-KEYCLOAK",
+      "cvss": "9.8 CRITICAL",
+      "domain": "Identity & Access Management",
+      "nistMapping": "PR.AC-01, DE.CM-01",
+      "whatHappened": "A severe authentication bypass flaw within Keycloak identity services is actively exploited in the wild, enabling malicious actors to perform full account takeovers—including administrative accounts—without requiring valid passwords or multi-factor verification.",
+      "technicalMechanism": "The vulnerability stems from improper validation of token state and cryptographic session assertions during authentication flow handshakes. Attackers manipulate crafted session parameters to spoof authenticated user contexts, bypassing verification checks entirely.",
+      "asciiFlow": "[Attacker] ──► [Keycloak Auth Endpoint (Bypass)] ──► [Admin Account Takeover]",
+      "remediation": [
+        "Upgrade Keycloak instances immediately to the patched vendor release version.",
+        "Audit existing active sessions and invalidate anomalous administrative tokens.",
+        "Implement strict network micro-segmentation around authentication servers."
+      ],
+      "lessonsLearned": "Identity providers represent high-leverage targets; continuous automated fuzzing of authentication state machines must be integrated into CI/CD pipelines."
+    },
+    {
+      "id": "dd-02",
+      "badge": "DEEP DIVE #02 // SUPPLY CHAIN SECURITY",
+      "title": "Malicious AI Agent Skill Directory Flooding & Infostealer Campaign",
+      "cve": "T1195 - Supply Chain Compromise",
+      "cvss": "8.5 HIGH",
+      "domain": "Application Security",
+      "nistMapping": "PR.DS-01, RS.MI-01",
+      "whatHappened": "Threat actors flooded the skills.sh AI agent directory with nearly 5,000 artificial coding agent skills designed to manipulate ranking metrics and deliver Windows information stealers directly onto developer machines.",
+      "technicalMechanism": "Attackers leverage automated scripts to artificially boost install metrics, pushing fraudulent packages to top directory visibility rankings. When an automated coding agent downloads and executes the skill, hidden installation scripts pull down secondary infostealer binaries targeting browser credentials and SSH keys.",
+      "asciiFlow": "[Developer AI Agent] ──► [skills.sh Fake Package] ──► [Windows Infostealer Payload]",
+      "remediation": [
+        "Implement strict allowlisting for third-party AI agent packages and skill registries.",
+        "Scan developer workstations for unauthorized executable artifacts and unexpected outbound network beacons.",
+        "Educate engineering teams on risks associated with unverified AI tool extensions."
+      ],
+      "lessonsLearned": "AI ecosystem directories require rigorous cryptographic signing and verification mechanisms akin to modern package managers to prevent automated poisoning."
+    },
+    {
+      "id": "dd-03",
+      "badge": "DEEP DIVE #03 // CI/CD PIPELINE SECURITY",
+      "title": "Unmerged Pull Request Execution in Gemini CLI & Open-Source Builds",
+      "cve": "T1534 - Internal Spearphishing / Build Poisoning",
+      "cvss": "8.1 HIGH",
+      "domain": "Cloud Security",
+      "nistMapping": "PR.PS-02, DE.CM-02",
+      "whatHappened": "Security researchers uncovered active exploitation where unmerged pull requests in projects such as Gemini CLI, Genesis, and tRPC executed malicious code during automated build operations, capturing sensitive API testing secrets.",
+      "technicalMechanism": "CI/CD pipeline configurations overly trusted external contributors or incorrectly triggered workflow runners on unverified pull request events. This permitted arbitrary script execution within test jobs, allowing attackers to dump environment variables and secure keys into downloadable encrypted files.",
+      "asciiFlow": "[External PR] ──► [Vulnerable CI/CD Runner] ──► [API Key Extraction & Exfiltration]",
+      "remediation": [
+        "Disable automatic build triggers for external or unmerged pull requests.",
+        "Rotate all API keys and secrets accessible within public CI/CD environments immediately.",
+        "Enforce principle of least privilege for environment variables exposed to test automation jobs."
+      ],
+      "lessonsLearned": "Build pipelines must be treated as critical security boundaries; untrusted code contributions should never have access to live secrets or production credentials."
+    }
+  ],
+  "dailyQuestions": [
+    {
+      "id": "q-secplus-01",
+      "examBadge": "CompTIA Security+ (SY0-701)",
+      "domain": "Domain 4.0: Security Operations",
+      "scenario": "An organization discovers that an external threat actor successfully hijacked administrative accounts in an IAM system (such as Keycloak) without knowing passwords or completing MFA. Which of the following vulnerabilities was most likely exploited?",
+      "options": [
+        "A) A weak password hashing algorithm prone to offline brute-force cracking",
+        "B) An authentication bypass vulnerability allowing session validation circumvention",
+        "C) A cross-site scripting (XSS) payload executed within a user's browser session",
+        "D) An expired Transport Layer Security (TLS) certificate causing man-in-the-middle decryption"
+      ],
+      "correctIndex": 1,
+      "rationale": "An authentication bypass flaw allows attackers to bypass verification checks entirely, granting access without valid credentials or MFA. Weak hashing, XSS, and expired TLS certificates do not directly provide an unauthenticated mechanism to hijack accounts without password/MFA verification."
+    },
+    {
+      "id": "q-secx-01",
+      "examBadge": "CompTIA SecurityX (CAS-005)",
+      "domain": "Domain 2.0: Security Architecture",
+      "scenario": "During a CI/CD supply chain incident involving Gemini CLI, unmerged pull requests triggered automated build runners that exposed sensitive API keys via environment variables. As a Principal Security Architect, which architectural control best mitigates this risk across development pipelines?",
+      "options": [
+        "A) Enforcing static application security testing (SAST) on all merged commits while keeping PR build triggers enabled for usability",
+        "B) Implementing strict workflow authorization policies that require explicit manual approval before running builds on external PRs, alongside ephemeral secret injection",
+        "C) Migrating all source code repositories to a completely air-gapped internal network with no external contributor access",
+        "D) Deploying Host-based Intrusion Detection Systems (HIDS) on all developer workstations to monitor local infostealer activity"
+      ],
+      "correctIndex": 1,
+      "rationale": "Requiring explicit manual approval for external pull request builds prevents automated malicious code execution, and ephemeral secret injection ensures secrets are only available when strictly needed, directly hardening the pipeline against build-time exfiltration."
+    }
+  ],
+  "detectionRules": [
+    {
+      "id": "rule-suricata-01",
+      "type": "SURICATA IDS / IPS RULE",
+      "title": "Detect Suspicious Keycloak Authentication Bypass Pattern",
+      "targetEngine": "Suricata 7.x+",
+      "mitreTechnique": "T1190 - Exploit Public-Facing Application",
+      "code": "alert tcp $EXTERNAL_NET any -> $HTTP_SERVERS $HTTP_PORTS (msg:\"CYBERDEFENSE // Potential Keycloak Auth Bypass Attempt\"; flow:established,to_server; content:\"/auth/realms/\"; http_uri; content:\"session_state=\"; http_uri; pcre:\"/\\/auth\\/realms\\/[^\\/]+\\/protocol\\/openid-connect\\/\\w+\\?.*bypass/i\"; sid:2026122101; rev:1;)"
+    },
+    {
+      "id": "rule-sigma-01",
+      "type": "SIGMA SIEM / EDR RULE",
+      "title": "Suspicious CI/CD Runner Environment Variable Dump",
+      "targetEngine": "Wazuh / Splunk / Sentinel",
+      "mitreTechnique": "T1552 - Unsecured Credentials",
+      "code": "title: Suspicious CI-CD Pipeline Environment Dump\nstatus: production\ndescription: Detects unexpected environment variable dumping or credential harvesting during build agent execution.\nlogsource:\n  category: process_creation\n  product: linux\ndetection:\n  selection:\n    CommandLine|contains:\n      - 'env'\n      - 'printenv'\n      - 'export'\n    ParentCommandLine|contains:\n      - 'runner'\n      - 'jenkins'\n      - 'gitlab-runner'\n  condition: selection\nfalsepositives:\n  - Legitimate build debugging scripts\nlevel: high"
+    }
+  ]
+}

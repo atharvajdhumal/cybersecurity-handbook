@@ -1,0 +1,261 @@
+{
+  "lastUpdated": "2026-12-17T13:21:35Z",
+  "feedStatus": "LIVE // AUTONOMOUS CISA KEV & TELEMETRY CORRELATION (2026-12-17)",
+  "threatLevel": "CRITICAL (DEFCON 2)",
+  "summaryMetrics": {
+    "activeKevExploits": 22,
+    "zeroDaysTracked24h": 4,
+    "avgTimeToExploitHours": 4.6,
+    "globalRansomwareVictims24h": 38
+  },
+  "attackLog": [
+    {
+      "id": "INC-2026-12-17-01",
+      "incidentOrCve": "CVE-2026-142383",
+      "target": "Fortinet FortiWeb Web Application Firewall",
+      "domain": "Network Security",
+      "severity": "CRITICAL",
+      "cvss": "9.8",
+      "attackVector": "Remote unauthenticated path traversal within GUI administrative subroutines enabling unauthorized root command execution and persistence that survives subsequent firmware patching.",
+      "immediateSolution": "Upgrade FortiWeb appliances to patched maintenance releases immediately; inspect /data/etc/ for unauthorized administrative keys and isolate management interfaces out-of-band.",
+      "nistImpact": [
+        "Protect (PR.PS-02)",
+        "Detect (DE.CM-01)",
+        "Respond (RS.MI-01)"
+      ],
+      "source": "The Hacker News"
+    },
+    {
+      "id": "INC-2026-12-17-02",
+      "incidentOrCve": "Windows HTTP.sys 'IIS2Bleed'",
+      "target": "Microsoft Windows Server IIS & HTTP.sys Kernel Stack",
+      "domain": "Endpoint Security",
+      "severity": "CRITICAL",
+      "cvss": "9.8",
+      "attackVector": "Kernel-mode memory boundary violation in HTTP.sys packet handling permitting unauthenticated remote code execution and heap information disclosure.",
+      "immediateSolution": "Deploy Microsoft out-of-band security updates; disable kernel-mode caching or restrict ingress to port 80/443 via reverse proxy/WAF inspect layers.",
+      "nistImpact": [
+        "Protect (PR.PS-01)",
+        "Detect (DE.AE-02)",
+        "Respond (RS.RP-01)"
+      ],
+      "source": "BleepingComputer"
+    },
+    {
+      "id": "INC-2026-12-17-03",
+      "incidentOrCve": "DOJ Emergency Alert System Intrusion",
+      "target": "U.S. Department of Justice Personnel Alert Infrastructure",
+      "domain": "AI & LLM Security",
+      "severity": "CRITICAL",
+      "cvss": "9.4",
+      "attackVector": "Automated exploitation pipeline leveraging AI-assisted scanning and weaponization against legacy internet-facing NemesIIS communication endpoints.",
+      "immediateSolution": "Decommission legacy alerting systems, invalidate all exfiltrated personnel mobile and token credentials, and mandate FIDO2 MFA on all federal tenant services.",
+      "nistImpact": [
+        "Identify (ID.RA-01)",
+        "Protect (PR.AC-05)",
+        "Respond (RS.CO-03)"
+      ],
+      "source": "BleepingComputer"
+    },
+    {
+      "id": "INC-2026-12-17-04",
+      "incidentOrCve": "Barracuda ESG Zero-Day Exploitation",
+      "target": "Barracuda Email Security Gateway (ESG) Appliances",
+      "domain": "Application Security",
+      "severity": "CRITICAL",
+      "cvss": "9.8",
+      "attackVector": "Remote command injection through outbound attachment inspection modules yielding root persistence, file tampering, and anti-forensic audit log zeroing.",
+      "immediateSolution": "Apply vendor security hotfix; verify appliance forensic integrity against off-box Syslog/SIEM feeds to detect wiped local var/log partitions.",
+      "nistImpact": [
+        "Protect (PR.DS-01)",
+        "Detect (DE.CM-03)",
+        "Respond (RS.AN-03)"
+      ],
+      "source": "The Hacker News"
+    },
+    {
+      "id": "INC-2026-12-17-05",
+      "incidentOrCve": "RandReaper UEFI Wiper",
+      "target": "Israeli Security Ecosystem & Critical Industrial Infrastructure",
+      "domain": "Endpoint Security",
+      "severity": "HIGH",
+      "cvss": "8.8",
+      "attackVector": "Iran-aligned 'Rusty Boots' destructive attack utilizing a kernel driver vulnerability (BYOVD) to overwrite SPI flash and wipe non-volatile UEFI boot parameters.",
+      "immediateSolution": "Enforce strict UEFI Secure Boot policies, restrict unsigned driver loading via Windows Defender Application Control (WDAC), and configure Hardware Root of Trust.",
+      "nistImpact": [
+        "Protect (PR.PT-01)",
+        "Detect (DE.CM-07)",
+        "Recover (RC.RP-01)"
+      ],
+      "source": "Dark Reading"
+    },
+    {
+      "id": "INC-2026-12-17-06",
+      "incidentOrCve": "LG Battery Industrial Sabotage",
+      "target": "South Korean EV Battery Manufacturing Facilities (15 Plants)",
+      "domain": "OT / ICS Security",
+      "severity": "CRITICAL",
+      "cvss": "9.6",
+      "attackVector": "Lateral movement across segmented IT/OT boundaries via compromised dual-homed engineering workstations leading to Programmable Logic Controller (PLC) halts.",
+      "immediateSolution": "Sever cross-zone Purdue model IT/OT interconnects, implement hardware-enforced unidirectional security gateways, and audit safety instrumentation systems (SIS).",
+      "nistImpact": [
+        "Protect (PR.IR-02)",
+        "Protect (PR.PS-05)",
+        "Respond (RS.MI-02)"
+      ],
+      "source": "Dark Reading"
+    },
+    {
+      "id": "INC-2026-12-17-07",
+      "incidentOrCve": "Drupal Core JSON:API Flaw",
+      "target": "Drupal Content Management Systems (Supported + Drupal 10)",
+      "domain": "Application Security",
+      "severity": "HIGH",
+      "cvss": "8.6",
+      "attackVector": "Access control bypass in standard JSON:API schema evaluation allowing unauthenticated attackers to query and dump entities flagged with restricted read scopes.",
+      "immediateSolution": "Deploy emergency core updates (Drupal 10.x/11.x); disable JSON:API module or enforce WAF filtering blocking unauthorized schema enumeration.",
+      "nistImpact": [
+        "Protect (PR.AC-03)",
+        "Detect (DE.CM-01)",
+        "Respond (RS.MI-01)"
+      ],
+      "source": "The Hacker News"
+    },
+    {
+      "id": "INC-2026-12-17-08",
+      "incidentOrCve": "GhostBroker Android Exploit Engine",
+      "target": "Android Mobile Financial & Enterprise Devices",
+      "domain": "Endpoint Security",
+      "severity": "HIGH",
+      "cvss": "8.4",
+      "attackVector": "Malicious investment portal delivering multi-stage APK packing 133 distinct local privilege escalation exploits to systematically root Linux kernel variants.",
+      "immediateSolution": "Block sideloading via Mobile Device Management (MDM/UEM); mandate Google Play Protect enforcement and flag rooted runtime integrity states via SafetyNet/Play Integrity.",
+      "nistImpact": [
+        "Protect (PR.PT-03)",
+        "Detect (DE.CM-04)",
+        "Respond (RS.AN-02)"
+      ],
+      "source": "BleepingComputer"
+    },
+    {
+      "id": "INC-2026-12-17-09",
+      "incidentOrCve": "TA393 Gulf Sector Espionage",
+      "target": "Government, Energy, and Advisory Firms in UAE and Saudi Arabia",
+      "domain": "Identity & Access Management",
+      "severity": "HIGH",
+      "cvss": "8.1",
+      "attackVector": "Targeted spear-phishing with adversary-in-the-middle (AiTM) proxy infrastructure extracting session tokens and bypassing legacy SMS/TOTP authentication.",
+      "immediateSolution": "Mandate FIDO2/WebAuthn phishing-resistant authentication keys; implement conditional access policies evaluating device compliance and impossible travel.",
+      "nistImpact": [
+        "Protect (PR.AA-01)",
+        "Protect (PR.AA-05)",
+        "Detect (DE.AE-01)"
+      ],
+      "source": "The Hacker News"
+    }
+  ],
+  "deepDives": [
+    {
+      "id": "dd-01",
+      "badge": "DEEP DIVE #01 // ZERO-DAY PERSISTENCE",
+      "title": "Fortinet FortiWeb CVE-2026-142383: Persistent Pre-Auth Backdoors",
+      "cve": "CVE-2026-142383",
+      "cvss": "9.8 CRITICAL",
+      "domain": "Network Security",
+      "nistMapping": "PR.PS-02 (Software Integrity), DE.CM-01 (Asset Monitoring), RS.MI-01 (Incident Mitigation)",
+      "whatHappened": "Adversaries are actively exploiting a critical path traversal vulnerability in Fortinet's FortiWeb management web interface. The exploit grants unauthenticated root access to the appliance operating system. Critically, threat actors leverage this access to inject administrative SSH authorized_keys and modify base startup scripts in underlying persistent storage mounts (/data/etc/), allowing their backdoors to survive subsequent vendor firmware updates.",
+      "technicalMechanism": "The vulnerability stems from insufficient input sanitization in the management GUI HTTP daemon when handling encoded traversal sequences in specific API route parameters. An unauthenticated attacker sends crafted HTTP POST requests containing relative traversal strings (e.g., `../../gui/sys/setup`) that bypass access control filters. The process executes the input within a root-owned shell context, allowing arbitrary shell command injection, credential dumping, and persistence hook creation across OS partitions.",
+      "asciiFlow": "[Attacker Ingress] ──► [HTTP POST /api/v1/..%2f..%2fmgmt] ──► [FortiWeb GUI Daemon (Root)] ──► [Write to /data/etc/ssh/authorized_keys] ──► [Firmware Re-flash Surviving Backdoor]",
+      "remediation": [
+        "Isolate all FortiWeb management interfaces (GUIs, SSH) from public-facing interfaces and route solely through dedicated, isolated out-of-band management VLANs.",
+        "Update FortiWeb firmware to the patched maintenance build issued by Fortinet immediately.",
+        "Perform deep forensic verification on the persistent partition (/data/etc/ and /config/): verify hash integrity of boot configurations and purge unauthorized SSH keys or cron entries."
+      ],
+      "lessonsLearned": "Appliances should never expose management control planes to data-plane ingress. Edge infrastructure must be architected with immutable root filesystems where administrative persistence cannot survive an appliance reboot or re-image."
+    },
+    {
+      "id": "dd-02",
+      "badge": "DEEP DIVE #02 // KERNEL EXPLOITATION & AI WEAPONIZATION",
+      "title": "HTTP.sys 'IIS2Bleed' & AI-Assisted Breach of Federal Alert Systems",
+      "cve": "CVE-2026-21149 (IIS2Bleed)",
+      "cvss": "9.8 CRITICAL",
+      "domain": "AI & LLM Security",
+      "nistMapping": "PR.AC-05 (Separation of Duties), DE.AE-02 (Anomaly Detection), RS.RP-01 (Response Planning)",
+      "whatHappened": "The U.S. Department of Justice confirmed a significant cyber incident involving the exfiltration of personnel communications and mobile records from its Emergency Alert System. Forensic analysis linked the compromise to threat actors utilizing autonomous AI vulnerability scanning and weaponization tools that targeted 'IIS2Bleed'—a high-severity flaw in Microsoft Windows HTTP.sys kernel driver.",
+      "technicalMechanism": "HTTP.sys handles HTTP request parsing directly in the Windows kernel (Ring 0) to accelerate IIS performance. The IIS2Bleed vulnerability occurs due to integer underflow within HTTP/2 stream frame header decompression. Attackers transmit malformed HPACK headers that cause the kernel driver to read beyond allocated buffer pools, returning fragments of uninitialized kernel memory (including cryptographic tokens and passwords) or triggering arbitrary code execution within the kernel context.",
+      "asciiFlow": "[AI Scanning Engine] ──► [Malformed HTTP/2 HPACK Frame] ──► [HTTP.sys (Kernel Ring 0)] ──► [Kernel Memory Leak / Code Exec] ──► [DOJ Alert DB Exfiltration]",
+      "remediation": [
+        "Deploy the emergency Windows Cumulative Update addressing HTTP.sys kernel decompression across all internal and DMZ Windows Server nodes.",
+        "Disable HTTP/2 and HTTP/3 support on legacy perimeter IIS servers if the security patch cannot be applied immediately (`EnableHttp2Tls` registry switch set to 0).",
+        "Introduce strict ingress Layer 7 packet normalization on upstream reverse proxies and WAFs to drop malformed or anomalous HPACK decompression frames."
+      ],
+      "lessonsLearned": "Legacy systems earmarked for decommissioning remain prime targets for automated, AI-driven exploitation engines. Systems must be hardened or completely network-isolated until final teardown rather than left neglected in production."
+    },
+    {
+      "id": "dd-03",
+      "badge": "DEEP DIVE #03 // HARDWARE FIRMWARE DESTRUCTION",
+      "title": "RandReaper: Iranian UEFI Wiper Targeting Physical Hardware",
+      "cve": "CWE-1191 (On-Chip Boot ROM Security Bypass)",
+      "cvss": "8.8 HIGH",
+      "domain": "Endpoint Security",
+      "nistMapping": "PR.PT-01 (Hardware Integrity), DE.CM-07 (Host Integrity Monitoring), RC.RP-01 (Recovery Architecture)",
+      "whatHappened": "An advanced persistent threat group attributed to Iran ('Rusty Boots') deployed a destructive UEFI wiper named 'RandReaper' against security firms and infrastructure within Israel. Unlike standard filesystem wipers, RandReaper permanently corrupts the target machine's motherboards by flashing randomized bytes over SPI flash memory, effectively bricking hardware beyond standard software recovery.",
+      "technicalMechanism": "RandReaper brings a signed, vulnerable third-party driver (BYOVD - Bring Your Own Vulnerable Driver) to obtain read/write access to physical kernel memory (`\\Device\\PhysicalMemory`). It locates the Serial Peripheral Interface (SPI) controller registers mapped to memory space, disables write protections via undocumented BIOS control register flags, and directly rewrites the Non-Volatile Sleep/S3 boot blocks and Primary UEFI NVRAM flash with pseudo-random garbage.",
+      "asciiFlow": "[Payload Execution] ──► [BYOVD Exploitation (Physical RAM)] ──► [SPI Controller Unlock] ──► [Flash Overwrite with Random Bits] ──► [Permanent Hardware Brick]",
+      "remediation": [
+        "Implement and enforce strict Microsoft Windows Defender Application Control (WDAC) and enable the Microsoft Vulnerable Driver Blocklist to nullify BYOVD vectors.",
+        "Ensure BIOS/UEFI firmware locks are physically enforced: enable Intel Boot Guard with Key Manifest verification, AMD Platform Secure Boot, and Hardware Write-Protect jumpers where supported.",
+        "Retain verified off-site physical chip-level programmers (SOIC8/16 clips) and gold-image firmware dumps to recover bricked hardware without motherboards replacement."
+      ],
+      "lessonsLearned": "Destructive attacks increasingly bypass the OS storage abstraction entirely. Organizations in geopolitical crosshairs must secure endpoint hardware integrity and maintain cold disaster-recovery stockpiles of core hardware."
+    }
+  ],
+  "dailyQuestions": [
+    {
+      "id": "q-secplus-01",
+      "examBadge": "CompTIA Security+ (SY0-701)",
+      "domain": "Domain 4.0: Security Operations",
+      "scenario": "A security analyst discovers that an enterprise email security gateway has been compromised via a critical zero-day vulnerability. The attacker obtained root-level access and wiped the local `/var/log` directory to hide their actions. However, the security team was still able to correlate the attacker's initial ingress time and persistence mechanism. Which architectural design choice MOST likely facilitated this detection?",
+      "options": [
+        "A) Implementing automated host-based firewall policy adjustments upon alert",
+        "B) Streaming real-time appliance audit logs to an immutable, centralized SIEM/WORM server",
+        "C) Running daily local file-integrity hashes stored on the appliance's root drive",
+        "D) Enabling full disk encryption (FDE) with TPM 2.0 measurement on the appliance"
+      ],
+      "correctIndex": 1,
+      "rationale": "Streaming logs off-box in real-time to a central Write-Once-Read-Many (WORM) or immutable SIEM platform ensures that even if an attacker gains root access and zeroes the local log directories (/var/log), historical event records and forensic telemetry remain intact and tamper-free elsewhere. Host-based encryption (D) or local file hashing (C) fail if root compromises the local OS, and host firewalls (A) do not solve log anti-forensics."
+    },
+    {
+      "id": "q-secx-01",
+      "examBadge": "CompTIA SecurityX (CAS-005)",
+      "domain": "Domain 2.0: Security Architecture",
+      "scenario": "An enterprise is deploying high-performance reverse proxies in their DMZ. To mitigate recent kernel-level memory disclosure and arbitrary code execution vulnerabilities in native OS HTTP processing stacks (such as HTTP.sys flaws like IIS2Bleed), the Principal Security Architect must design an defense-in-depth architecture that eliminates unvetted traffic reaching the kernel stack while preserving wire-speed TLS throughput. Which solution BEST fulfills these criteria?",
+      "options": [
+        "A) Implement an isolated, sandboxed user-space reverse proxy with hardware-accelerated TLS termination and strict protocol validation in front of internal hosts",
+        "B) Deploy micro-segmentation policies using endpoint software agents to drop non-standard HTTP verbs at the host NIC level",
+        "C) Reconfigure the application to run exclusively over cleartext HTTP on non-standard ports to circumvent kernel decompression routines",
+        "D) Utilize an out-of-band network TAP to send mirrored HTTP/2 flows to an automated intrusion prevention system configured to reset TCP connections"
+      ],
+      "correctIndex": 0,
+      "rationale": "A user-space reverse proxy (such as Envoy or HAProxy operating outside kernel space) that implements strict HTTP/2 protocol normalization, frame decompression validation, and hardware-accelerated cryptographic offloading prevents malformed packet headers from ever hitting the operating system's kernel-mode drivers (Ring 0). TAP monitoring (D) is passive and reactive, cleartext (C) exposes data and introduces compliance violations, and host agents (B) do not insulate vulnerable kernel drivers like HTTP.sys from malformed ingress frames."
+    }
+  ],
+  "detectionRules": [
+    {
+      "id": "rule-suricata-01",
+      "type": "SURICATA IDS / IPS RULE",
+      "title": "Fortinet FortiWeb GUI Path Traversal and Authentication Bypass Attempt",
+      "targetEngine": "Suricata 7.x+",
+      "mitreTechnique": "T1190 - Exploit Public-Facing Application",
+      "code": "alert http $EXTERNAL_NET any -> $HTTP_SERVERS any (msg:\"SECURITY-ALERT: Fortinet FortiWeb CVE-2026-142383 Path Traversal Exploit Attempt\"; flow:established,to_server; http.method; content:\"POST\"; http.uri; content:\"/api/v1/\"; fast_pattern; pcre:\"/(%2e%2e|\\.\\.)(%2f|\\/)(%2e%2e|\\.\\.)(%2f|\\/)/i\"; classtype:web-application-attack; sid:202612171; rev:1;)"
+    },
+    {
+      "id": "rule-sigma-01",
+      "type": "SIGMA SIEM / EDR RULE",
+      "title": "Anti-Forensic Log Deletion and Zeroing on Linux Appliance",
+      "targetEngine": "Wazuh / Splunk / Sentinel",
+      "mitreTechnique": "T1070.002 - Indicator Removal on Host: Clear Linux or Mac System Logs",
+      "code": "title: Linux Appliance Anti-Forensic Audit Log Erasure\nid: 7e26da1f-9981-4209-8be7-d4fae324c291\nstatus: production\ndescription: Detects attempts to truncate, zero, or remove log files in /var/log commonly performed by gateway zero-day exploits (e.g. Barracuda, Fortinet, Edge firewalls).\nlogsource:\n  category: process_creation\n  product: linux\ndetection:\n  selection_truncate:\n    CommandLine|contains:\n      - '> /var/log/'\n      - ': > /var/log/'\n      - 'truncate -s 0 /var/log/'\n  selection_shred:\n    Image|endswith:\n      - '/shred'\n      - '/srm'\n    CommandLine|contains:\n      - '/var/log/'\n  selection_dd:\n    Image|endswith: '/dd'\n    CommandLine|contains:\n      - 'if=/dev/zero'\n      - 'if=/dev/null'\n    CommandLine|contains:\n      - 'of=/var/log/'\n  condition: selection_truncate or selection_shred or selection_dd\nfalsepositives:\n  - Automated logrotate jobs operating under standard maintenance windows\nlevel: high"
+    }
+  ]
+}

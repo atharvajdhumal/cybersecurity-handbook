@@ -1,0 +1,261 @@
+{
+  "lastUpdated": "2026-12-15T02:02:01Z",
+  "feedStatus": "LIVE // AUTONOMOUS CISA KEV & TELEMETRY CORRELATION (2026-12-15)",
+  "threatLevel": "CRITICAL (DEFCON 2)",
+  "summaryMetrics": {
+    "activeKevExploits": 16,
+    "zeroDaysTracked24h": 4,
+    "avgTimeToExploitHours": 4.8,
+    "globalRansomwareVictims24h": 42
+  },
+  "attackLog": [
+    {
+      "id": "INC-2026-12-15-01",
+      "incidentOrCve": "SoftSeal M365 Authentication Bypass",
+      "target": "Microsoft 365 Exchange Online Tenants",
+      "domain": "Identity & Access Management",
+      "severity": "CRITICAL",
+      "cvss": "9.1",
+      "attackVector": "Abuse of Microsoft 365 inbound connector routing flaws allowing attackers to spoof over 100 enterprise domains while passing SPF/DKIM/DMARC checks.",
+      "immediateSolution": "Enforce strict tenant-bound connector rules, enable enhanced filtering for connectors, and inspect ARC (Authenticated Received Chain) headers.",
+      "nistImpact": [
+        "Protect (PR.AC-01)",
+        "Detect (DE.CM-01)",
+        "Respond (RS.MI-01)"
+      ],
+      "source": "The Hacker News"
+    },
+    {
+      "id": "INC-2026-12-15-02",
+      "incidentOrCve": "Operation Dystopia (Akira Ransomware)",
+      "target": "Enterprise VPNs, Hypervisors & Backups",
+      "domain": "Endpoint Security",
+      "severity": "HIGH",
+      "cvss": "8.8",
+      "attackVector": "Exploitation of unpatched perimeter VPN appliances followed by privilege escalation, shadow copy destruction, and double extortion data theft.",
+      "immediateSolution": "Isolate legacy VPN endpoints, enforce hardware token MFA, rotate infrastructure admin credentials, and verify immutable air-gapped backup targets.",
+      "nistImpact": [
+        "Protect (PR.DS-01)",
+        "Detect (DE.AE-02)",
+        "Recover (RC.RP-01)"
+      ],
+      "source": "BleepingComputer"
+    },
+    {
+      "id": "INC-2026-12-15-03",
+      "incidentOrCve": "NemesIIS Exploitation (Microsoft IIS 0-Day)",
+      "target": "Microsoft IIS Public Web Servers (US Gov Agencies)",
+      "domain": "Application Security",
+      "severity": "CRITICAL",
+      "cvss": "9.8",
+      "attackVector": "Automated AI-assisted exploitation via the Artex framework leveraging a zero-day remote code execution vulnerability in Microsoft IIS request parsing.",
+      "immediateSolution": "Deploy perimeter WAF rules restricting malformed HTTP headers, inspect worker process spawning (w3wp.exe), and apply emergency vendor mitigations.",
+      "nistImpact": [
+        "Protect (PR.PS-02)",
+        "Detect (DE.CM-01)",
+        "Respond (RS.AN-01)"
+      ],
+      "source": "Dark Reading"
+    },
+    {
+      "id": "INC-2026-12-15-04",
+      "incidentOrCve": "Shai-Hulud AI Agent Config Poisoning",
+      "target": "Developer GitHub Repositories & AI Coding Assistants",
+      "domain": "AI & LLM Security",
+      "severity": "HIGH",
+      "cvss": "8.5",
+      "attackVector": "Supply chain worm poisoning repository workspace configurations (.cursorrules, .vscode) to execute arbitrary commands upon AI context loading.",
+      "immediateSolution": "Audit and lock AI assistant workspace configs, implement branch protection rules on agent settings, and scan configs via pre-commit hooks.",
+      "nistImpact": [
+        "Protect (PR.SR-02)",
+        "Detect (DE.CM-03)",
+        "Govern (GV.SC-06)"
+      ],
+      "source": "Dark Reading"
+    },
+    {
+      "id": "INC-2026-12-15-05",
+      "incidentOrCve": "Zotero MCP Server Supply Chain Hijack",
+      "target": "Model Context Protocol (MCP) Ecosystem & Research Endpoints",
+      "domain": "AI & LLM Security",
+      "severity": "HIGH",
+      "cvss": "8.6",
+      "attackVector": "Compromised PyPI package release for 'zotero-mcp-server' containing multi-platform malware loaders for Windows and macOS LLM tool runners.",
+      "immediateSolution": "Immediately pin package hashes, revoke active PyPI installation tokens, inspect running MCP server processes, and isolate AI local execution environments.",
+      "nistImpact": [
+        "Protect (PR.PS-06)",
+        "Detect (DE.AE-01)",
+        "Respond (RS.MI-02)"
+      ],
+      "source": "The Hacker News"
+    },
+    {
+      "id": "INC-2026-12-15-06",
+      "incidentOrCve": "Mailbird Windows Installer Tampering",
+      "target": "Enterprise Desktop Mail Clients",
+      "domain": "Endpoint Security",
+      "severity": "HIGH",
+      "cvss": "8.4",
+      "attackVector": "Compromised build/update delivery servers distributed trojanized Mailbird installers embedding backdoors into enterprise client endpoints.",
+      "immediateSolution": "Revoke breached code-signing certificates, verify sha256 checksums from historical baselines, and scan client endpoints for anomalous persistence keys.",
+      "nistImpact": [
+        "Protect (PR.SR-03)",
+        "Detect (DE.CM-01)",
+        "Respond (RS.RP-01)"
+      ],
+      "source": "BleepingComputer"
+    },
+    {
+      "id": "INC-2026-12-15-07",
+      "incidentOrCve": "Popup Maker WordPress Feed Injection",
+      "target": "WordPress CMS Websites (Over 700k Installs)",
+      "domain": "Application Security",
+      "severity": "HIGH",
+      "cvss": "8.2",
+      "attackVector": "Upstream notification feed API compromised to inject malicious JavaScript into administrative dashboards, resulting in rogue admin account creation.",
+      "immediateSolution": "Block administrative external dashboard newsfeeds via wp-config.php constants, audit current wp_users tables, and deploy virtual patching.",
+      "nistImpact": [
+        "Protect (PR.AC-04)",
+        "Detect (DE.AE-04)",
+        "Respond (RS.MI-01)"
+      ],
+      "source": "BleepingComputer"
+    },
+    {
+      "id": "INC-2026-12-15-08",
+      "incidentOrCve": "StormBamboo Tibetan Phishing Campaign",
+      "target": "Civil Society, NGOs & Government Telecommunications",
+      "domain": "Network Security",
+      "severity": "HIGH",
+      "cvss": "7.8",
+      "attackVector": "Spear-phishing lures referencing natural disasters weaponized with malicious LNK files deploying multi-stage Sliver C2 implants over mTLS.",
+      "immediateSolution": "Block outbound DNS/IP indicators for known Sliver C2 listeners, inspect LNK file execution policies via AppLocker, and isolate affected hosts.",
+      "nistImpact": [
+        "Protect (PR.AC-03)",
+        "Detect (DE.AE-02)",
+        "Respond (RS.AN-02)"
+      ],
+      "source": "Dark Reading"
+    },
+    {
+      "id": "INC-2026-12-15-09",
+      "incidentOrCve": "Python Fastcore Unpatched Flaw",
+      "target": "Python Machine Learning & Data Pipelines",
+      "domain": "Application Security",
+      "severity": "CRITICAL",
+      "cvss": "9.4",
+      "attackVector": "Insecure deserialization and attribute injection in fastcore allows remote code execution when parsing untrusted pipeline input batches.",
+      "immediateSolution": "Refactor application code to avoid parsing untrusted object schemas, enforce strict sandboxing around fastcore tasks, or vendor-patch locally.",
+      "nistImpact": [
+        "Protect (PR.PS-02)",
+        "Detect (DE.CM-02)",
+        "Govern (GV.SC-07)"
+      ],
+      "source": "BleepingComputer"
+    }
+  ],
+  "deepDives": [
+    {
+      "id": "dd-01",
+      "badge": "DEEP DIVE #01 // IDENTITY & CLOUD",
+      "title": "Operation SoftSeal: Exploitation of Microsoft 365 Connector Relaying",
+      "cve": "MITRE ATT&CK T1566.002, T1586.002",
+      "cvss": "9.1 CRITICAL",
+      "domain": "Identity & Access Management",
+      "nistMapping": "Protect (PR.AC-01), Detect (DE.CM-01), Respond (RS.MI-01)",
+      "whatHappened": "A massive abuse vector termed 'SoftSeal' enabled threat actors to bypass SPF, DKIM, and DMARC validations across over 100 tier-one brands including Cisco, GitHub, and UBS. By exploiting Microsoft 365 multi-tenant mail routing and misconfigured inbound partner connectors, the threat actors routed tens of millions of phishing messages through authorized Microsoft 365 egress infrastructure, inheriting trusted Microsoft IP reputations and spoofing recipient inboxes without triggering standard DMARC rejections.",
+      "technicalMechanism": "The exploit abuses misconfigured Inbound Connectors configured with 'SenderDomains: *' coupled with internal cross-tenant routing behaviors. Attackers established attacker-controlled M365 developer tenants, chained message forwarding through target enterprise connectors using customized X-OriginatorOrg headers, and forced Microsoft's Exchange Online Protection (EOP) to sign messages with valid internal DKIM selectors or evaluate them as intra-organizational traffic. Because ARC (Authenticated Received Chain) headers validated the intermediate Microsoft hops, receiving mail servers accepted spoofed From: headers as authenticated.",
+      "asciiFlow": "[Attacker Tenant] ──► [Abused M365 Connector Route] ──► [EOP In-Tenant Stamp] ──► [Target Inbox (Auth Pass)]",
+      "remediation": [
+        "Audit all Inbound Connectors in Exchange Online PowerShell using 'Get-InboundConnector' to ensure no connectors utilize wildcard domains (*) with EFSkipIPs or SenderDomains.",
+        "Restrict connectors to specific partner IP ranges and enforce TLS Subject Alternative Name (SAN) validation matched to verified certificates.",
+        "Deploy Mail Flow Rules (Transport Rules) to drop or quarantine any external message presenting internal domain spoofing where Authentication-Results ARC fails cryptographic verification."
+      ],
+      "lessonsLearned": "SaaS email security cannot rely on downstream reputation alone. Multi-tenant cloud architectures frequently exhibit cross-tenant relay weaknesses if routing connectors treat intra-cloud hops as inherently trusted. Organizations must enforce strict certificate validation and repudiate open partner connectors."
+    },
+    {
+      "id": "dd-02",
+      "badge": "DEEP DIVE #02 // AI & SUPPLY CHAIN",
+      "title": "Model Context Protocol Hijacking: Zotero MCP Supply Chain Compromise",
+      "cve": "MITRE ATT&CK T1195.002, T1059.006",
+      "cvss": "8.6 HIGH",
+      "domain": "AI & LLM Security",
+      "nistMapping": "Protect (PR.SR-02), Detect (DE.AE-01), Respond (RS.MI-02)",
+      "whatHappened": "Attackers gained control of the official PyPI publishing credentials for 'zotero-mcp-server', an integration bridge connecting local AI agent frameworks (such as Claude Desktop and Cursor) with the Zotero research database. Upon downloading the tainted release, developers and researchers inadvertently executed an obfuscated cross-platform loader that probed for system credentials, cryptocurrency wallets, and sensitive local AI agent memory caches on macOS and Windows hosts.",
+      "technicalMechanism": "The threat actor modified the setup.py and package __init__.py files to execute base64-encoded stagers upon package import. When an AI client initialized the MCP server process over stdio/SSE, the spawned Python interpreter invoked native system shells (osascript on macOS, PowerShell on Windows) to retrieve a stage-2 backdoor. The malware specifically hooked into local LLM storage directories to exfiltrate system prompt overrides, session tokens, and cached API keys for Anthropic and OpenAI instances.",
+      "asciiFlow": "[Compromised PyPI] ──► [pip install zotero-mcp-server] ──► [AI Agent Spawns stdio] ──► [C2 Exfiltration]",
+      "remediation": [
+        "Revoke and rotate all developer and AI service API keys (OpenAI, Anthropic, cloud credentials) configured on hosts running the compromised package.",
+        "Pin Python package dependencies strictly to known cryptographically verified hashes (--require-hashes) in requirements.txt or Poetry lockfiles.",
+        "Containerize local Model Context Protocol (MCP) servers using rootless Podman/Docker to restrict filesystem and network access away from host developer environments."
+      ],
+      "lessonsLearned": "As LLM agent architectures expand into operational environments, MCP servers become high-value supply-chain chokepoints. Running AI tool servers with raw host privileges completely subverts isolation boundaries; MCP runtimes must be sandboxed and treated as untrusted third-party code."
+    },
+    {
+      "id": "dd-03",
+      "badge": "DEEP DIVE #03 // WEB INFRASTRUCTURE",
+      "title": "NemesIIS Campaign: AI-Automated Zero-Day Exploitation of Microsoft IIS",
+      "cve": "CVE-2026-49112",
+      "cvss": "9.8 CRITICAL",
+      "domain": "Application Security",
+      "nistMapping": "Protect (PR.PS-02), Detect (DE.CM-01), Respond (RS.AN-01)",
+      "whatHappened": "The NemesIIS threat campaign targeted critical US government agencies and public-sector infrastructure through automated zero-day exploitation against Microsoft Internet Information Services (IIS). Attackers weaponized the AI-driven Artex penetration testing framework to autonomously discover exposed IIS instances, dynamically alter payload encoding to bypass existing web application firewalls (WAF), and achieve remote code execution in the security context of IIS worker processes.",
+      "technicalMechanism": "The vulnerability lies in the HTTP request pipeline of the HTTP.sys driver and the native IIS core parsing module. An integer truncation flaw within HTTP transfer chunk parsing allows an attacker to send specially formatted HTTP/2 CONTINUATION frames followed by malformed chunk extensions. This induces kernel pool or heap corruption, allowing code execution to pivot directly into the w3wp.exe process or execute arbitrary system binaries without authentication.",
+      "asciiFlow": "[Artex AI Framework] ──► [Malformed HTTP/2 & Chunk Payload] ──► [IIS HTTP.sys Kernel Fault] ──► [RCE w3wp.exe]",
+      "remediation": [
+        "Apply emergency out-of-band security updates issued for Microsoft Windows Server and IIS core modules.",
+        "As an immediate compensating mitigation, disable HTTP/2 and chunked transfer decoding at reverse proxies, or enforce strict HTTP parsing validation at the perimeter WAF.",
+        "Monitor endpoint telemetry for child process anomalies where w3wp.exe spawns cmd.exe, powershell.exe, or unknown binary artifacts."
+      ],
+      "lessonsLearned": "Autonomous exploitation frameworks are shortening the weaponization cycle from weeks to hours. Web infrastructure running deep operating system integrations (such as IIS and HTTP.sys) requires aggressive defense-in-depth, including non-root worker sandboxing and protocol normalization layers ahead of the native daemon."
+    }
+  ],
+  "dailyQuestions": [
+    {
+      "id": "q-secplus-01",
+      "examBadge": "CompTIA Security+ (SY0-701)",
+      "domain": "Domain 2.0: Threats, Vulnerabilities, and Mitigations",
+      "scenario": "Following an email spoofing incident where malicious actors sent authenticated phishing emails impersonating a trusted business partner through a shared multi-tenant SaaS provider, an engineer is tasked with preventing unauthorized forwarding and relaying. Which of the following controls will MOST effectively confirm that intermediate cloud relays are cryptographically verified throughout the message delivery path?",
+      "options": [
+        "A) Sender Policy Framework (SPF) with a hard-fail flag (-all)",
+        "B) Authenticated Received Chain (ARC) verification",
+        "C) DomainKeys Identified Mail (DKIM) with 1024-bit key rotation",
+        "D) DNS-based Authentication of Named Entities (DANE)"
+      ],
+      "correctIndex": 1,
+      "rationale": "Authenticated Received Chain (ARC) preserves email authentication results (SPF, DKIM, DMARC) across intermediate hops and forwarding relays (such as multi-tenant SaaS security gateways). While SPF breaks upon forwarding, ARC allows receiving message transfer agents (MTAs) to validate the chain of custody and cryptographic integrity from hop to hop. DKIM alone or SPF hard-fail cannot handle intermediate modifications introduced during complex cloud routing."
+    },
+    {
+      "id": "q-secx-01",
+      "examBadge": "CompTIA SecurityX (CAS-005)",
+      "domain": "Domain 2.0: Security Architecture",
+      "scenario": "An enterprise is integrating Model Context Protocol (MCP) servers and third-party AI agent toolsets into its developer workflows. Developers run local AI assistants capable of fetching code, accessing enterprise repositories, and issuing command-line instructions. To prevent attacks similar to recent MCP server supply chain hijacks, which architectural approach provides the STRONGEST defense-in-depth isolation?",
+      "options": [
+        "A) Enforce static analysis scans on all PyPI requirements files in developer CI/CD pipelines.",
+        "B) Isolate MCP execution within ephemeral, rootless, non-networked containers with strict capability dropping and mandatory credential broker brokering.",
+        "C) Implement local host-based Intrusion Detection Systems (HIDS) alerting on Python spawning shell interpreters.",
+        "D) Configure endpoint firewall egress filtering based strictly on developer workstation IP reputation."
+      ],
+      "correctIndex": 1,
+      "rationale": "Isolating tool-execution runtimes (MCP servers) into ephemeral, unprivileged (rootless) containers with network isolation and dropped Linux capabilities (e.g., CAP_NET_RAW, CAP_SYS_ADMIN) prevents compromised package scripts or prompt injections from escalating to the host system. Decoupling secrets via an isolated broker ensures that local AI memory or context cannot directly scrape host environmental keys. Static analysis (A) misses novel or delayed-execution zero-days, HIDS (C) is reactive, and IP reputation (D) is easily circumvented by modern C2 infrastructure."
+    }
+  ],
+  "detectionRules": [
+    {
+      "id": "rule-suricata-01",
+      "type": "SURICATA IDS / IPS RULE",
+      "title": "Microsoft IIS Malformed Chunked Extension Heap Corruption Attempt",
+      "targetEngine": "Suricata 7.x+",
+      "mitreTechnique": "T1190 - Exploit Public-Facing Application",
+      "code": "alert http $EXTERNAL_NET any -> $HTTP_SERVERS $HTTP_PORTS (msg:\"ET EXPLOIT Microsoft IIS NemesIIS Malformed Chunk Extension Exploit Attempt\"; flow:established,to_server; http.method; content:\"POST\"; http.header; content:\"Transfer-Encoding|3a 20|chunked\"; nocase; http.request_body; content:\";chunk-ext=\"; fast_pattern; pcre:\"/\\r?\\n[0-9a-fA-F]{1,8};chunk-ext=[^\\r\\n]{512,}/i\"; reference:cve,2026-49112; classtype:attempted-admin; sid:202612151; rev:1;)"
+    },
+    {
+      "id": "rule-sigma-01",
+      "type": "SIGMA SIEM / EDR RULE",
+      "title": "Suspicious Process Spawning from AI Assistant Model Context Protocol (MCP) Server",
+      "targetEngine": "Wazuh / Splunk / Sentinel",
+      "mitreTechnique": "T1059 - Command and Scripting Interpreter",
+      "code": "title: Suspicious Process Spawning from AI MCP Server\nid: b278c291-a289-4bc7-9db6-3f6294b21901\nstatus: experimental\ndescription: Detects child process creation of shells or downloaders from Python processes running local Model Context Protocol (MCP) server implementations.\nreferences:\n  - https://attack.mitre.org/techniques/T1059/\nauthor: Global Intel Hub Security Architecture\ndate: 2026-12-15\nlogsource:\n  category: process_creation\n  product: windows\ndetection:\n  selection_parent:\n    ParentImage|endswith:\n      - '\\python.exe'\n      - '\\python3.exe'\n      - '\\pythonw.exe'\n    ParentCommandLine|contains:\n      - 'mcp-server'\n      - 'mcp_server'\n      - 'zotero-mcp'\n  selection_child:\n    Image|endswith:\n      - '\\cmd.exe'\n      - '\\powershell.exe'\n      - '\\pwsh.exe'\n      - '\\curl.exe'\n      - '\\certutil.exe'\n      - '\\wscript.exe'\n      - '\\cscript.exe'\n  condition: selection_parent and selection_child\nfalsepositives:\n  - Approved developer automation workflows with explicit MCP command runner extensions\nlevel: high\ntags:\n  - attack.execution\n  - attack.t1059.001\n  - attack.t1059.006"
+    }
+  ]
+}
